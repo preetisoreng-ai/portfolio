@@ -95,6 +95,27 @@ const depth = (d: number) => ({ "--depth": d }) as CSSProperties;
 const HERO_LIFT = -0.14;
 
 /**
+ * Depth for the hero's *content* — the photo stack and the copy — as distinct
+ * from the sky behind it.
+ *
+ * At HERO_LIFT the whole fold left together, which sounds right and is what the
+ * polaroid layer was originally written to do. The trouble is the arithmetic:
+ * the lowest photo sits at 621px, so at 1.14 it is still 138px into the frame
+ * when the certificates reach the middle of the screen, and the Contact button
+ * is clipping the top edge. The section arrives to find the hero still in the
+ * shot.
+ *
+ * At 1.47 the last photo crosses the top edge at almost exactly the scroll that
+ * centres the recognition block, so the fold finishes clearing as that section
+ * takes the frame instead of lingering over it.
+ *
+ * The sky deliberately stays on HERO_LIFT. It is not "above" the certificates
+ * so much as behind them, and it is what they are composed against — send the
+ * cloud bank up at content speed and the cards end up on bare gradient.
+ */
+const HERO_CONTENT_LIFT = -0.47;
+
+/**
  * Depth for the recognition block, and the one thing that lets it be both
  * hidden at rest and arriving early.
  *
@@ -536,9 +557,12 @@ export default function LandingPage() {
               `inset-0` is the same containing block the photos already resolved
               against, so every designed coordinate below is untouched and the
               stack simply becomes one more plane that can be moved. It carries
-              the hero art's depth so the photos and the cloud bank leave the
-              fold together rather than drifting apart. */}
-          <div className="absolute inset-0 parallax" style={depth(HERO_LIFT)}>
+              the hero content's depth, so the photos clear the top edge as the
+              recognition block settles into the middle of the screen. They no
+              longer travel with the cloud bank behind them — that separation is
+              the point, and it reads as the stack lifting off the sky rather
+              than the sky moving. */}
+          <div className="absolute inset-0 parallax" style={depth(HERO_CONTENT_LIFT)}>
             <div
               className="absolute flex items-center justify-center left-[884px] size-[156.065px] top-[363px]"
               data-node-id="40000489:4918"
@@ -886,9 +910,10 @@ export default function LandingPage() {
           className="absolute content-stretch flex flex-col gap-[16px] items-center justify-center left-[201px] max-w-[800px] parallax top-[300px]"
           data-node-id="40000489:4957"
           data-name="Container"
-          /* A touch deeper than the art behind it, so the two planes still
-             separate on the way up rather than leaving as a flat sheet. */
-          style={depth(HERO_LIFT - 0.06)}
+          /* A touch deeper than the photo stack it travels with, so the two
+             planes still separate on the way up rather than leaving as a flat
+             sheet. The 0.06 is the one bit of the original arrangement kept. */
+          style={depth(HERO_CONTENT_LIFT - 0.06)}
         >
           <div
             className="content-stretch flex flex-col gap-[24px] items-start justify-center relative shrink-0"
