@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Preeti Soreng — Resume</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bakbak+One&family=Jost:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* ------------------------------------------------------------------
+         A4 resume, laid out after the editorial template: oversized name at
+         the left, ruled contact block and a clipped polaroid at the right,
+         then dashed-rule sections with a floated skills rail.
+         Navy on ivory. Sized in mm/px against a fixed 210x297mm page so the
+         headless-Chrome print is stable.
+      ------------------------------------------------------------------ */
+
+      :root {
+        --navy: #1c3a6e;
+        --navy-deep: #12294f;
+        --paper: #f4f2ec;
+        --body: #3c4350;
+        --muted: #8a8f9a;
+      }
+
+      @page {
+        size: A4;
+        margin: 0;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        width: 210mm;
+        height: 297mm;
+      }
+
+      body {
+        background: var(--paper);
+        color: var(--navy-deep);
+        font-family: "Roboto", "Segoe UI", sans-serif;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .page {
+        position: relative;
+        width: 210mm;
+        height: 297mm;
+        padding: 17mm 15mm 13mm;
+        overflow: hidden;
+      }
+
+      /* ---------------------------------------------------------------- */
+      /* Header: contact rules + polaroid at the right, name beneath.      */
+      /* ---------------------------------------------------------------- */
+
+      .header {
+        position: relative;
+        min-height: 60mm;
+      }
+
+      .contact {
+        position: absolute;
+        top: 4mm;
+        left: 74mm;
+        width: 52mm;
+      }
+
+      .contact li {
+        list-style: none;
+        padding: 0 0 2.6px 2px;
+        border-bottom: 0.8px solid var(--navy);
+        margin-bottom: 5.5px;
+        font-family: "Jost", sans-serif;
+        font-size: 9px;
+        font-weight: 500;
+        letter-spacing: 0.055em;
+        color: var(--navy);
+      }
+
+      /* The photo sits in a white frame, kicked off-axis and pinned with a
+         wire clip — the one deliberately loose element on the page. */
+      .polaroid {
+        position: absolute;
+        top: 0;
+        right: 2mm;
+        width: 44mm;
+        padding: 3.5mm 3.5mm 9mm;
+        background: #fff;
+        box-shadow: 0 3px 14px rgba(18, 41, 79, 0.16);
+        transform: rotate(3.1deg);
+      }
+
+      .polaroid .frame {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 37 / 44;
+        overflow: hidden;
+        background: linear-gradient(150deg, #274a86 0%, #1a3868 55%, #12294f 100%);
+      }
+
+      .polaroid img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 50% 42%;
+      }
+
+      /* Shown only while no photo sits next to this file. */
+      .polaroid .initials {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Bakbak One", sans-serif;
+        font-size: 44px;
+        letter-spacing: 0.04em;
+        color: rgba(255, 255, 255, 0.9);
+      }
+
+      .clip {
+        position: absolute;
+        top: -7mm;
+        right: 5mm;
+        width: 20px;
+        transform: rotate(14deg);
+        opacity: 0.55;
+      }
+
+      /* Padding, not margin — a top margin here would collapse through
+         .header and drag the absolutely-positioned polaroid down with it. */
+      .name {
+        padding-top: 33mm;
+      }
+
+      .name h1 {
+        font-family: "Bakbak One", sans-serif;
+        font-size: 64px;
+        line-height: 0.84;
+        letter-spacing: -0.012em;
+        color: var(--navy);
+      }
+
+      .intro {
+        margin-top: 9mm;
+        width: 112mm;
+        font-size: 9.4px;
+        line-height: 1.7;
+        color: var(--body);
+      }
+
+      /* ---------------------------------------------------------------- */
+      /* Sections                                                          */
+      /* ---------------------------------------------------------------- */
+
+      .section-head {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        margin-bottom: 5mm;
+      }
+
+      .section-head .dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: var(--navy);
+        flex: none;
+      }
+
+      .section-head h2 {
+        font-family: "Jost", sans-serif;
+        font-size: 12.5px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        color: var(--navy-deep);
+        white-space: nowrap;
+      }
+
+      .section-head .rule {
+        flex: 1;
+        border-top: 1px dashed rgba(28, 58, 110, 0.4);
+      }
+
+      .experience {
+        margin-top: 11mm;
+      }
+
+      /* The skills rail floats into the experience column so the dashed
+         rules still run the full width of the page above it. */
+      .skills {
+        float: right;
+        width: 38mm;
+        margin: 2mm 0 4mm 8mm;
+      }
+
+      .skills-title {
+        display: inline-block;
+        padding: 3px 11px 4px;
+        border: 0.9px solid var(--navy);
+        border-radius: 50% / 50%;
+        font-family: "Jost", sans-serif;
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        color: var(--navy-deep);
+        margin-bottom: 4.5mm;
+      }
+
+      .skill {
+        margin-bottom: 4.6mm;
+      }
+
+      .skill span {
+        display: block;
+        font-family: "Jost", sans-serif;
+        font-size: 9px;
+        font-weight: 600;
+        letter-spacing: 0.035em;
+        color: var(--navy);
+        margin-bottom: 3.5px;
+      }
+
+      .dots {
+        display: flex;
+        gap: 3.5px;
+      }
+
+      .dots i {
+        width: 6.5px;
+        height: 6.5px;
+        border-radius: 50%;
+        border: 0.9px solid var(--navy);
+      }
+
+      .dots i.on {
+        background: var(--navy);
+      }
+
+      .tags {
+        margin-top: 5mm;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 3px;
+      }
+
+      .tags b {
+        font-family: "Jost", sans-serif;
+        font-size: 8px;
+        font-weight: 600;
+        letter-spacing: 0.09em;
+        color: var(--muted);
+        text-transform: uppercase;
+        margin-bottom: 1.5px;
+      }
+
+      .tags em {
+        font-style: normal;
+        padding: 2.5px 9px 3px;
+        border: 0.8px solid rgba(28, 58, 110, 0.65);
+        border-radius: 999px;
+        font-family: "Jost", sans-serif;
+        font-size: 8px;
+        letter-spacing: 0.03em;
+        color: var(--navy);
+      }
+
+      /* Entry: dated stub on the left, justified prose on the right. */
+      .entry {
+        display: flex;
+        gap: 8mm;
+        margin-bottom: 11mm;
+      }
+
+      .entry .when {
+        width: 34mm;
+        flex: none;
+      }
+
+      .entry .when .yr {
+        font-size: 8px;
+        font-weight: 500;
+        letter-spacing: 0.06em;
+        color: var(--muted);
+        margin-bottom: 2px;
+      }
+
+      .entry .when .org {
+        font-family: "Jost", sans-serif;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.01em;
+        color: var(--navy-deep);
+        margin-bottom: 1.5px;
+      }
+
+      .entry .when .role {
+        font-size: 8px;
+        line-height: 1.35;
+        color: var(--navy);
+      }
+
+      .entry p {
+        flex: 1;
+        font-size: 9.2px;
+        line-height: 1.78;
+        text-align: justify;
+        color: var(--body);
+      }
+
+      .education {
+        clear: both;
+        margin-top: 15mm;
+      }
+
+      .edu-grid {
+        display: flex;
+        gap: 12mm;
+      }
+
+      .edu-grid > div {
+        flex: 1;
+      }
+
+      .edu-grid .yr {
+        font-size: 8px;
+        font-weight: 500;
+        letter-spacing: 0.06em;
+        color: var(--muted);
+        margin-bottom: 2.5px;
+      }
+
+      .edu-grid h3 {
+        font-family: "Jost", sans-serif;
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--navy);
+        margin-bottom: 3px;
+      }
+
+      .edu-grid p {
+        font-size: 9px;
+        line-height: 1.72;
+        color: var(--body);
+      }
+
+      .footer {
+        position: absolute;
+        left: 15mm;
+        right: 15mm;
+        bottom: 8mm;
+        display: flex;
+        justify-content: space-between;
+        font-family: "Jost", sans-serif;
+        font-size: 7.5px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header class="header">
+        <ul class="contact">
+          <li>Product Designer &nbsp;·&nbsp; Data Products</li>
+          <li>preeti.soreng@gmail.com</li>
+          <li>6+ Years of Experience</li>
+        </ul>
+
+        <div class="polaroid">
+          <svg class="clip" viewBox="0 0 28 74" fill="none" aria-hidden="true">
+            <path
+              d="M20 20v36a6 6 0 0 1-12 0V16a9.5 9.5 0 0 1 19 0v42a13 13 0 0 1-26 0V22"
+              stroke="#8d8886"
+              stroke-width="3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <div class="frame">
+            <div class="initials">PS</div>
+            <img src="photo.png" alt="" onerror="this.remove()" />
+          </div>
+        </div>
+
+        <div class="name">
+          <h1>Preeti<br />Soreng</h1>
+        </div>
+
+        <p class="intro">
+          Product designer with 6+ years in data products, information design and problem solving. I
+          see design as a way to uncover meaning and create clarity where complexity exists —
+          turning intricate challenges into intuitive, thoughtful experiences, and complex ideas
+          into data stories.
+        </p>
+      </header>
+
+      <section class="experience">
+        <div class="section-head">
+          <span class="dot"></span>
+          <h2>EXPERIENCE</h2>
+          <span class="rule"></span>
+        </div>
+
+        <aside class="skills">
+          <div class="skills-title">SKILLS</div>
+
+          <div class="skill">
+            <span>System Thinking</span>
+            <div class="dots">
+              <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i
+              ><i class="on"></i>
+            </div>
+          </div>
+          <div class="skill">
+            <span>Design Systems</span>
+            <div class="dots">
+              <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i
+              ><i class="on"></i>
+            </div>
+          </div>
+          <div class="skill">
+            <span>UI Design</span>
+            <div class="dots">
+              <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i>
+            </div>
+          </div>
+          <div class="skill">
+            <span>UX Architecture</span>
+            <div class="dots">
+              <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i>
+            </div>
+          </div>
+          <div class="skill">
+            <span>Data Visualisation</span>
+            <div class="dots">
+              <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i>
+            </div>
+          </div>
+          <div class="skill">
+            <span>User Research</span>
+            <div class="dots">
+              <i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i>
+            </div>
+          </div>
+
+          <div class="tags">
+            <b>Beyond Work</b>
+            <em>Miniature Paintings</em>
+            <em>Pen Illustrations</em>
+            <em>Pencil Sketches</em>
+          </div>
+        </aside>
+
+        <div class="entry">
+          <div class="when">
+            <div class="yr">2025</div>
+            <div class="org">MathCo · NucliOS</div>
+            <div class="role">Centralized Ecosystem &amp; Platform Architecture</div>
+          </div>
+          <p>
+            Unified scattered products into a single centralized NucliOS ecosystem. Designed
+            structured workflows, artifact organization and project-based management, and created a
+            collaborative workspace serving multiple personas and teams. Worked across persona
+            frameworks, usability analytics and scalable governance systems.
+          </p>
+        </div>
+
+        <div class="entry">
+          <div class="when">
+            <div class="yr">2024</div>
+            <div class="org">MathCo · NucliOS</div>
+            <div class="role">Modular Bento Theme &amp; Design Leadership</div>
+          </div>
+          <p>
+            Redesigned the platform around a modular, Bento-inspired theme, building flexible and
+            reusable components adaptable to varied business needs. Mentored and trained
+            campus-hired designers, and initiated the Decision Flow project to capture user needs
+            and improve feature prioritisation.
+          </p>
+        </div>
+
+        <div class="entry">
+          <div class="when">
+            <div class="yr">2023</div>
+            <div class="org">MathCo · NucliOS</div>
+            <div class="role">Rebrand &amp; Brand Alignment</div>
+          </div>
+          <p>
+            Co.dx was rebranded as NucliOS. Redesigned the platform to align with new MathCo brand
+            guidelines, introduced a grid-based visual system and created the organisation's first
+            design system — establishing scalable, consistent UX foundations across the platform.
+          </p>
+        </div>
+
+        <div class="entry">
+          <div class="when">
+            <div class="yr">2022</div>
+            <div class="org">MathCo · Co.dx</div>
+            <div class="role">Internal AI Platform &amp; UX Foundations</div>
+          </div>
+          <p>
+            Worked on the internal AI platform Co.dx, accelerating project delivery through reusable
+            artifacts and workflows. Ran user research and usability feedback cycles that measurably
+            improved platform usability, and designed foundational product features.
+          </p>
+        </div>
+      </section>
+
+      <section class="education">
+        <div class="section-head">
+          <span class="dot"></span>
+          <h2>FOUNDATION</h2>
+          <span class="rule"></span>
+        </div>
+
+        <div class="edu-grid">
+          <div>
+            <div class="yr">2019</div>
+            <h3>Transition into UX</h3>
+            <p>
+              Joined as the first UX designer at a data science company. Introduced design-thinking
+              practice across multiple data products and simplified complex analytics workflows into
+              intuitive user experiences.
+            </p>
+          </div>
+          <div>
+            <div class="yr">2014 – 2018</div>
+            <h3>Fashion Design</h3>
+            <p>
+              Began a career in fashion design across boutique, retail and export houses. Built
+              foundations in aesthetics, storytelling and execution, alongside collaboration, client
+              communication and business workflows.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <div class="footer">
+        <span>Preeti Kanchan Soreng</span>
+        <span>preeti.soreng@gmail.com</span>
+      </div>
+    </div>
+  </body>
+</html>

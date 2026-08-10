@@ -1,0 +1,616 @@
+@import "tailwindcss";
+
+/* The design is a fixed 1512 x 7633 canvas. The page is rendered at that exact
+   size and centred; narrower viewports scroll rather than reflow, so the
+   composition matches Figma pixel for pixel. */
+html,
+body {
+  margin: 0;
+  background: #ffffff;
+}
+
+/* Smooth in-page jumps for the nav's fragment links, unless the visitor has
+   asked the OS to reduce motion. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  display: flex;
+  justify-content: center;
+}
+
+/* ==========================================================================
+   Motion + glass
+   --------------------------------------------------------------------------
+   Scroll-reveal, glass surfaces and hero parallax, in the vein of the Fluence
+   template: long expo-out easing, a rise that comes with a short defocus, and
+   frosted panels lit from their top edge.
+
+   Everything here is additive and inert until `src/motion.ts` puts
+   `motion-ready` on <html>. That only happens once the module bundle runs, so
+   a page opened over file:// — where the module is CORS-blocked — keeps every
+   element at its final, fully visible state. Hiding is opt-in, never the
+   default; nothing can strand content at opacity 0.
+   ========================================================================== */
+
+:root {
+  /* Framer's house easing: fast out of the gate, long settle. */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --reveal-dur: 900ms;
+
+  /* Driven from JS on scroll; the hero art reads them for parallax. */
+  --sy: 0px;
+  --hero-progress: 0;
+}
+
+/* --- Scroll reveal ------------------------------------------------------ */
+
+/* The hidden state applies only once JS has taken over, and only to elements
+   that have not yet been let in. `.is-in` is also applied synchronously to
+   whatever is already on screen at startup, so nothing above the fold blinks. */
+/* `.reveal` is an alias for the attribute, for components that only forward a
+   className and have nowhere to put a data attribute — the shared <Figure/>
+   renders a bare <img>, for one. Both forms behave identically. */
+html.motion-ready [data-reveal],
+html.motion-ready .reveal {
+  opacity: 0;
+  transform: translate3d(0, var(--reveal-y, 32px), 0) scale(var(--reveal-scale, 0.97));
+  /* Kept small on purpose: an animated blur repaints the element every frame,
+     and several of these wrap large image blocks. 5px is enough to read as a
+     pull into focus without the repaint cost of a showy value. */
+  filter: blur(var(--reveal-blur, 5px));
+  transition:
+    opacity var(--reveal-dur) var(--ease-out-expo) var(--reveal-delay, 0ms),
+    transform var(--reveal-dur) var(--ease-out-expo) var(--reveal-delay, 0ms),
+    filter var(--reveal-dur) var(--ease-out-expo) var(--reveal-delay, 0ms);
+}
+
+html.motion-ready [data-reveal].is-in,
+html.motion-ready .reveal.is-in {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+/* Variants. `data-reveal` on its own is the plain rise. */
+html.motion-ready [data-reveal="left"] {
+  transform: translate3d(-40px, 0, 0) scale(0.98);
+}
+html.motion-ready [data-reveal="right"] {
+  transform: translate3d(40px, 0, 0) scale(0.98);
+}
+html.motion-ready [data-reveal="scale"] {
+  --reveal-y: 0px;
+  --reveal-scale: 0.92;
+}
+html.motion-ready [data-reveal="top"] {
+  --reveal-y: -60px;
+  --reveal-scale: 1;
+}
+html.motion-ready [data-reveal="bottom"] {
+  --reveal-y: 100px;
+  --reveal-scale: 1;
+}
+/* For the pastel work cards: a taller rise, so the grid deals itself in. */
+html.motion-ready [data-reveal="card"] {
+  --reveal-y: 56px;
+  --reveal-scale: 0.96;
+  --reveal-blur: 6px;
+}
+
+/* Stagger helpers — cheaper to read in the markup than inline styles. */
+[data-reveal-delay="1"] {
+  --reveal-delay: 90ms;
+}
+[data-reveal-delay="2"] {
+  --reveal-delay: 180ms;
+}
+[data-reveal-delay="3"] {
+  --reveal-delay: 270ms;
+}
+[data-reveal-delay="4"] {
+  --reveal-delay: 360ms;
+}
+[data-reveal-delay="5"] {
+  --reveal-delay: 450ms;
+}
+
+/* --- Scroll cue --------------------------------------------------------- */
+
+/* The label is the invitation; once it has been taken, only the mark needs to
+   stay. `scrolled` lands on <html> from motion.js the moment the page moves, so
+   the text bows out on the first scroll and the button carries on alone.
+
+   Opacity rather than `display: none`, for two reasons: it can transition, and
+   it leaves the text in the accessibility tree, so the link keeps reading as
+   "Scroll down" to a screen reader long after it has stopped saying so on
+   screen. If motion.js never runs, the class never lands and the label simply
+   stays — the same fail-open the reveals use. */
+.scroll-cue-label {
+  transition:
+    opacity 320ms var(--ease-out-expo),
+    transform 320ms var(--ease-out-expo);
+}
+
+html.scrolled .scroll-cue-label {
+  opacity: 0;
+  transform: translateY(4px);
+}
+
+/* --- Glass -------------------------------------------------------------- */
+
+/* Frosted panel. The inset top highlight is what sells the material: it reads
+   as light catching a bevelled edge, and without it a blurred panel just looks
+   like a translucent rectangle. */
+.glass {
+  background: rgba(255, 255, 255, 0.55);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow:
+    0 8px 32px rgba(83, 83, 152, 0.096),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+/* Tinted variant: keeps a card's pastel identity but lets the glow behind it
+   through. `--glass-tint` is set per card in the markup. */
+.glass-tint {
+  background: color-mix(in srgb, var(--glass-tint, #ffffff) 62%, rgba(255, 255, 255, 0.35));
+  -webkit-backdrop-filter: blur(16px) saturate(170%);
+  backdrop-filter: blur(16px) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow:
+    0 10px 34px rgba(83, 83, 152, 0.104),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+/* Browsers without backdrop-filter get the flat pastel back, so the cards stay
+   legible rather than going milky. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass-tint {
+    background: var(--glass-tint, #ffffff);
+  }
+  .glass {
+    background: rgba(255, 255, 255, 0.92);
+  }
+}
+
+/* The featured-work cards. A heavier, whiter pane than `.glass-tint`, in the
+   idiom of the reference sheet: the surface reads as frosted glass first and
+   takes its colour second, where `.glass-tint` mixed the pastel in at 62% and
+   read as a tinted panel that happened to be blurred.
+
+   The colour arrives as a bloom rather than a fill — a radial wash rising from
+   just below the bottom edge, so it is strongest where the card meets the page
+   and has faded out well before the title. That is what keeps the type on plain
+   white and lets each card keep its identity without shouting it.
+
+   Two rims, not one: a white border for the outer edge and a brighter inset
+   line along the top with a fainter one along the bottom. The pair is what
+   sells the material — a single flat border reads as an outline, while a lit
+   top edge and a dim bottom edge read as a pane with thickness.
+
+   Deliberately separate from `.glass-tint`, which the case-study figures also
+   use; those want the flatter, more saturated pane they already have. */
+.glass-card {
+  background:
+    radial-gradient(
+      118% 88% at 50% 106%,
+      color-mix(in srgb, var(--glass-tint, #ffffff) 82%, transparent) 0%,
+      rgba(255, 255, 255, 0) 72%
+    ),
+    linear-gradient(
+      158deg,
+      rgba(255, 255, 255, 0.88) 0%,
+      rgba(255, 255, 255, 0.6) 54%,
+      rgba(255, 255, 255, 0.72) 100%
+    );
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  backdrop-filter: blur(22px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow:
+    0 18px 44px -12px rgba(83, 83, 152, 0.2),
+    0 4px 12px -4px rgba(83, 83, 152, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.45);
+}
+
+/* `.lift:hover` rewrites `box-shadow` wholesale, which would drop both inset
+   rims the moment a card is hovered and flatten it mid-interaction. This
+   restates them alongside the deeper lift shadow; two classes beat one, so it
+   wins without `!important`. */
+.glass-card.lift:hover {
+  box-shadow:
+    0 30px 66px -16px rgba(83, 83, 152, 0.26),
+    0 6px 16px -6px rgba(83, 83, 152, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.45);
+}
+
+/* Without a backdrop filter the white gradient has nothing to blur and the
+   card goes milky, so the pane falls back to near-opaque white and keeps the
+   bloom on top of it. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass-card {
+    background:
+      radial-gradient(
+        118% 88% at 50% 106%,
+        color-mix(in srgb, var(--glass-tint, #ffffff) 82%, transparent) 0%,
+        rgba(255, 255, 255, 0) 72%
+      ),
+      rgba(255, 255, 255, 0.94);
+  }
+}
+
+/* Specular sweep across a card's top-left corner. Purely decorative, so it is
+   pointer-transparent and hidden from assistive tech by the markup. */
+.glass-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.55) 0%,
+    rgba(255, 255, 255, 0.12) 26%,
+    rgba(255, 255, 255, 0) 52%
+  );
+  pointer-events: none;
+}
+
+/* --- Ambient glow ------------------------------------------------------- */
+
+/* Soft colour blooms behind the white sections. They give the frosted cards
+   something to actually refract; over flat white, glass reads as nothing.
+
+   A radial gradient rather than a solid disc under `filter: blur()`. The blur
+   would be a full-size offscreen pass per bloom, and these sit directly behind
+   four backdrop-filtered cards — each card would then have to re-blur an
+   already-blurred layer every frame, which is enough to stall the compositor
+   on a page this tall. The gradient is the same soft falloff for free. */
+.glow {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 9999px;
+  background: radial-gradient(closest-side, var(--glow) 0%, rgba(255, 255, 255, 0) 100%);
+}
+
+/* --- Nav ----------------------------------------------------------------- */
+
+/* Underline that grows from the centre on hover. */
+.nav-link {
+  position: relative;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 6px;
+  height: 1.5px;
+  width: 0;
+  background: currentColor;
+  border-radius: 1px;
+  transform: translateX(-50%);
+  transition:
+    width 420ms var(--ease-out-expo),
+    opacity 420ms var(--ease-out-expo);
+  opacity: 0;
+}
+.nav-link:hover::after,
+.nav-link:focus-visible::after {
+  width: calc(100% - 2px);
+  opacity: 0.9;
+}
+
+/* The section you are on wears the same underline, already drawn. It is the
+   landing page's answer to the underlined tab on the case-study nav: the same
+   mark, arrived at rather than grown, so hovering it changes nothing. */
+.nav-link.is-current::after {
+  width: calc(100% - 2px);
+  opacity: 0.9;
+}
+
+/* --- Hero parallax ------------------------------------------------------ */
+
+/* Depth layers. The scalar picks how far each drifts against the scroll; the
+   art nearest the viewer travels furthest, as in the Fluence hero. */
+html.motion-ready .parallax {
+  transform: translate3d(0, calc(var(--sy) * var(--depth, 0.1)), 0);
+  will-change: transform;
+}
+
+/* --- Card interaction --------------------------------------------------- */
+
+/* The lift uses the standalone `translate`/`scale` properties rather than
+   `transform`. A card is both a reveal target and hover-liftable, and the
+   reveal owns `transform` — writing both to that one property would mean the
+   settled `transform: none` silently beat the hover. These compose instead. */
+.lift {
+  transition:
+    translate 620ms var(--ease-out-expo),
+    scale 620ms var(--ease-out-expo),
+    box-shadow 620ms var(--ease-out-expo);
+}
+.lift:hover {
+  translate: 0 -10px;
+  box-shadow:
+    0 26px 60px rgba(83, 83, 152, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+.lift:active {
+  translate: 0 -4px;
+  scale: 0.995;
+  transition-duration: 180ms;
+}
+
+/* --- Reduced motion ------------------------------------------------------
+   `MotionConfig reducedMotion="user"` covers the Framer Motion components; the
+   CSS-driven work above needs its own opt-out. Reveals collapse to a plain
+   fade, and the parallax and lift stop moving entirely. */
+@media (prefers-reduced-motion: reduce) {
+  html.motion-ready [data-reveal] {
+    transform: none;
+    filter: none;
+    transition: opacity 400ms ease var(--reveal-delay, 0ms);
+  }
+  html.motion-ready .parallax {
+    transform: none;
+  }
+  .lift,
+  .lift:hover,
+  .lift:active {
+    translate: none;
+    scale: none;
+    transition: box-shadow 300ms ease;
+  }
+  .nav-link::after {
+    transition: none;
+  }
+}
+
+/* --- Hide scrollbars for nav tabs --- */
+.no-scrollbar::-webkit-scrollbar,
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar,
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* --- Mobile responsiveness ----------------------------------------------
+   Everything below is phone-only, and the breakpoint has to stay that way.
+
+   It used to open at `max-width: 1512px` — the width of the design canvas —
+   which meant it fired on essentially every laptop. Forcing `width: 100%` on
+   `div[data-name]` squeezed each page's root while the elements inside kept
+   their 1512-based absolute coordinates, so every page sheared sideways on a
+   normal desktop window.
+
+   768px is Tailwind's `md`, the same line the layouts switch on: below it the
+   flow layouts and the mobile landing page take over and these overrides are
+   wanted; above it the canvas keeps its true width and a narrow window scrolls,
+   which is the behaviour the design was built for. */
+
+@media (max-width: 767px) {
+  html,
+  body {
+    overflow-x: hidden;
+    width: 100%;
+  }
+
+  body {
+    display: block;
+  }
+
+  /* Root container responsiveness */
+  div[data-name],
+  div[data-name="Landing Page"],
+  .w-\[1512px\] {
+    width: 100% !important;
+    max-width: 100vw !important;
+    box-sizing: border-box;
+  }
+
+  /* Inner column widths */
+  .w-\[1352px\],
+  .w-\[1112px\],
+  .w-\[1047px\],
+  .w-\[1036px\],
+  .w-\[1025px\],
+  .w-\[962px\],
+  .w-\[886px\] {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box;
+  }
+
+  .mx-\[80px\] {
+    margin-left: 1rem !important;
+    margin-right: 1rem !important;
+    width: calc(100% - 2rem) !important;
+  }
+
+  .mx-auto {
+    padding-left: 1rem;
+    padding-right: 1rem;
+    box-sizing: border-box;
+  }
+}
+
+/* Also phone-only. At its old 1024px this wrapped desktop flex rows and shrank
+   the display type on tablets and small laptops, where the fixed canvas is
+   still the layout being shown. */
+@media (max-width: 767px) {
+  /* Flex side-by-side layouts stack vertically on mobile */
+  .flex:not(.items-center) {
+    flex-wrap: wrap;
+  }
+
+  .w-\[655px\],
+  .w-\[640px\],
+  .w-\[638px\],
+  .w-\[346px\],
+  .w-\[333px\],
+  .w-\[301px\],
+  .w-\[411px\],
+  .w-\[439px\],
+  .w-\[496px\],
+  .w-\[520px\],
+  .w-\[594px\],
+  .w-\[596px\],
+  .w-\[316px\],
+  .w-\[515px\],
+  .w-\[850px\] {
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+
+  .ml-\[124px\],
+  .ml-\[111px\],
+  .ml-\[148px\],
+  .ml-\[150px\],
+  .ml-\[53px\],
+  .ml-\[62px\],
+  .ml-\[203px\] {
+    margin-left: 0 !important;
+    margin-top: 1.5rem !important;
+  }
+
+  .gap-\[120px\] {
+    gap: 2rem !important;
+  }
+
+  /* Responsive typography scaling */
+  .text-\[72px\] {
+    font-size: 2.5rem !important;
+    line-height: 1.15 !important;
+  }
+
+  .text-\[48px\],
+  .text-\[45px\],
+  .text-\[42px\],
+  .text-\[40px\] {
+    font-size: 1.85rem !important;
+    line-height: 1.25 !important;
+  }
+
+  /* Images fit their container.
+     `height` is deliberately not forced here. An `!important` height beats even
+     an inline style, so it silently overrode anything sized on purpose — the
+     footer's social marks were set to 17-19px and rendered at 43. Images that
+     do not size themselves already get `height: auto` from Tailwind's
+     preflight, so this only needs to cap the width. */
+  /* `max-w-none` is how the Figma crops and the footer's two-frame sprite say
+     "I am deliberately wider than my box, and my box clips me". Forcing the cap
+     on those blanks them out, so they are exempt. */
+  img:not([class*="max-w-none"]),
+  svg:not([class*="max-w-none"]) {
+    max-width: 100% !important;
+  }
+
+  /* No height rule here on purpose. Tailwind's preflight already gives images
+     `height: auto`, at a specificity that any utility or inline style beats —
+     which is the behaviour we want. Restating it here only outranked things
+     like `h-full` and flattened them. */
+
+  /* Center cover page hero elements on mobile naturally (not fixed) */
+  .h-\[866px\],
+  .h-\[921px\],
+  .h-\[1404px\] {
+    height: auto !important;
+    min-height: auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    text-align: center !important;
+    padding: 2rem 1rem 2rem 1rem !important;
+    gap: 1.25rem !important;
+    position: relative !important;
+    box-sizing: border-box !important;
+  }
+
+  .h-\[866px\] > *,
+  .h-\[921px\] > *,
+  .h-\[1404px\] > * {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    transform: none !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    text-align: center !important;
+    max-width: 100% !important;
+  }
+
+  .h-\[866px\] img,
+  .h-\[921px\] img,
+  .h-\[1404px\] img,
+  .h-\[866px\] figure,
+  .h-\[921px\] figure,
+  .h-\[1404px\] figure,
+  .h-\[866px\] .reveal,
+  .h-\[921px\] .reveal,
+  .h-\[1404px\] .reveal {
+    margin-left: auto !important;
+    margin-right: auto !important;
+    max-width: 100% !important;
+    height: auto !important;
+    display: block !important;
+    align-self: center !important;
+  }
+
+  /* Other Projects footer container: vertical card stacking on mobile */
+  div[data-reveal="card"] {
+    flex-direction: column !important;
+    width: 100% !important;
+  }
+
+  div[data-reveal="card"] > a,
+  div[data-reveal="card"] > div {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  /* Sticky Header on mobile */
+  .sticky {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    z-index: 50;
+  }
+}
+
+@media (max-width: 640px) {
+  .px-\[48px\] {
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+  }
+
+  .py-\[48px\] {
+    padding-top: 1.25rem !important;
+    padding-bottom: 1.25rem !important;
+  }
+
+  .text-\[72px\] {
+    font-size: 2rem !important;
+  }
+
+  .text-\[28px\] {
+    font-size: 1.35rem !important;
+  }
+
+  .pt-\[105px\],
+  .pt-\[181px\],
+  .pt-\[111px\],
+  .pt-\[106px\] {
+    padding-top: 2.5rem !important;
+  }
+}
