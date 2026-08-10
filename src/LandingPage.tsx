@@ -94,6 +94,24 @@ const depth = (d: number) => ({ "--depth": d }) as CSSProperties;
  */
 const HERO_LIFT = -0.14;
 
+/**
+ * Depth for the recognition block, and the one thing that lets it be both
+ * hidden at rest and arriving early.
+ *
+ * Those two are in direct conflict at page speed. Staying off the first screen
+ * means starting below the fold, and from there the block's midpoint cannot
+ * reach the middle of the screen until roughly a screen and a half of scroll —
+ * which is the "cards parked at the bottom" reading we were trying to lose.
+ * Travelling faster than the page breaks the tie: it starts under the fold and
+ * still centres in about half a screen.
+ *
+ * Deeper than HERO_LIFT on purpose. The clouds it sits on are climbing at 1.14,
+ * so anything matched to them arrives no sooner than they do; at 1.32 the block
+ * gains on the art it overlaps, which is what buys the early arrival and reads
+ * as the certificates being nearer the viewer than the sky behind them.
+ */
+const RECOGNITION_LIFT = -0.32;
+
 /** Roboto in the design is the variable font pinned to width 100. */
 const roboto = { fontVariationSettings: '"wdth" 100' } as const;
 
@@ -196,7 +214,7 @@ export default function LandingPage() {
          scrollable box, so anything calling scrollIntoView — or a stray
          trackpad swipe — could shunt the whole page sideways and expose them.
          `clip` clips without creating a scroll container. */
-        className="bg-[rgba(255,255,255,0)] border-[3px] border-solid border-white h-[7173px] hidden md:block overflow-clip relative shrink-0 w-[1512px]"
+        className="bg-[rgba(255,255,255,0)] border-[3px] border-solid border-white h-[7233px] hidden md:block overflow-clip relative shrink-0 w-[1512px]"
         data-node-id="40000489:4879"
         data-name="Landing Page"
       >
@@ -654,96 +672,106 @@ export default function LandingPage() {
               top of the art it now overlaps. The inner gap comes in with it so
               the cards land in the cloud tail instead of the white below.
 
-              780px still centred the section 568px into the scroll — most of a
-              screen past where the first flick actually lands, which read as
-              the cards sitting low on the page rather than being the thing you
-              had arrived at. At 580 the group spans 577-889 against a 730px
-              viewport, so its midpoint crosses the middle of the screen around
-              368px of scroll: roughly half a screen, which is about what one
-              flick covers. The lower canvas came up the same 200px, so this
-              buys its earlier arrival from the hero's headroom rather than
-              from the gap underneath.
+              It is meant to be absent from the first screen and to arrive on
+              the scroll, so 770 puts its top 40px under a 730px fold rather
+              than letting the heading peek in at rest. Sitting that low it
+              cannot also arrive early at page speed, so the travel does that
+              instead: on RECOGNITION_LIFT the group spans 770-1082 and its
+              midpoint crosses the middle of the screen around 425px of scroll,
+              a bit over half a screen.
 
-              It carries no depth of its own on purpose. Everything above is on
-              HERO_LIFT and climbing; this staying at page speed is what makes
-              the certificates settle into the middle of the screen while the
-              fold slides off the top of it. */}
+              Two transforms cannot share one element. `[data-reveal]` animates
+              `transform` and so does `.parallax`, and the parallax rule is the
+              later of the two — put both here and the entrance silently loses
+              its rise, keeping only the fade. Hence the wrapper: travel
+              outside, entrance in. `-translate-x-1/2` is safe alongside it
+              because Tailwind v4 centres with the `translate` property, which
+              composes rather than overwrites.
+
+              Being below the fold, "hidden at rest" is viewport-dependent in a
+              way absolute positioning cannot fix: past about 770px of viewport
+              the heading starts to show again. */}
           <div
-            className="-translate-x-1/2 absolute content-stretch flex flex-col gap-[48px] items-start leading-[0] left-1/2 top-[580px]"
-            data-node-id="40000489:4932"
-            data-reveal
+            className="-translate-x-1/2 absolute left-1/2 parallax top-[770px]"
+            style={depth(RECOGNITION_LIFT)}
           >
             <div
-              className="[word-break:break-word] flex flex-col font-['Jost'] font-normal justify-center min-w-full relative shrink-0 text-[#535398] text-[28px] text-center tracking-[1.12px] w-[min-content]"
-              data-node-id="40000489:4933"
-            >
-              <p className="leading-[48px]">RECOGNITION</p>
-            </div>
-            <div
-              className="grid-cols-[max-content] grid-rows-[max-content] inline-grid place-items-start relative shrink-0"
-              data-node-id="40000489:4934"
+              className="content-stretch flex flex-col gap-[48px] items-start leading-[0]"
+              data-node-id="40000489:4932"
+              data-reveal
             >
               <div
-                className="[grid-area:1/1] flex h-[215.662px] items-center justify-center ml-0 mt-0 relative w-[301.991px]"
-                data-node-id="40000489:4935"
+                className="[word-break:break-word] flex flex-col font-['Jost'] font-normal justify-center min-w-full relative shrink-0 text-[#535398] text-[28px] text-center tracking-[1.12px] w-[min-content]"
+                data-node-id="40000489:4933"
               >
-                <div className="-rotate-6 flex-none">
-                  <div className="bg-[#d8f5b8] h-[187px] overflow-clip relative rounded-[8px] w-[284px]">
-                    <div
-                      className="absolute h-[214px] left-0 top-[-13px] w-[284px]"
-                      data-node-id="40000489:4936"
-                      data-name="image 25"
-                    >
-                      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-                        <img
-                          alt=""
-                          className="absolute h-[100.11%] left-0 max-w-none top-[-0.06%] w-full"
-                          src={imgImage25}
-                        />
-                      </div>
-                    </div>
-                  </div>
-                </div>
+                <p className="leading-[48px]">RECOGNITION</p>
               </div>
               <div
-                className="[grid-area:1/1] flex h-[205.658px] items-center justify-center ml-[259.48px] mt-[9.91px] relative w-[286.377px]"
-                data-node-id="40000489:4937"
+                className="grid-cols-[max-content] grid-rows-[max-content] inline-grid place-items-start relative shrink-0"
+                data-node-id="40000489:4934"
               >
-                <div className="-scale-y-100 flex-none rotate-4">
-                  <div className="bg-[#d8f5b8] h-[187px] overflow-clip relative rounded-[8px] w-[274px]">
-                    <div
-                      className="absolute flex h-[202px] items-center justify-center left-[-1px] top-[-7px] w-[285px]"
-                      data-node-id="40000489:4938"
-                    >
-                      <div className="-scale-y-100 flex-none">
-                        <div className="h-[202px] relative w-[285px]" data-name="image 26">
+                <div
+                  className="[grid-area:1/1] flex h-[215.662px] items-center justify-center ml-0 mt-0 relative w-[301.991px]"
+                  data-node-id="40000489:4935"
+                >
+                  <div className="-rotate-6 flex-none">
+                    <div className="bg-[#d8f5b8] h-[187px] overflow-clip relative rounded-[8px] w-[284px]">
+                      <div
+                        className="absolute h-[214px] left-0 top-[-13px] w-[284px]"
+                        data-node-id="40000489:4936"
+                        data-name="image 25"
+                      >
+                        <div className="absolute inset-0 overflow-hidden pointer-events-none">
                           <img
                             alt=""
-                            className="absolute inset-0 max-w-none object-cover pointer-events-none size-full"
-                            src={imgImage26}
+                            className="absolute h-[100.11%] left-0 max-w-none top-[-0.06%] w-full"
+                            src={imgImage25}
                           />
                         </div>
                       </div>
                     </div>
                   </div>
                 </div>
-              </div>
-              <div
-                className="[grid-area:1/1] flex h-[211.041px] items-center justify-center ml-[503.21px] mt-[4.74px] relative w-[299.217px]"
-                data-node-id="40000489:4939"
-              >
-                <div className="flex-none rotate-5">
-                  <div className="bg-[#d8f5b8] h-[187px] overflow-clip relative rounded-[8px] w-[284px]">
-                    <div
-                      className="absolute h-[204px] left-0 top-[-8px] w-[285.383px]"
-                      data-node-id="40000489:4940"
-                      data-name="Creating_Elevated_Experience_Value_Award_13515228 1"
-                    >
-                      <img
-                        alt=""
-                        className="absolute inset-0 max-w-none object-cover pointer-events-none size-full"
-                        src={imgCreatingElevatedExperienceValueAward135152281}
-                      />
+                <div
+                  className="[grid-area:1/1] flex h-[205.658px] items-center justify-center ml-[259.48px] mt-[9.91px] relative w-[286.377px]"
+                  data-node-id="40000489:4937"
+                >
+                  <div className="-scale-y-100 flex-none rotate-4">
+                    <div className="bg-[#d8f5b8] h-[187px] overflow-clip relative rounded-[8px] w-[274px]">
+                      <div
+                        className="absolute flex h-[202px] items-center justify-center left-[-1px] top-[-7px] w-[285px]"
+                        data-node-id="40000489:4938"
+                      >
+                        <div className="-scale-y-100 flex-none">
+                          <div className="h-[202px] relative w-[285px]" data-name="image 26">
+                            <img
+                              alt=""
+                              className="absolute inset-0 max-w-none object-cover pointer-events-none size-full"
+                              src={imgImage26}
+                            />
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div
+                  className="[grid-area:1/1] flex h-[211.041px] items-center justify-center ml-[503.21px] mt-[4.74px] relative w-[299.217px]"
+                  data-node-id="40000489:4939"
+                >
+                  <div className="flex-none rotate-5">
+                    <div className="bg-[#d8f5b8] h-[187px] overflow-clip relative rounded-[8px] w-[284px]">
+                      <div
+                        className="absolute h-[204px] left-0 top-[-8px] w-[285.383px]"
+                        data-node-id="40000489:4940"
+                        data-name="Creating_Elevated_Experience_Value_Award_13515228 1"
+                      >
+                        <img
+                          alt=""
+                          className="absolute inset-0 max-w-none object-cover pointer-events-none size-full"
+                          src={imgCreatingElevatedExperienceValueAward135152281}
+                        />
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -775,7 +803,7 @@ export default function LandingPage() {
           carry a `top` that no longer generates a box, kept in step only so the
           source stays readable. */}
         <div
-          className="absolute content-stretch flex flex-col gap-[4px] items-center left-[calc(8.33%+165.5px)] scroll-mt-[64px] top-[1100px] w-[912px]"
+          className="absolute content-stretch flex flex-col gap-[4px] items-center left-[calc(8.33%+165.5px)] scroll-mt-[64px] top-[1160px] w-[912px]"
           data-node-id="40000489:4941"
           data-reveal
           id="featured-works"
@@ -1070,7 +1098,7 @@ export default function LandingPage() {
 
         {/* About me — portrait card */}
         <div
-          className="absolute flex h-[555.682px] items-center justify-center left-[calc(50%+2px)] top-[2467px] w-[473.457px]"
+          className="absolute flex h-[555.682px] items-center justify-center left-[calc(50%+2px)] top-[2527px] w-[473.457px]"
           data-node-id="40000489:5010"
           data-reveal="scale"
         >
@@ -1106,7 +1134,7 @@ export default function LandingPage() {
         </div>
 
         <div
-          className="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute flex flex-col font-['Jost'] font-normal justify-center leading-[0] left-1/2 scroll-mt-[64px] text-[#535398] text-[28px] text-center top-[2288px] tracking-[1.12px] whitespace-nowrap"
+          className="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute flex flex-col font-['Jost'] font-normal justify-center leading-[0] left-1/2 scroll-mt-[64px] text-[#535398] text-[28px] text-center top-[2348px] tracking-[1.12px] whitespace-nowrap"
           data-node-id="40000489:5016"
           data-reveal
           id="about-me"
@@ -1114,7 +1142,7 @@ export default function LandingPage() {
           <p className="leading-[48px]">ABOUT ME</p>
         </div>
         <div
-          className="-translate-y-1/2 [word-break:break-word] absolute flex flex-col font-['Jost'] font-normal justify-center leading-[0] left-[360.5px] text-[#535398] text-[28px] top-[4870px] tracking-[1.12px] whitespace-nowrap"
+          className="-translate-y-1/2 [word-break:break-word] absolute flex flex-col font-['Jost'] font-normal justify-center leading-[0] left-[360.5px] text-[#535398] text-[28px] top-[4930px] tracking-[1.12px] whitespace-nowrap"
           data-node-id="40000489:5018"
           data-reveal
         >
@@ -1122,7 +1150,7 @@ export default function LandingPage() {
         </div>
 
         <div
-          className="absolute content-stretch flex flex-col items-start left-[calc(8.33%+205.5px)] top-[2904px] w-[391px]"
+          className="absolute content-stretch flex flex-col items-start left-[calc(8.33%+205.5px)] top-[2964px] w-[391px]"
           data-node-id="40000489:5019"
           data-reveal="left"
           data-name="Container"
@@ -1145,7 +1173,7 @@ export default function LandingPage() {
           </div>
         </div>
         <div
-          className="absolute content-stretch flex flex-col items-start left-[calc(16.67%+163px)] top-[2970px] w-[410px]"
+          className="absolute content-stretch flex flex-col items-start left-[calc(16.67%+163px)] top-[3030px] w-[410px]"
           data-node-id="40000489:5022"
           data-reveal="left"
           data-reveal-delay="1"
@@ -1168,7 +1196,7 @@ export default function LandingPage() {
           </div>
         </div>
         <div
-          className="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute flex flex-col font-['Jost'] font-[400] justify-center leading-[0] left-[calc(33.33%+160.5px)] text-[34px] text-[#2d2d2d] text-center top-[2773px] uppercase whitespace-nowrap"
+          className="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute flex flex-col font-['Jost'] font-[400] justify-center leading-[0] left-[calc(33.33%+160.5px)] text-[34px] text-[#2d2d2d] text-center top-[2833px] uppercase whitespace-nowrap"
           data-node-id="40000489:5025"
           data-reveal
         >
@@ -1182,11 +1210,11 @@ export default function LandingPage() {
 
         {/* Skill bubbles */}
         <div
-          className="absolute contents left-[calc(8.33%+151.5px)] top-[2603px]"
+          className="absolute contents left-[calc(8.33%+151.5px)] top-[2663px]"
           data-node-id="40000489:5026"
         >
           <div
-            className="absolute left-[calc(8.33%+154px)] size-[157.275px] top-[2606px]"
+            className="absolute left-[calc(8.33%+154px)] size-[157.275px] top-[2666px]"
             data-node-id="40000489:5027"
           >
             <img
@@ -1196,7 +1224,7 @@ export default function LandingPage() {
             />
           </div>
           <div
-            className="-translate-x-1/2 [word-break:break-word] absolute font-['Roboto'] font-normal h-[33px] leading-[0] left-[calc(8.33%+232px)] text-[#292967] text-[16px] text-center top-[2669px] w-[104px]"
+            className="-translate-x-1/2 [word-break:break-word] absolute font-['Roboto'] font-normal h-[33px] leading-[0] left-[calc(8.33%+232px)] text-[#292967] text-[16px] text-center top-[2729px] w-[104px]"
             data-node-id="40000489:5028"
             style={roboto}
           >
@@ -1205,11 +1233,11 @@ export default function LandingPage() {
           </div>
         </div>
         <div
-          className="absolute contents left-[calc(33.33%+76px)] top-[2574px]"
+          className="absolute contents left-[calc(33.33%+76px)] top-[2634px]"
           data-node-id="40000489:5029"
         >
           <div
-            className="absolute left-[calc(33.33%+77px)] size-[102px] top-[2577px]"
+            className="absolute left-[calc(33.33%+77px)] size-[102px] top-[2637px]"
             data-node-id="40000489:5030"
           >
             <img
@@ -1219,7 +1247,7 @@ export default function LandingPage() {
             />
           </div>
           <p
-            className="-translate-x-1/2 [word-break:break-word] absolute font-['Roboto'] font-normal leading-[normal] left-[calc(33.33%+129px)] text-[#292967] text-[14px] text-center top-[2620px] whitespace-nowrap"
+            className="-translate-x-1/2 [word-break:break-word] absolute font-['Roboto'] font-normal leading-[normal] left-[calc(33.33%+129px)] text-[#292967] text-[14px] text-center top-[2680px] whitespace-nowrap"
             data-node-id="40000489:5031"
             style={roboto}
           >
@@ -1227,11 +1255,11 @@ export default function LandingPage() {
           </p>
         </div>
         <div
-          className="absolute contents left-[calc(16.67%+183px)] top-[2554px]"
+          className="absolute contents left-[calc(16.67%+183px)] top-[2614px]"
           data-node-id="40000489:5032"
         >
           <div
-            className="absolute left-[calc(16.67%+185px)] size-[136px] top-[2557px]"
+            className="absolute left-[calc(16.67%+185px)] size-[136px] top-[2617px]"
             data-node-id="40000489:5033"
           >
             <img
@@ -1241,7 +1269,7 @@ export default function LandingPage() {
             />
           </div>
           <p
-            className="-translate-x-1/2 [word-break:break-word] absolute font-['Roboto'] font-normal h-[22.276px] leading-[normal] left-[calc(25%+127px)] text-[#292967] text-[16px] text-center top-[2603.9px] w-[82.069px]"
+            className="-translate-x-1/2 [word-break:break-word] absolute font-['Roboto'] font-normal h-[22.276px] leading-[normal] left-[calc(25%+127px)] text-[#292967] text-[16px] text-center top-[2663.9px] w-[82.069px]"
             data-node-id="40000489:5034"
             style={roboto}
           >
@@ -1249,11 +1277,11 @@ export default function LandingPage() {
           </p>
         </div>
         <div
-          className="absolute contents left-[calc(8.33%+222.5px)] top-[2475px]"
+          className="absolute contents left-[calc(8.33%+222.5px)] top-[2535px]"
           data-node-id="40000489:5035"
         >
           <div
-            className="absolute left-[calc(8.33%+225px)] size-[118px] top-[2478px]"
+            className="absolute left-[calc(8.33%+225px)] size-[118px] top-[2538px]"
             data-node-id="40000489:5036"
           >
             <img
@@ -1263,7 +1291,7 @@ export default function LandingPage() {
             />
           </div>
           <p
-            className="-translate-x-1/2 [word-break:break-word] absolute font-['Roboto'] font-normal h-[19.328px] leading-[normal] left-[calc(16.67%+158px)] text-[#292967] text-[14px] text-center top-[2517.69px] w-[71.207px]"
+            className="-translate-x-1/2 [word-break:break-word] absolute font-['Roboto'] font-normal h-[19.328px] leading-[normal] left-[calc(16.67%+158px)] text-[#292967] text-[14px] text-center top-[2577.69px] w-[71.207px]"
             data-node-id="40000489:5037"
             style={roboto}
           >
@@ -1271,11 +1299,11 @@ export default function LandingPage() {
           </p>
         </div>
         <div
-          className="absolute contents left-[calc(16.67%+173px)] top-[2690px]"
+          className="absolute contents left-[calc(16.67%+173px)] top-[2750px]"
           data-node-id="40000489:5038"
         >
           <div
-            className="absolute h-[112px] left-[calc(16.67%+175px)] top-[2693px] w-[110px]"
+            className="absolute h-[112px] left-[calc(16.67%+175px)] top-[2753px] w-[110px]"
             data-node-id="40000489:5039"
           >
             <img
@@ -1285,7 +1313,7 @@ export default function LandingPage() {
             />
           </div>
           <p
-            className="-translate-x-1/2 [word-break:break-word] absolute font-['Roboto'] font-normal h-[20px] leading-[normal] left-[calc(16.67%+231px)] text-[#292967] text-[14px] text-center top-[2729px] w-[94px]"
+            className="-translate-x-1/2 [word-break:break-word] absolute font-['Roboto'] font-normal h-[20px] leading-[normal] left-[calc(16.67%+231px)] text-[#292967] text-[14px] text-center top-[2789px] w-[94px]"
             data-node-id="40000489:5040"
             style={roboto}
           >
@@ -1293,11 +1321,11 @@ export default function LandingPage() {
           </p>
         </div>
         <div
-          className="absolute contents left-[calc(25%+105.5px)] top-[2445px]"
+          className="absolute contents left-[calc(25%+105.5px)] top-[2505px]"
           data-node-id="40000489:5041"
         >
           <div
-            className="absolute left-[calc(25%+107px)] size-[109px] top-[2448px]"
+            className="absolute left-[calc(25%+107px)] size-[109px] top-[2508px]"
             data-node-id="40000489:5042"
           >
             <img
@@ -1307,7 +1335,7 @@ export default function LandingPage() {
             />
           </div>
           <p
-            className="-translate-x-1/2 [word-break:break-word] absolute font-['Roboto'] font-normal h-[25.727px] leading-[normal] left-[calc(25%+162.24px)] text-[#292967] text-[14px] text-center top-[2483.1px] w-[62.286px]"
+            className="-translate-x-1/2 [word-break:break-word] absolute font-['Roboto'] font-normal h-[25.727px] leading-[normal] left-[calc(25%+162.24px)] text-[#292967] text-[14px] text-center top-[2543.1px] w-[62.286px]"
             data-node-id="40000489:5043"
             style={roboto}
           >
@@ -1317,11 +1345,11 @@ export default function LandingPage() {
 
         {/* Timeline logo chips */}
         <div
-          className="-translate-x-1/2 absolute contents left-[calc(20.83%+134.62px)] top-[3247.24px]"
+          className="-translate-x-1/2 absolute contents left-[calc(20.83%+134.62px)] top-[3307.24px]"
           data-node-id="40000489:5044"
         >
           <div
-            className="-translate-x-1/2 absolute flex h-[116.296px] items-center justify-center left-[calc(29.17%+70.87px)] top-[3313.28px] w-[107.738px]"
+            className="-translate-x-1/2 absolute flex h-[116.296px] items-center justify-center left-[calc(29.17%+70.87px)] top-[3373.28px] w-[107.738px]"
             data-node-id="40000489:5045"
           >
             <div className="flex-none rotate-12">
@@ -1360,7 +1388,7 @@ export default function LandingPage() {
             </div>
           </div>
           <div
-            className="-translate-x-1/2 absolute flex h-[108.744px] items-center justify-center left-[calc(16.67%+134.43px)] top-[3296px] w-[98.856px]"
+            className="-translate-x-1/2 absolute flex h-[108.744px] items-center justify-center left-[calc(16.67%+134.43px)] top-[3356px] w-[98.856px]"
             data-node-id="40000489:5048"
           >
             <div className="-rotate-6 flex-none">
@@ -1396,7 +1424,7 @@ export default function LandingPage() {
             </div>
           </div>
           <div
-            className="-translate-x-1/2 absolute flex h-[105.957px] items-center justify-center left-[calc(20.83%+141.82px)] top-[3250.24px] w-[95.649px]"
+            className="-translate-x-1/2 absolute flex h-[105.957px] items-center justify-center left-[calc(20.83%+141.82px)] top-[3310.24px] w-[95.649px]"
             data-node-id="40000489:5051"
           >
             <div className="-rotate-4 flex-none">
@@ -1433,7 +1461,7 @@ export default function LandingPage() {
 
         {/* Timeline entries */}
         <div
-          className="absolute content-stretch flex flex-col gap-[4px] h-[138px] items-center justify-center left-[calc(33.33%+136.29px)] overflow-clip top-[3278.92px] w-[546px]"
+          className="absolute content-stretch flex flex-col gap-[4px] h-[138px] items-center justify-center left-[calc(33.33%+136.29px)] overflow-clip top-[3338.92px] w-[546px]"
           data-node-id="40000489:5054"
           data-reveal
           data-name="Container"
@@ -1494,7 +1522,7 @@ export default function LandingPage() {
         </div>
 
         <div
-          className="absolute content-stretch flex flex-col gap-[4px] h-[138px] items-center justify-center left-[calc(41.67%+54.5px)] overflow-clip top-[3753px] w-[546px]"
+          className="absolute content-stretch flex flex-col gap-[4px] h-[138px] items-center justify-center left-[calc(41.67%+54.5px)] overflow-clip top-[3813px] w-[546px]"
           data-node-id="40000489:5061"
           data-reveal
           data-name="Container"
@@ -1560,7 +1588,7 @@ export default function LandingPage() {
         </div>
 
         <div
-          className="absolute content-stretch flex flex-col gap-[4px] h-[138px] items-center justify-center left-[calc(8.33%+198.5px)] overflow-clip top-[3538.92px] w-[546px]"
+          className="absolute content-stretch flex flex-col gap-[4px] h-[138px] items-center justify-center left-[calc(8.33%+198.5px)] overflow-clip top-[3598.92px] w-[546px]"
           data-node-id="40000489:5068"
           data-reveal
           data-name="Container"
@@ -1621,7 +1649,7 @@ export default function LandingPage() {
         </div>
 
         <div
-          className="absolute content-stretch flex flex-col gap-[4px] h-[138px] items-center justify-center left-[calc(8.33%+188.5px)] overflow-clip top-[3977px] w-[546px]"
+          className="absolute content-stretch flex flex-col gap-[4px] h-[138px] items-center justify-center left-[calc(8.33%+188.5px)] overflow-clip top-[4037px] w-[546px]"
           data-node-id="40000489:5075"
           data-reveal
           data-name="Container"
@@ -1685,7 +1713,7 @@ export default function LandingPage() {
         </div>
 
         <div
-          className="absolute content-stretch flex flex-col gap-[4px] h-[137px] items-center justify-center left-[calc(41.67%+81.5px)] overflow-clip top-[4201px] w-[462px]"
+          className="absolute content-stretch flex flex-col gap-[4px] h-[137px] items-center justify-center left-[calc(41.67%+81.5px)] overflow-clip top-[4261px] w-[462px]"
           data-node-id="40000489:5082"
           data-reveal
           data-name="Container"
@@ -1752,7 +1780,7 @@ export default function LandingPage() {
         </div>
 
         <div
-          className="absolute content-stretch flex flex-col gap-[4px] items-center justify-center left-[calc(8.33%+200.5px)] overflow-clip top-[4439px] w-[587px]"
+          className="absolute content-stretch flex flex-col gap-[4px] items-center justify-center left-[calc(8.33%+200.5px)] overflow-clip top-[4499px] w-[587px]"
           data-node-id="40000489:5089"
           data-reveal
           data-name="Container"
@@ -1821,7 +1849,7 @@ export default function LandingPage() {
 
         {/* Timeline company cards */}
         <div
-          className="absolute flex h-[93.182px] items-center justify-center left-[calc(58.33%-27.5px)] top-[3540px] w-[342.533px]"
+          className="absolute flex h-[93.182px] items-center justify-center left-[calc(58.33%-27.5px)] top-[3600px] w-[342.533px]"
           data-node-id="40000489:5096"
           data-reveal="scale"
         >
@@ -1870,7 +1898,7 @@ export default function LandingPage() {
         </div>
 
         <div
-          className="absolute flex h-[93.182px] items-center justify-center left-[calc(8.33%+183.5px)] top-[3763px] w-[342.533px]"
+          className="absolute flex h-[93.182px] items-center justify-center left-[calc(8.33%+183.5px)] top-[3823px] w-[342.533px]"
           data-node-id="40000489:5102"
           data-reveal="scale"
         >
@@ -1921,7 +1949,7 @@ export default function LandingPage() {
         </div>
 
         <div
-          className="absolute flex h-[93.182px] items-center justify-center left-[calc(50%+73px)] top-[3993px] w-[342.533px]"
+          className="absolute flex h-[93.182px] items-center justify-center left-[calc(50%+73px)] top-[4053px] w-[342.533px]"
           data-node-id="40000489:5108"
           data-reveal="scale"
         >
@@ -1983,7 +2011,7 @@ export default function LandingPage() {
         </div>
 
         <div
-          className="absolute flex h-[93.182px] items-center justify-center left-[calc(8.33%+213.5px)] top-[4219px] w-[342.533px]"
+          className="absolute flex h-[93.182px] items-center justify-center left-[calc(8.33%+213.5px)] top-[4279px] w-[342.533px]"
           data-node-id="40000489:5115"
           data-reveal="scale"
         >
@@ -2045,7 +2073,7 @@ export default function LandingPage() {
         </div>
 
         <div
-          className="-translate-x-1/2 absolute flex h-[105.957px] items-center justify-center left-[calc(70.83%-73.93px)] top-[4426.02px] w-[95.649px]"
+          className="-translate-x-1/2 absolute flex h-[105.957px] items-center justify-center left-[calc(70.83%-73.93px)] top-[4486.02px] w-[95.649px]"
           data-node-id="40000489:5122"
           data-reveal="scale"
         >
@@ -2101,7 +2129,7 @@ export default function LandingPage() {
         </div>
 
         <div
-          className="-translate-x-1/2 absolute flex h-[105.957px] items-center justify-center left-[calc(79.17%-121.56px)] top-[4454.79px] w-[95.649px]"
+          className="-translate-x-1/2 absolute flex h-[105.957px] items-center justify-center left-[calc(79.17%-121.56px)] top-[4514.79px] w-[95.649px]"
           data-node-id="40000489:5127"
           data-reveal="scale"
           data-reveal-delay="1"
@@ -2144,7 +2172,7 @@ export default function LandingPage() {
             takes no pointer events. */}
         <div
           aria-hidden
-          className="absolute h-[1180px] left-0 pointer-events-none top-[1080px] w-[1512px]"
+          className="absolute h-[1180px] left-0 pointer-events-none top-[1140px] w-[1512px]"
         >
           {[
             /* Opacities are half what they were: at full strength the bloom
@@ -2162,7 +2190,7 @@ export default function LandingPage() {
 
         {/* Work cards */}
         <a
-          className="absolute block glass-sheen glass-card h-[404px] left-[calc(8.33%+165.5px)] lift overflow-clip rounded-[28px] top-[1245px] w-[435px]"
+          className="absolute block glass-sheen glass-card h-[404px] left-[calc(8.33%+165.5px)] lift overflow-clip rounded-[28px] top-[1305px] w-[435px]"
           data-reveal="card"
           style={{ "--glass-tint": "#f4e3d7" } as CSSProperties}
           data-node-id="40000566:23828"
@@ -2214,7 +2242,7 @@ export default function LandingPage() {
         </a>
 
         <a
-          className="absolute block glass-sheen glass-card h-[404px] left-[calc(8.33%+165.5px)] lift overflow-clip rounded-[28px] top-[1711px] w-[435px]"
+          className="absolute block glass-sheen glass-card h-[404px] left-[calc(8.33%+165.5px)] lift overflow-clip rounded-[28px] top-[1771px] w-[435px]"
           data-reveal="card"
           style={{ "--glass-tint": "#ffdeea" } as CSSProperties}
           data-node-id="40000566:23847"
@@ -2269,7 +2297,7 @@ export default function LandingPage() {
         </a>
 
         <a
-          className="absolute block glass-sheen glass-card h-[404px] left-[calc(50%+27px)] lift overflow-clip rounded-[28px] top-[1245px] w-[435px]"
+          className="absolute block glass-sheen glass-card h-[404px] left-[calc(50%+27px)] lift overflow-clip rounded-[28px] top-[1305px] w-[435px]"
           data-reveal="card"
           data-reveal-delay="1"
           style={{ "--glass-tint": "#f3f0ce" } as CSSProperties}
@@ -2325,7 +2353,7 @@ export default function LandingPage() {
         </a>
 
         <div
-          className="absolute glass-sheen glass-card h-[404px] left-[calc(50%+27px)] lift overflow-clip rounded-[28px] top-[1711px] w-[435px]"
+          className="absolute glass-sheen glass-card h-[404px] left-[calc(50%+27px)] lift overflow-clip rounded-[28px] top-[1771px] w-[435px]"
           data-reveal="card"
           data-reveal-delay="1"
           style={{ "--glass-tint": "#dcf7ff" } as CSSProperties}
@@ -2366,7 +2394,7 @@ export default function LandingPage() {
 
         {/* Free-time galleries */}
         <div
-          className="absolute content-stretch flex flex-col gap-[36px] items-start left-[360.5px] top-[4943px] w-[785px]"
+          className="absolute content-stretch flex flex-col gap-[36px] items-start left-[360.5px] top-[5003px] w-[785px]"
           data-node-id="40000667:3507"
           data-reveal
         >
