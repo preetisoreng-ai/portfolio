@@ -1,0 +1,1357 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 13,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "2 tl.fromTo() calls target \"#s01-stage\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#s01-stage",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\vanguard\\Downloads\\terminal\\portfolio\\decision-flow-video\\compositions\\s01.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 0s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      },
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "2 tl.fromTo() calls target \"#s02-stage\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#s02-stage",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\vanguard\\Downloads\\terminal\\portfolio\\decision-flow-video\\compositions\\s02.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 0s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      },
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "2 tl.fromTo() calls target \"#s03-stage\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#s03-stage",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\vanguard\\Downloads\\terminal\\portfolio\\decision-flow-video\\compositions\\s03.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 0s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      },
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "2 tl.fromTo() calls target \"#s04-stage\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#s04-stage",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\vanguard\\Downloads\\terminal\\portfolio\\decision-flow-video\\compositions\\s04.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 0s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      },
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "2 tl.fromTo() calls target \"#s05-stage\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#s05-stage",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\vanguard\\Downloads\\terminal\\portfolio\\decision-flow-video\\compositions\\s05.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 0s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      },
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "2 tl.fromTo() calls target \"#s06-stage\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#s06-stage",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\vanguard\\Downloads\\terminal\\portfolio\\decision-flow-video\\compositions\\s06.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 0s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      },
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "2 tl.fromTo() calls target \"#s07-stage\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#s07-stage",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\vanguard\\Downloads\\terminal\\portfolio\\decision-flow-video\\compositions\\s07.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 0s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      },
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "2 tl.fromTo() calls target \"#s08-stage\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#s08-stage",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\vanguard\\Downloads\\terminal\\portfolio\\decision-flow-video\\compositions\\s08.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 0s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      },
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "2 tl.fromTo() calls target \"#s09-stage\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#s09-stage",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\vanguard\\Downloads\\terminal\\portfolio\\decision-flow-video\\compositions\\s09.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 0s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      },
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "2 tl.fromTo() calls target \"#s10-stage\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#s10-stage",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\vanguard\\Downloads\\terminal\\portfolio\\decision-flow-video\\compositions\\s10.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 0s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      },
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "2 tl.fromTo() calls target \"#s11-stage\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#s11-stage",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\vanguard\\Downloads\\terminal\\portfolio\\decision-flow-video\\compositions\\s11.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 0s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      },
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "5 tl.fromTo() calls target \"proxy (unresolved DOM association)\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "proxy (unresolved DOM association)",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\vanguard\\Downloads\\terminal\\portfolio\\decision-flow-video\\compositions\\s11.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 1.5s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      },
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "2 tl.fromTo() calls target \"#s12-stage\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#s12-stage",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\vanguard\\Downloads\\terminal\\portfolio\\decision-flow-video\\compositions\\s12.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 0s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      }
+    ],
+    "filesScanned": 15
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 1,
+    "findings": [
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 7.139,
+        "selector": "#s01-img",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": 383.66,
+          "top": 452.11,
+          "right": 1536.34,
+          "bottom": 1234.89,
+          "width": 1152.69,
+          "height": 782.78
+        },
+        "containerSelector": "#root",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "bottom": 154.89
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/s01.html",
+        "bbox": {
+          "x": 383.66,
+          "y": 452.11,
+          "width": 1152.69,
+          "height": 782.78
+        },
+        "firstSeen": 7.139,
+        "lastSeen": 7.139,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          7.139
+        ]
+      }
+    ],
+    "duration": 128.503,
+    "samples": [
+      7.139,
+      21.417,
+      35.695,
+      49.973,
+      64.251,
+      78.53,
+      92.808,
+      107.086,
+      121.364
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 1,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      7.139,
+      35.695,
+      64.251,
+      92.808,
+      121.364
+    ],
+    "checked": 50,
+    "passed": 50
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 16,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 7 text elements stay under it for 0.5 s or more, the smallest \"Intro\" at 16 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "Intro",
+        "selector": "#rail-i0 > em:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/rail.html",
+        "bbox": {
+          "x": 160,
+          "y": 982,
+          "width": 65.2,
+          "height": 20
+        },
+        "time": 0.215,
+        "times": [
+          0.215,
+          9.01,
+          37.328,
+          57.065,
+          78.303,
+          99.327,
+          110.483
+        ],
+        "fontPx": 16,
+        "floorPx": 28,
+        "seconds": 8.796,
+        "elements": [
+          {
+            "selector": "#rail-i0 > em:nth-of-type(1)",
+            "text": "Intro",
+            "fontPx": 16,
+            "time": 0.215,
+            "seconds": 8.796
+          },
+          {
+            "selector": "#rail-i1 > em:nth-of-type(1)",
+            "text": "Problem",
+            "fontPx": 16,
+            "time": 9.01,
+            "seconds": 28.319
+          },
+          {
+            "selector": "#rail-i2 > em:nth-of-type(1)",
+            "text": "Process",
+            "fontPx": 16,
+            "time": 37.328,
+            "seconds": 19.737
+          },
+          {
+            "selector": "#rail-i3 > em:nth-of-type(1)",
+            "text": "Insights",
+            "fontPx": 16,
+            "time": 57.065,
+            "seconds": 21.024
+          },
+          {
+            "selector": "#rail-i4 > em:nth-of-type(1)",
+            "text": "Outcomes",
+            "fontPx": 16,
+            "time": 78.303,
+            "seconds": 20.81
+          },
+          {
+            "selector": "#rail-i5 > em:nth-of-type(1)",
+            "text": "Impact",
+            "fontPx": 16,
+            "time": 99.327,
+            "seconds": 10.941
+          },
+          {
+            "selector": "#rail-i6 > em:nth-of-type(1)",
+            "text": "Learnings",
+            "fontPx": 16,
+            "time": 110.483,
+            "seconds": 13.086
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and \"NUCLIOS · CASE STUDY\" renders at 22 px for 8.58 s: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "NUCLIOS · CASE STUDY",
+        "selector": "#s01-tag",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s01.html",
+        "bbox": {
+          "x": 771.14,
+          "y": 119.96,
+          "width": 377.72,
+          "height": 26
+        },
+        "time": 0.429,
+        "times": [
+          0.429
+        ],
+        "fontPx": 22,
+        "floorPx": 28,
+        "seconds": 8.582,
+        "elements": [
+          {
+            "selector": "#s01-tag",
+            "text": "NUCLIOS · CASE STUDY",
+            "fontPx": 22,
+            "time": 0.429,
+            "seconds": 8.582
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Making the enterprise decision journey visible, traceable...\" (8 words) is on screen 2.07 s (±0.01 s), under its 2.17 s floor: hold it about 0.5 s + 0.3 s a word (2.90 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Making the enterprise decision journey visible, traceable & faster",
+        "selector": "#s01-sub",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s01.html",
+        "bbox": {
+          "x": 408.61,
+          "y": 378.66,
+          "width": 1102.7799999999997,
+          "height": 44
+        },
+        "time": 6.744,
+        "words": 8,
+        "seconds": 2.065,
+        "floorSeconds": 2.175,
+        "measured": [
+          {
+            "time": 6.221,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 6.436,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 6.65,
+            "opacity": 0.25,
+            "heightPx": 44
+          },
+          {
+            "time": 6.865,
+            "opacity": 0.78,
+            "heightPx": 44
+          },
+          {
+            "time": 7.079,
+            "opacity": 0.98,
+            "heightPx": 44
+          },
+          {
+            "time": 7.294,
+            "opacity": 1,
+            "heightPx": 44
+          },
+          {
+            "time": 7.509,
+            "opacity": 1,
+            "heightPx": 44
+          },
+          {
+            "time": 8.152,
+            "opacity": 1,
+            "heightPx": 44
+          },
+          {
+            "time": 8.367,
+            "opacity": 1,
+            "heightPx": 44
+          },
+          {
+            "time": 8.581,
+            "opacity": 0.99,
+            "heightPx": 44
+          },
+          {
+            "time": 8.796,
+            "opacity": 0.55,
+            "heightPx": 44
+          },
+          {
+            "time": 9.01,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 9.225,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 9.439,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and \"01 · Problem Statement\" renders at 22 px for 9.65 s: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "01 · Problem Statement",
+        "selector": "#s02-stage > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s02.html",
+        "bbox": {
+          "x": 222.9,
+          "y": 119.37,
+          "width": 399.22,
+          "height": 26.04
+        },
+        "time": 9.225,
+        "times": [
+          9.225
+        ],
+        "fontPx": 22,
+        "floorPx": 28,
+        "seconds": 9.654,
+        "elements": [
+          {
+            "selector": "#s02-stage > div:nth-of-type(1)",
+            "text": "01 · Problem Statement",
+            "fontPx": 22,
+            "time": 9.225,
+            "seconds": 9.654
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 4 text elements stay under it for 0.5 s or more, the smallest \"BEGINS\" at 20 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "BEGINS",
+        "selector": "#s03-n1 > small:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s03.html",
+        "bbox": {
+          "x": 201,
+          "y": 609.22,
+          "width": 98.36,
+          "height": 24
+        },
+        "time": 24.456,
+        "times": [
+          19.308,
+          24.456,
+          25.314,
+          27.031
+        ],
+        "fontPx": 20,
+        "floorPx": 28,
+        "seconds": 3.219,
+        "elements": [
+          {
+            "selector": "#s03-n1 > small:nth-of-type(1)",
+            "text": "BEGINS",
+            "fontPx": 20,
+            "time": 24.456,
+            "seconds": 3.219
+          },
+          {
+            "selector": "#s03-n2 > small:nth-of-type(1)",
+            "text": "EVOLVES",
+            "fontPx": 20,
+            "time": 25.314,
+            "seconds": 2.361
+          },
+          {
+            "selector": "#s03-n3 > small:nth-of-type(1)",
+            "text": "BECOMES",
+            "fontPx": 20,
+            "time": 27.031,
+            "seconds": 0.644
+          },
+          {
+            "selector": "#s03-stage > div:nth-of-type(1)",
+            "text": "01 · Problem Statement",
+            "fontPx": 22,
+            "time": 19.308,
+            "seconds": 8.367
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 6 text elements stay under it for 0.5 s or more, the smallest \"Goals\" at 22 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "Goals",
+        "selector": "#s04-stage > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s04.html",
+        "bbox": {
+          "x": 221.87,
+          "y": 118.78,
+          "width": 101.1,
+          "height": 26.08
+        },
+        "time": 27.889,
+        "times": [
+          27.889,
+          30.463,
+          30.892,
+          33.037,
+          34.325,
+          35.612
+        ],
+        "fontPx": 22,
+        "floorPx": 28,
+        "seconds": 9.44,
+        "elements": [
+          {
+            "selector": "#s04-stage > div:nth-of-type(1)",
+            "text": "Goals",
+            "fontPx": 22,
+            "time": 27.889,
+            "seconds": 9.44
+          },
+          {
+            "selector": "#s04-g1 > span:nth-of-type(1)",
+            "text": "01",
+            "fontPx": 26,
+            "time": 30.463,
+            "seconds": 6.866
+          },
+          {
+            "selector": "#s04-g2 > span:nth-of-type(1)",
+            "text": "02",
+            "fontPx": 26,
+            "time": 30.892,
+            "seconds": 6.437
+          },
+          {
+            "selector": "#s04-g3 > span:nth-of-type(1)",
+            "text": "03",
+            "fontPx": 26,
+            "time": 33.037,
+            "seconds": 4.292
+          },
+          {
+            "selector": "#s04-g4 > span:nth-of-type(1)",
+            "text": "04",
+            "fontPx": 26,
+            "time": 34.325,
+            "seconds": 3.004
+          },
+          {
+            "selector": "#s04-g5 > span:nth-of-type(1)",
+            "text": "05",
+            "fontPx": 26,
+            "time": 35.612,
+            "seconds": 1.717
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and \"02 · Design Process\" renders at 22 px for 9.65 s: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "02 · Design Process",
+        "selector": "#s05-stage > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s05.html",
+        "bbox": {
+          "x": 223.04,
+          "y": 119.45,
+          "width": 334.33,
+          "height": 26.04
+        },
+        "time": 37.543,
+        "times": [
+          37.543
+        ],
+        "fontPx": 22,
+        "floorPx": 28,
+        "seconds": 9.654,
+        "elements": [
+          {
+            "selector": "#s05-stage > div:nth-of-type(1)",
+            "text": "02 · Design Process",
+            "fontPx": 22,
+            "time": 37.543,
+            "seconds": 9.654
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 4 text elements stay under it for 0.5 s or more, the smallest \"02 · Design Process\" at 22 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "02 · Design Process",
+        "selector": "#s06-stage > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s06.html",
+        "bbox": {
+          "x": 223.19,
+          "y": 119.54,
+          "width": 334.26,
+          "height": 26.03
+        },
+        "time": 47.625,
+        "times": [
+          47.625,
+          54.49,
+          55.349,
+          56.207
+        ],
+        "fontPx": 22,
+        "floorPx": 28,
+        "seconds": 9.44,
+        "elements": [
+          {
+            "selector": "#s06-stage > div:nth-of-type(1)",
+            "text": "02 · Design Process",
+            "fontPx": 22,
+            "time": 47.625,
+            "seconds": 9.44
+          },
+          {
+            "selector": "#s06-p1 > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "C-level decision maker",
+            "fontPx": 24,
+            "time": 54.49,
+            "seconds": 2.575
+          },
+          {
+            "selector": "#s06-p2 > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "Bridges vision & execution",
+            "fontPx": 24,
+            "time": 55.349,
+            "seconds": 1.716
+          },
+          {
+            "selector": "#s06-p3 > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "Builds the models & insights",
+            "fontPx": 24,
+            "time": 56.207,
+            "seconds": 0.858
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 6 text elements stay under it for 0.5 s or more, the smallest \"03 · Insights\" at 22 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "03 · Insights",
+        "selector": "#s07-stage > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s07.html",
+        "bbox": {
+          "x": 223.04,
+          "y": 119.45,
+          "width": 217.54,
+          "height": 26.04
+        },
+        "time": 57.279,
+        "times": [
+          57.279,
+          61.355,
+          62.428,
+          63.286,
+          64.788,
+          66.075
+        ],
+        "fontPx": 22,
+        "floorPx": 28,
+        "seconds": 9.655,
+        "elements": [
+          {
+            "selector": "#s07-stage > div:nth-of-type(1)",
+            "text": "03 · Insights",
+            "fontPx": 22,
+            "time": 57.279,
+            "seconds": 9.655
+          },
+          {
+            "selector": "#s07-s2 > b:nth-of-type(1)",
+            "text": "VALIDATION",
+            "fontPx": 24.58,
+            "time": 62.428,
+            "seconds": 4.506
+          },
+          {
+            "selector": "#s07-s1 > b:nth-of-type(1)",
+            "text": "DISCOVERABILITY",
+            "fontPx": 24.77,
+            "time": 61.355,
+            "seconds": 5.579
+          },
+          {
+            "selector": "#s07-s4 > b:nth-of-type(1)",
+            "text": "COLLABORATION",
+            "fontPx": 24.88,
+            "time": 64.788,
+            "seconds": 2.146
+          },
+          {
+            "selector": "#s07-s3 > b:nth-of-type(1)",
+            "text": "COMPARISON& TRACK",
+            "fontPx": 25.83,
+            "time": 63.286,
+            "seconds": 3.648
+          },
+          {
+            "selector": "#s07-s5 > b:nth-of-type(1)",
+            "text": "APPROVAL",
+            "fontPx": 25.9,
+            "time": 66.075,
+            "seconds": 0.859
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 4 text elements stay under it for 0.5 s or more, the smallest \"EXECUTIVE\" at 20 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "EXECUTIVE",
+        "selector": "#s08-q1 > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s08.html",
+        "bbox": {
+          "x": 201,
+          "y": 866.51,
+          "width": 141.55,
+          "height": 24
+        },
+        "time": 69.293,
+        "times": [
+          67.148,
+          69.293,
+          71.653,
+          75.085
+        ],
+        "fontPx": 20,
+        "floorPx": 28,
+        "seconds": 8.796,
+        "elements": [
+          {
+            "selector": "#s08-q1 > span:nth-of-type(1)",
+            "text": "EXECUTIVE",
+            "fontPx": 20,
+            "time": 69.293,
+            "seconds": 8.796
+          },
+          {
+            "selector": "#s08-q2 > span:nth-of-type(1)",
+            "text": "MANAGER",
+            "fontPx": 20,
+            "time": 71.653,
+            "seconds": 6.436
+          },
+          {
+            "selector": "#s08-q3 > span:nth-of-type(1)",
+            "text": "ANALYST",
+            "fontPx": 20,
+            "time": 75.085,
+            "seconds": 3.004
+          },
+          {
+            "selector": "#s08-stage > div:nth-of-type(1)",
+            "text": "03 · Insights",
+            "fontPx": 22,
+            "time": 67.148,
+            "seconds": 10.941
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 6 text elements stay under it for 0.5 s or more, the smallest \"04 · Outcomes\" at 22 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "04 · Outcomes",
+        "selector": "#s09-stage > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s09.html",
+        "bbox": {
+          "x": 222.68,
+          "y": 119.24,
+          "width": 241.44,
+          "height": 26.05
+        },
+        "time": 78.303,
+        "times": [
+          78.303,
+          83.237,
+          84.31,
+          84.954,
+          86.67,
+          88.601
+        ],
+        "fontPx": 22,
+        "floorPx": 28,
+        "seconds": 12.658,
+        "elements": [
+          {
+            "selector": "#s09-stage > div:nth-of-type(1)",
+            "text": "04 · Outcomes",
+            "fontPx": 22,
+            "time": 78.303,
+            "seconds": 12.658
+          },
+          {
+            "selector": "#s09-f2 > span:nth-of-type(1)",
+            "text": "Filters, tags & smart suggestions across NucliOS",
+            "fontPx": 22.81,
+            "time": 84.31,
+            "seconds": 6.651
+          },
+          {
+            "selector": "#s09-f4 > span:nth-of-type(1)",
+            "text": "Validation markers & transparent data lineage",
+            "fontPx": 22.88,
+            "time": 86.67,
+            "seconds": 4.291
+          },
+          {
+            "selector": "#s09-f5 > span:nth-of-type(1)",
+            "text": "Understands context, summarises discussions, recommends actions and links past decisions to today’s",
+            "fontPx": 22.95,
+            "time": 88.601,
+            "seconds": 2.36
+          },
+          {
+            "selector": "#s09-f1 > span:nth-of-type(1)",
+            "text": "Relevant data & past decisions, without the hunt",
+            "fontPx": 24,
+            "time": 83.237,
+            "seconds": 7.724
+          },
+          {
+            "selector": "#s09-f3 > span:nth-of-type(1)",
+            "text": "Save, compare & build on alternatives",
+            "fontPx": 24,
+            "time": 84.954,
+            "seconds": 6.007
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Understands context, summarises discussions, recommends a...\" (12 words) is on screen 2.20 s (±0.01 s), under its 3.07 s floor: hold it about 0.5 s + 0.3 s a word (4.10 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Understands context, summarises discussions, recommends actions and links past decisions to today’s",
+        "selector": "#s09-f5",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s09.html",
+        "bbox": {
+          "x": 767.32,
+          "y": 712.35,
+          "width": 900.5600000000001,
+          "height": 58.710000000000036
+        },
+        "time": 88.574,
+        "words": 12,
+        "seconds": 2.199,
+        "floorSeconds": 3.075,
+        "measured": [
+          {
+            "time": 87.957,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 88.172,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 88.386,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 88.601,
+            "opacity": 0.69,
+            "heightPx": 59
+          },
+          {
+            "time": 88.815,
+            "opacity": 1,
+            "heightPx": 62
+          },
+          {
+            "time": 89.03,
+            "opacity": 1,
+            "heightPx": 62
+          },
+          {
+            "time": 89.244,
+            "opacity": 1,
+            "heightPx": 61
+          },
+          {
+            "time": 90.102,
+            "opacity": 1,
+            "heightPx": 61
+          },
+          {
+            "time": 90.317,
+            "opacity": 1,
+            "heightPx": 61
+          },
+          {
+            "time": 90.531,
+            "opacity": 1,
+            "heightPx": 61
+          },
+          {
+            "time": 90.746,
+            "opacity": 0.59,
+            "heightPx": 61
+          },
+          {
+            "time": 90.96,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 91.175,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 91.389,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 5 text elements stay under it for 0.5 s or more, the smallest \"Edits, discussion, approvals & rationale\" at 21 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "Edits, discussion, approvals & rationale",
+        "selector": "#s10-f1 > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s10.html",
+        "bbox": {
+          "x": 206.97,
+          "y": 464.94,
+          "width": 288.33,
+          "height": 48.63
+        },
+        "time": 94.393,
+        "times": [
+          91.175,
+          94.393,
+          95.036,
+          96.967,
+          98.469
+        ],
+        "fontPx": 20.58,
+        "floorPx": 28,
+        "seconds": 4.72,
+        "elements": [
+          {
+            "selector": "#s10-f1 > span:nth-of-type(1)",
+            "text": "Edits, discussion, approvals & rationale",
+            "fontPx": 20.58,
+            "time": 94.393,
+            "seconds": 4.72
+          },
+          {
+            "selector": "#s10-f2 > span:nth-of-type(1)",
+            "text": "Status changes & requests, in context",
+            "fontPx": 21.14,
+            "time": 95.036,
+            "seconds": 4.077
+          },
+          {
+            "selector": "#s10-f4 > span:nth-of-type(1)",
+            "text": "Who owns each step, what’s next",
+            "fontPx": 21.36,
+            "time": 98.469,
+            "seconds": 0.644
+          },
+          {
+            "selector": "#s10-stage > div:nth-of-type(1)",
+            "text": "04 · Outcomes",
+            "fontPx": 22,
+            "time": 91.175,
+            "seconds": 7.938
+          },
+          {
+            "selector": "#s10-f3 > span:nth-of-type(1)",
+            "text": "Structured feedback, reasons for denial",
+            "fontPx": 22,
+            "time": 96.967,
+            "seconds": 2.146
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 12 text elements stay under it for 0.5 s or more, the smallest \"05 · Impact\" at 22 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "05 · Impact",
+        "selector": "#s11-stage > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s11.html",
+        "bbox": {
+          "x": 223.41,
+          "y": 119.66,
+          "width": 187.01,
+          "height": 26.02
+        },
+        "time": 99.542,
+        "times": [
+          99.542,
+          99.971,
+          101.043,
+          101.043,
+          102.759,
+          102.759,
+          104.261,
+          104.261,
+          105.763,
+          105.763,
+          108.552,
+          108.552
+        ],
+        "fontPx": 22,
+        "floorPx": 28,
+        "seconds": 10.726,
+        "elements": [
+          {
+            "selector": "#s11-stage > div:nth-of-type(1)",
+            "text": "05 · Impact",
+            "fontPx": 22,
+            "time": 99.542,
+            "seconds": 10.726
+          },
+          {
+            "selector": "#s11-note",
+            "text": "Projected from the feature impact analysis",
+            "fontPx": 26,
+            "time": 99.971,
+            "seconds": 10.297
+          },
+          {
+            "selector": "#s11-n1",
+            "text": "36",
+            "fontPx": 26,
+            "time": 101.043,
+            "seconds": 9.225
+          },
+          {
+            "selector": "#s11-m1 > span:nth-of-type(1)",
+            "text": "faster discovery",
+            "fontPx": 26,
+            "time": 101.043,
+            "seconds": 9.225
+          },
+          {
+            "selector": "#s11-n2",
+            "text": "1",
+            "fontPx": 26,
+            "time": 102.759,
+            "seconds": 7.509
+          },
+          {
+            "selector": "#s11-m2 > span:nth-of-type(1)",
+            "text": "faster search",
+            "fontPx": 26,
+            "time": 102.759,
+            "seconds": 7.509
+          },
+          {
+            "selector": "#s11-n3",
+            "text": "16",
+            "fontPx": 26,
+            "time": 104.261,
+            "seconds": 6.007
+          },
+          {
+            "selector": "#s11-m3 > span:nth-of-type(1)",
+            "text": "less back & forth",
+            "fontPx": 26,
+            "time": 104.261,
+            "seconds": 6.007
+          },
+          {
+            "selector": "#s11-n4",
+            "text": "16",
+            "fontPx": 26,
+            "time": 105.763,
+            "seconds": 4.505
+          },
+          {
+            "selector": "#s11-m4 > span:nth-of-type(1)",
+            "text": "quicker approvals",
+            "fontPx": 26,
+            "time": 105.763,
+            "seconds": 4.505
+          },
+          {
+            "selector": "#s11-n5",
+            "text": "5",
+            "fontPx": 26,
+            "time": 108.552,
+            "seconds": 1.716
+          },
+          {
+            "selector": "#s11-m5 > span:nth-of-type(1)",
+            "text": "hours saved every week",
+            "fontPx": 26,
+            "time": 108.552,
+            "seconds": 1.716
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 4 text elements stay under it for 0.5 s or more, the smallest \"06 · Learnings\" at 22 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "06 · Learnings",
+        "selector": "#s12-stage > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s12.html",
+        "bbox": {
+          "x": 220.61,
+          "y": 118.07,
+          "width": 245.33,
+          "height": 26.12
+        },
+        "time": 110.483,
+        "times": [
+          110.483,
+          114.344,
+          116.489,
+          118.635
+        ],
+        "fontPx": 22,
+        "floorPx": 28,
+        "seconds": 11.37,
+        "elements": [
+          {
+            "selector": "#s12-stage > div:nth-of-type(1)",
+            "text": "06 · Learnings",
+            "fontPx": 22,
+            "time": 110.483,
+            "seconds": 11.37
+          },
+          {
+            "selector": "#s12-l1 > div:nth-of-type(1) > small:nth-of-type(1)",
+            "text": "Every stage hides micro-decisions, trade-offs and iterations.",
+            "fontPx": 26,
+            "time": 114.344,
+            "seconds": 7.509
+          },
+          {
+            "selector": "#s12-l2 > div:nth-of-type(1) > small:nth-of-type(1)",
+            "text": "The rationale behind a choice is as valuable as the choice.",
+            "fontPx": 26,
+            "time": 116.489,
+            "seconds": 5.364
+          },
+          {
+            "selector": "#s12-l3 > div:nth-of-type(1) > small:nth-of-type(1)",
+            "text": "Make every insight traceable back to its source.",
+            "fontPx": 26,
+            "time": 118.635,
+            "seconds": 3.218
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and \"LEAD PRODUCT DESIGNER · NUCLIOS\" renders at 22 px for 2.57 s: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "LEAD PRODUCT DESIGNER · NUCLIOS",
+        "selector": "#s13-meta",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s13.html",
+        "bbox": {
+          "x": 680.02,
+          "y": 670,
+          "width": 559.95,
+          "height": 26
+        },
+        "time": 125.929,
+        "times": [
+          125.929
+        ],
+        "fontPx": 22,
+        "floorPx": 28,
+        "seconds": 2.574,
+        "elements": [
+          {
+            "selector": "#s13-meta",
+            "text": "LEAD PRODUCT DESIGNER · NUCLIOS",
+            "fontPx": 22,
+            "time": 125.929,
+            "seconds": 2.574
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.2149999999999892,
+    "samples": 599
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

@@ -1,0 +1,47 @@
+<template>
+  <style>
+
+  #s01-root { position:absolute; inset:0; overflow:hidden; font-family:'Inter',sans-serif; color:#14142b;
+    background:
+      radial-gradient(ellipse 42% 54% at 12% 48%, rgba(213,224,255,.85) 0%, rgba(230,235,255,.35) 50%, transparent 74%),
+      radial-gradient(ellipse 44% 48% at 86% 40%, rgba(222,214,255,.75) 0%, rgba(235,238,255,.3) 58%, transparent 80%),
+      linear-gradient(180deg,#f9fbff 0%,#f1f4ff 50%,#f8f9ff 100%); }
+  .stage { position:absolute; inset:0; }
+  .kicker { position:absolute; left:160px; top:120px; font-weight:700; font-size:28px; letter-spacing:5px; color:#292967; text-transform:uppercase; }
+  .kicker b { display:inline-block; width:46px; height:2px; background:#292967; vertical-align:middle; margin-right:18px; }
+  .h { font-family:'Playfair Display',serif; font-weight:600; letter-spacing:-.01em; color:#0d0d1f; }
+  .card { background:rgba(255,255,255,.78); border:1px solid rgba(41,41,103,.12); border-radius:22px; box-shadow:0 20px 50px -24px rgba(41,41,103,.35); }
+  .chip { display:inline-flex; align-items:center; gap:14px; padding:18px 30px; border-radius:999px; background:#fff; border:1px solid rgba(41,41,103,.16); font-size:30px; font-weight:600; color:#292967; box-shadow:0 14px 34px -20px rgba(41,41,103,.45); }
+  .dot { width:14px; height:14px; border-radius:50%; background:#7b6cf6; display:inline-block; }
+  .shot { position:absolute; border-radius:18px; overflow:hidden; background:#fff; box-shadow:0 30px 70px -30px rgba(20,20,60,.45); border:1px solid rgba(41,41,103,.1); }
+  .shot img { display:block; width:100%; height:100%; object-fit:cover; }
+
+
+      #s01-title { position:absolute; left:0; right:0; top:170px; text-align:center; font-size:150px; }
+      #s01-sub { position:absolute; left:0; right:0; top:370px; text-align:center; font-size:36px; color:#36365a; }
+      #s01-tag { position:absolute; left:0; right:0; top:120px; text-align:center; font-size:28px; letter-spacing:6px; font-weight:700; color:#292967; }
+      #s01-img { left:410px; top:470px; width:1100px; height:747px; }
+    
+  </style>
+  <div id="s01-root" data-composition-id="s01" data-width="1920" data-height="1080" data-layout-allow-overlap>
+    <div id="s01-stage" class="stage" data-layout-allow-overflow>
+
+      <div id="s01-tag">NUCLIOS · CASE STUDY</div>
+      <div id="s01-title" class="h">Decision Flow</div>
+      <div id="s01-sub">Making the enterprise decision journey visible, traceable &amp; faster</div>
+      <div id="s01-img" class="shot" data-layout-ignore><img src="assets/img/csImage79.png" alt="" /></div>
+    
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s01-stage",{scale:1},{scale:1.035,duration:8.932,ease:"none"},0);
+    tl.fromTo("#s01-img",{scale:1},{scale:1.06,duration:8.932,ease:"none"},0);
+    
+    tl.fromTo("#s01-tag",{opacity:0},{opacity:1,duration:0.8,ease:"power2.out"},0.1);
+    tl.fromTo("#s01-img",{opacity:0,y:40},{opacity:1,y:0,duration:0.8,ease:"power3.out"},1.795);
+    tl.fromTo("#s01-sub",{opacity:0,y:40},{opacity:1,y:0,duration:0.8,ease:"power3.out"},2.632);
+    tl.to("#s01-stage",{opacity:0,duration:.35,ease:"power1.in"},8.532);
+    window.__timelines["s01"] = tl;
+  </script>
+</template>

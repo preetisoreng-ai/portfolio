@@ -1,0 +1,1 @@
+At MathCo, every decision spans many teams, personas, and tools. Data lived in NucliOS, in Excel, in dashboards, and in long email threads.

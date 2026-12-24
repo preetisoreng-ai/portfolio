@@ -1,0 +1,51 @@
+<template>
+  <style>
+
+  #s08-root { position:absolute; inset:0; overflow:hidden; font-family:'Inter',sans-serif; color:#14142b;
+    background:
+      radial-gradient(ellipse 42% 54% at 12% 48%, rgba(213,224,255,.85) 0%, rgba(230,235,255,.35) 50%, transparent 74%),
+      radial-gradient(ellipse 44% 48% at 86% 40%, rgba(222,214,255,.75) 0%, rgba(235,238,255,.3) 58%, transparent 80%),
+      linear-gradient(180deg,#f9fbff 0%,#f1f4ff 50%,#f8f9ff 100%); }
+  .stage { position:absolute; inset:0; }
+  .kicker { position:absolute; left:160px; top:120px; font-weight:700; font-size:28px; letter-spacing:5px; color:#292967; text-transform:uppercase; }
+  .kicker b { display:inline-block; width:46px; height:2px; background:#292967; vertical-align:middle; margin-right:18px; }
+  .h { font-family:'Playfair Display',serif; font-weight:600; letter-spacing:-.01em; color:#0d0d1f; }
+  .card { background:rgba(255,255,255,.78); border:1px solid rgba(41,41,103,.12); border-radius:22px; box-shadow:0 20px 50px -24px rgba(41,41,103,.35); }
+  .chip { display:inline-flex; align-items:center; gap:14px; padding:18px 30px; border-radius:999px; background:#fff; border:1px solid rgba(41,41,103,.16); font-size:30px; font-weight:600; color:#292967; box-shadow:0 14px 34px -20px rgba(41,41,103,.45); }
+  .dot { width:14px; height:14px; border-radius:50%; background:#7b6cf6; display:inline-block; }
+  .shot { position:absolute; border-radius:18px; overflow:hidden; background:#fff; box-shadow:0 30px 70px -30px rgba(20,20,60,.45); border:1px solid rgba(41,41,103,.1); }
+  .shot img { display:block; width:100%; height:100%; object-fit:cover; }
+
+
+      #s08-h { position:absolute; left:160px; top:190px; font-size:78px; }
+      .s08-q { position:absolute; top:360px; width:500px; height:560px; padding:40px; }
+      .s08-q img { width:100%; height:200px; object-fit:cover; border-radius:14px; margin-bottom:28px; }
+      .s08-q p { font-family:'Playfair Display',serif; font-style:italic; font-size:34px; line-height:1.3; color:#1b1b38; }
+      .s08-q span { position:absolute; left:40px; bottom:34px; font-size:28px; letter-spacing:3px; font-weight:700; color:#7b6cf6; }
+      #s08-q1 { left:160px; } #s08-q2 { left:710px; } #s08-q3 { left:1260px; }
+    
+  </style>
+  <div id="s08-root" data-composition-id="s08" data-width="1920" data-height="1080" data-layout-allow-overlap>
+    <div id="s08-stage" class="stage" data-layout-allow-overflow>
+
+      <div class="kicker"><b></b>03 · Insights</div>
+      <div id="s08-h" class="h">What people told us</div>
+      <div id="s08-q1" class="s08-q card"><img src="assets/img/csPersonaSarah.jpg" alt="" /><p>“I’m drowning in reports that don’t connect to each other.”</p><span>EXECUTIVE</span></div>
+      <div id="s08-q2" class="s08-q card"><img src="assets/img/csPersonaHarshad.jpg" alt="" /><p>“I spend half my time just moving information between people.”</p><span>MANAGER</span></div>
+      <div id="s08-q3" class="s08-q card"><img src="assets/img/csPersonaAryan.jpg" alt="" /><p>“I never know if anyone actually uses what I create.”</p><span>ANALYST</span></div>
+    
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s08-stage",{opacity:0},{opacity:1,duration:.5,ease:"power2.out"},0);tl.fromTo("#s08-stage",{scale:1},{scale:1.035,duration:11.125,ease:"none"},0);
+    
+    
+    tl.fromTo("#s08-h",{opacity:0,y:40},{opacity:1,y:0,duration:0.8,ease:"power3.out"},0.1);
+    tl.fromTo("#s08-q1",{opacity:0,y:40},{opacity:1,y:0,duration:0.8,ease:"power3.out"},2.031);
+    tl.fromTo("#s08-q2",{opacity:0,y:40},{opacity:1,y:0,duration:0.8,ease:"power3.out"},4.537);
+    tl.fromTo("#s08-q3",{opacity:0,y:40},{opacity:1,y:0,duration:0.8,ease:"power3.out"},7.82);
+    tl.to("#s08-stage",{opacity:0,duration:.35,ease:"power1.in"},10.725);
+    window.__timelines["s08"] = tl;
+  </script>
+</template>

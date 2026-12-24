@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin:0; padding:0; box-sizing:border-box; }
+      html, body { margin:0; width:1920px; height:1080px; overflow:hidden; background:#f4f6ff; }
+      #root { position:relative; width:100%; height:100%; }
+      #ground { position:absolute; inset:0; background:#f4f6ff; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="132.303" data-width="1920" data-height="1080">
+      <div id="ground"></div>
+      <div id="s01" data-composition-id="s01" data-composition-src="compositions/s01.html" data-start="0" data-duration="8.932" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="s02" data-composition-id="s02" data-composition-src="compositions/s02.html" data-start="8.932" data-duration="10.083" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="s03" data-composition-id="s03" data-composition-src="compositions/s03.html" data-start="19.015" data-duration="9.842" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="s04" data-composition-id="s04" data-composition-src="compositions/s04.html" data-start="28.857" data-duration="9.6" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="s05" data-composition-id="s05" data-composition-src="compositions/s05.html" data-start="38.457" data-duration="10.054" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="s06" data-composition-id="s06" data-composition-src="compositions/s06.html" data-start="48.511" data-duration="10.676" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="s07" data-composition-id="s07" data-composition-src="compositions/s07.html" data-start="59.187" data-duration="9.936" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="s08" data-composition-id="s08" data-composition-src="compositions/s08.html" data-start="69.123" data-duration="11.125" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="s09" data-composition-id="s09" data-composition-src="compositions/s09.html" data-start="80.248" data-duration="12.86" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="s10" data-composition-id="s10" data-composition-src="compositions/s10.html" data-start="93.108" data-duration="9.911" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="s11" data-composition-id="s11" data-composition-src="compositions/s11.html" data-start="103.019" data-duration="11.084" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="s12" data-composition-id="s12" data-composition-src="compositions/s12.html" data-start="114.103" data-duration="11.512" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="s13" data-composition-id="s13" data-composition-src="compositions/s13.html" data-start="125.615" data-duration="6.688" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="rail" data-composition-id="rail" data-composition-src="compositions/rail.html" data-start="0" data-duration="132.303" data-track-index="2" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:10"></div>
+      <audio id="vo-s01" class="clip" src="assets/audio/s01.wav" data-start="0.35" data-duration="8.132" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s02" class="clip" src="assets/audio/s02.wav" data-start="9.282" data-duration="9.283" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s03" class="clip" src="assets/audio/s03.wav" data-start="19.365" data-duration="7.842" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s04" class="clip" src="assets/audio/s04.wav" data-start="29.207" data-duration="8.8" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s05" class="clip" src="assets/audio/s05.wav" data-start="38.807" data-duration="9.254" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s06" class="clip" src="assets/audio/s06.wav" data-start="48.861" data-duration="8.876" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s07" class="clip" src="assets/audio/s07.wav" data-start="59.537" data-duration="9.136" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s08" class="clip" src="assets/audio/s08.wav" data-start="69.473" data-duration="10.325" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s09" class="clip" src="assets/audio/s09.wav" data-start="80.598" data-duration="12.06" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s10" class="clip" src="assets/audio/s10.wav" data-start="93.458" data-duration="7.511" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s11" class="clip" src="assets/audio/s11.wav" data-start="103.369" data-duration="10.284" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s12" class="clip" src="assets/audio/s12.wav" data-start="114.453" data-duration="10.712" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s13" class="clip" src="assets/audio/s13.wav" data-start="125.965" data-duration="3.888" data-track-index="3" data-volume="1"></audio>
+      <audio id="bgm" class="clip" src="assets/audio/bgm-long.wav" data-start="0" data-duration="132.303" data-track-index="4" data-volume="0.14" data-fade-in="1.5" data-fade-out="3"></audio>
+    </div>
+    <script>
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

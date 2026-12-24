@@ -1,0 +1,63 @@
+<template>
+  <style>
+
+  #s11-root { position:absolute; inset:0; overflow:hidden; font-family:'Inter',sans-serif; color:#14142b;
+    background:
+      radial-gradient(ellipse 42% 54% at 12% 48%, rgba(213,224,255,.85) 0%, rgba(230,235,255,.35) 50%, transparent 74%),
+      radial-gradient(ellipse 44% 48% at 86% 40%, rgba(222,214,255,.75) 0%, rgba(235,238,255,.3) 58%, transparent 80%),
+      linear-gradient(180deg,#f9fbff 0%,#f1f4ff 50%,#f8f9ff 100%); }
+  .stage { position:absolute; inset:0; }
+  .kicker { position:absolute; left:160px; top:120px; font-weight:700; font-size:28px; letter-spacing:5px; color:#292967; text-transform:uppercase; }
+  .kicker b { display:inline-block; width:46px; height:2px; background:#292967; vertical-align:middle; margin-right:18px; }
+  .h { font-family:'Playfair Display',serif; font-weight:600; letter-spacing:-.01em; color:#0d0d1f; }
+  .card { background:rgba(255,255,255,.78); border:1px solid rgba(41,41,103,.12); border-radius:22px; box-shadow:0 20px 50px -24px rgba(41,41,103,.35); }
+  .chip { display:inline-flex; align-items:center; gap:14px; padding:18px 30px; border-radius:999px; background:#fff; border:1px solid rgba(41,41,103,.16); font-size:30px; font-weight:600; color:#292967; box-shadow:0 14px 34px -20px rgba(41,41,103,.45); }
+  .dot { width:14px; height:14px; border-radius:50%; background:#7b6cf6; display:inline-block; }
+  .shot { position:absolute; border-radius:18px; overflow:hidden; background:#fff; box-shadow:0 30px 70px -30px rgba(20,20,60,.45); border:1px solid rgba(41,41,103,.1); }
+  .shot img { display:block; width:100%; height:100%; object-fit:cover; }
+
+
+      #s11-h { position:absolute; left:160px; top:190px; font-size:78px; }
+      #s11-note { position:absolute; left:160px; top:300px; font-size:30px; color:#5a5a7a; }
+      .s11-m { position:absolute; width:300px; top:430px; height:300px; padding:36px 30px; }
+      .s11-m em { display:block; font-style:normal; font-family:'Playfair Display',serif; font-size:104px; font-weight:600; color:#292967; line-height:1; margin-bottom:26px; }
+      .s11-m em span { font-size:inherit; color:inherit; }
+      .s11-m > span { font-size:30px; color:#36365a; line-height:1.35; }
+      #s11-m1 { left:160px; } #s11-m2 { left:485px; } #s11-m3 { left:810px; } #s11-m4 { left:1135px; } #s11-m5 { left:1460px; }
+    
+  </style>
+  <div id="s11-root" data-composition-id="s11" data-width="1920" data-height="1080" data-layout-allow-overlap>
+    <div id="s11-stage" class="stage" data-layout-allow-overflow>
+
+      <div class="kicker"><b></b>05 · Impact</div>
+      <div id="s11-h" class="h">Expected impact</div>
+      <div id="s11-note">Projected from the feature impact analysis</div>
+      <div id="s11-m1" class="s11-m card"><em><span id="s11-n1">0</span>%</em><span>faster discovery</span></div>
+      <div id="s11-m2" class="s11-m card"><em><span id="s11-n2">0</span>×</em><span>faster search</span></div>
+      <div id="s11-m3" class="s11-m card"><em><span id="s11-n3">0</span>%</em><span>less back &amp; forth</span></div>
+      <div id="s11-m4" class="s11-m card"><em><span id="s11-n4">0</span>%</em><span>quicker approvals</span></div>
+      <div id="s11-m5" class="s11-m card"><em><span id="s11-n5">0</span>+</em><span>hours saved every week</span></div>
+    
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s11-stage",{opacity:0},{opacity:1,duration:.5,ease:"power2.out"},0);tl.fromTo("#s11-stage",{scale:1},{scale:1.035,duration:11.084,ease:"none"},0);
+    
+    
+    tl.fromTo("#s11-h",{opacity:0,y:40},{opacity:1,y:0,duration:0.8,ease:"power3.out"},0.1);
+    tl.fromTo("#s11-note",{opacity:0},{opacity:1,duration:0.8,ease:"power2.out"},0.5);
+    tl.fromTo("#s11-m1",{opacity:0,y:40},{opacity:1,y:0,duration:0.8,ease:"power3.out"},1.5);
+    {const o={v:0},el=document.querySelector("#s11-n1");tl.to(o,{v:60,duration:1.2,ease:"power2.out",onUpdate:()=>{el.textContent=Math.round(o.v)}},1.5);}
+    tl.fromTo("#s11-m2",{opacity:0,y:40},{opacity:1,y:0,duration:0.8,ease:"power3.out"},3.328);
+    {const o={v:0},el=document.querySelector("#s11-n2");tl.to(o,{v:3,duration:1.2,ease:"power2.out",onUpdate:()=>{el.textContent=Math.round(o.v)}},3.328);}
+    tl.fromTo("#s11-m3",{opacity:0,y:40},{opacity:1,y:0,duration:0.8,ease:"power3.out"},4.871);
+    {const o={v:0},el=document.querySelector("#s11-n3");tl.to(o,{v:50,duration:1.2,ease:"power2.out",onUpdate:()=>{el.textContent=Math.round(o.v)}},4.871);}
+    tl.fromTo("#s11-m4",{opacity:0,y:40},{opacity:1,y:0,duration:0.8,ease:"power3.out"},6.299);
+    {const o={v:0},el=document.querySelector("#s11-n4");tl.to(o,{v:35,duration:1.2,ease:"power2.out",onUpdate:()=>{el.textContent=Math.round(o.v)}},6.299);}
+    tl.fromTo("#s11-m5",{opacity:0,y:40},{opacity:1,y:0,duration:0.8,ease:"power3.out"},9.042);
+    {const o={v:0},el=document.querySelector("#s11-n5");tl.to(o,{v:10,duration:1.2,ease:"power2.out",onUpdate:()=>{el.textContent=Math.round(o.v)}},9.042);}
+    tl.to("#s11-stage",{opacity:0,duration:.35,ease:"power1.in"},10.684);
+    window.__timelines["s11"] = tl;
+  </script>
+</template>

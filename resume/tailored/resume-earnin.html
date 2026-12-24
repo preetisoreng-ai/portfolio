@@ -1,0 +1,1208 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Preeti Soreng — Resume</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --paper: #f8f6f3;
+        --ink: #16181d;
+        --text: #3b4049;
+        --muted: #7a808a;
+        --rule: #e3dfda;
+        --blue: #1f4e96;
+        --rose: #e23a5b;
+        --card: #ffffff;
+        --pink-bg: #fde6ea;
+        --lav-bg: #ece8fb;
+        --peach-bg: #fdecdf;
+        --grey-bg: #efedea;
+        --shadow: 0 1px 2px rgba(40, 30, 20, 0.05), 0 3px 10px rgba(40, 30, 20, 0.06);
+      }
+
+      @page {
+        size: 210mm 306mm;
+        margin: 0;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        width: 210mm;
+        height: 306mm;
+        background: var(--paper);
+      }
+
+      body {
+        color: var(--text);
+        font-family:
+          "Inter",
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .serif {
+        font-family: "Source Serif 4", Georgia, serif;
+      }
+
+      .page {
+        position: relative;
+        width: 210mm;
+        height: 306mm;
+        padding: 9mm 9.5mm 8mm 10mm;
+        overflow: hidden;
+      }
+
+      /* ------------------------------------------------------------------ */
+      /* Decorations                                                        */
+      /* ------------------------------------------------------------------ */
+      .deco {
+        position: absolute;
+        pointer-events: none;
+      }
+
+      .script {
+        font-family: "Caveat", cursive;
+        color: #5a5f68;
+        line-height: 1.02;
+      }
+
+      /* ------------------------------------------------------------------ */
+      /* Header                                                             */
+      /* ------------------------------------------------------------------ */
+      .header {
+        position: relative;
+        display: flex;
+        justify-content: space-between;
+        height: 46mm;
+      }
+
+      .header-main {
+        width: 108mm;
+      }
+
+      .header h1 {
+        font-family: "Source Serif 4", Georgia, serif;
+        font-size: 44px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        line-height: 1;
+        color: var(--ink);
+        margin-top: 4.5mm;
+      }
+
+      .header h1 .dot {
+        color: var(--rose);
+      }
+
+      .title {
+        font-size: 11.5px;
+        font-weight: 600;
+        letter-spacing: 0.22em;
+        color: var(--blue);
+        margin-top: 2mm;
+      }
+
+      .intro {
+        font-size: 9.6px;
+        line-height: 1.5;
+        color: #5b6068;
+        margin-top: 3mm;
+      }
+
+      .contact {
+        width: 47mm;
+        display: flex;
+        flex-direction: column;
+        gap: 3.4mm;
+        padding-top: 10mm;
+      }
+
+      .contact-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 8.8px;
+        color: #4a4f57;
+        white-space: nowrap;
+      }
+
+      .contact-item svg {
+        width: 12px;
+        height: 12px;
+        fill: none;
+        stroke: var(--ink);
+        stroke-width: 1.7;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        flex-shrink: 0;
+      }
+
+      .contact-item.link a {
+        color: var(--blue);
+      }
+
+      /* ------------------------------------------------------------------ */
+      /* Grid                                                               */
+      /* ------------------------------------------------------------------ */
+      .grid {
+        display: flex;
+        gap: 0;
+      }
+
+      .col-left {
+        /* Experience scale — tuned so the column bottoms out level with the Profile Summary card */
+        --xs: 1.171;
+        width: 118mm;
+        padding-right: 5mm;
+        border-right: 1px solid var(--rule);
+      }
+
+      .col-right {
+        /* Profile Summary scale — tuned so the card bottoms out level with Soft Skills on the left */
+        --ps: 1.21;
+        flex: 1;
+        padding-left: 5mm;
+      }
+
+      /* ------------------------------------------------------------------ */
+      /* Section heads                                                      */
+      /* ------------------------------------------------------------------ */
+      .sec {
+        position: relative;
+      }
+
+      .sec-head {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        margin-bottom: 3mm;
+      }
+
+      .sec-head::before {
+        content: "";
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: var(--rose);
+        flex-shrink: 0;
+      }
+
+      .sec-head h2 {
+        font-family: "Source Serif 4", Georgia, serif;
+        font-size: 17px;
+        font-weight: 600;
+        color: var(--ink);
+        letter-spacing: -0.01em;
+        white-space: nowrap;
+      }
+
+      .sec-head .rule {
+        flex: 1;
+        height: 1px;
+        background: var(--rule);
+        margin-left: 6px;
+      }
+
+      /* ------------------------------------------------------------------ */
+      /* Experience                                                         */
+      /* ------------------------------------------------------------------ */
+      .job {
+        display: flex;
+        gap: calc(4mm * var(--xs));
+        margin-bottom: calc(3.6mm * var(--xs));
+      }
+
+      .job:last-child {
+        margin-bottom: 0;
+      }
+
+      .logo {
+        width: 14mm;
+        height: 14mm;
+        border-radius: 3mm;
+        background: var(--card);
+        box-shadow: var(--shadow);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 1px;
+        flex-shrink: 0;
+      }
+
+      .logo svg {
+        width: 6.5mm;
+        height: 6.5mm;
+      }
+
+      .logo .mark {
+        font-size: 5.6px;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        color: var(--blue);
+      }
+
+      .job-body {
+        flex: 1;
+      }
+
+      .job-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: calc(1.6mm * var(--xs));
+      }
+
+      .job-role {
+        font-family: "Source Serif 4", Georgia, serif;
+        font-size: calc(12px * var(--xs));
+        font-weight: 600;
+        color: var(--ink);
+        line-height: 1.2;
+      }
+
+      .job-org {
+        font-size: calc(9.4px * var(--xs));
+        color: var(--blue);
+        margin-top: calc(1px * var(--xs));
+      }
+
+      .job-meta {
+        text-align: right;
+        font-size: calc(8.2px * var(--xs));
+        color: #4a4f57;
+        line-height: 1.45;
+        white-space: nowrap;
+      }
+
+      .job-meta span {
+        display: block;
+        color: var(--muted);
+        font-size: calc(7.8px * var(--xs));
+      }
+
+      .job-desc {
+        font-size: calc(8.5px * var(--xs));
+        line-height: 1.45;
+        color: var(--text);
+      }
+
+      .phase {
+        margin-top: calc(2.2mm * var(--xs));
+      }
+
+      .phase-head {
+        display: flex;
+        align-items: center;
+        gap: calc(5px * var(--xs));
+        font-size: calc(8.7px * var(--xs));
+        font-weight: 600;
+        color: var(--ink);
+        margin-bottom: calc(1.1mm * var(--xs));
+      }
+
+      .phase-head .yr {
+        font-size: calc(7.4px * var(--xs));
+        font-weight: 600;
+        color: var(--blue);
+        background: #e7eef9;
+        border-radius: 999px;
+        padding: calc(1.5px * var(--xs)) calc(6px * var(--xs));
+      }
+
+      .dots {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: calc(0.9mm * var(--xs));
+      }
+
+      .dots li {
+        position: relative;
+        padding-left: calc(3.6mm * var(--xs));
+        font-size: calc(8.2px * var(--xs));
+        line-height: 1.42;
+        color: var(--text);
+      }
+
+      .dots li::before {
+        content: "";
+        position: absolute;
+        left: 0.6mm;
+        top: calc(4.2px * var(--xs));
+        width: calc(3.5px * var(--xs));
+        height: calc(3.5px * var(--xs));
+        border-radius: 50%;
+        background: var(--rose);
+      }
+
+      .dots li strong {
+        font-weight: 600;
+        color: var(--ink);
+      }
+
+      .wins {
+        margin-top: calc(1.6mm * var(--xs));
+        background: #fbf3f4;
+        border-radius: 2mm;
+        padding: calc(1.6mm * var(--xs)) calc(2.4mm * var(--xs)) calc(1.8mm * var(--xs));
+      }
+
+      .wins-label {
+        font-size: calc(7.6px * var(--xs));
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--rose);
+        margin-bottom: calc(1mm * var(--xs));
+      }
+
+      /* ------------------------------------------------------------------ */
+      /* Right column                                                       */
+      /* ------------------------------------------------------------------ */
+      .col-left .sec + .sec {
+        margin-top: 5mm;
+      }
+
+      .col-right .sec + .sec {
+        margin-top: 3.4mm;
+      }
+
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.6mm 1.4mm;
+      }
+
+      .chip {
+        font-size: 7.7px;
+        color: #33373e;
+        border-radius: 999px;
+        padding: 3.5px 8px;
+        line-height: 1.2;
+      }
+
+      .chip.p {
+        background: var(--pink-bg);
+      }
+      .chip.l {
+        background: var(--lav-bg);
+      }
+      .chip.o {
+        background: var(--peach-bg);
+      }
+      .chip.g {
+        background: var(--grey-bg);
+      }
+
+      .edu {
+        display: flex;
+        align-items: center;
+        gap: 3.5mm;
+      }
+
+      .edu .logo {
+        width: 13mm;
+        height: 13mm;
+      }
+
+      .edu .logo .mark {
+        font-family: "Source Serif 4", Georgia, serif;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        color: var(--ink);
+      }
+
+      .edu-inst {
+        font-family: "Source Serif 4", Georgia, serif;
+        font-size: 10px;
+        font-weight: 600;
+        color: var(--ink);
+        line-height: 1.25;
+      }
+
+      .edu-sub {
+        font-size: 8.3px;
+        color: #5b6068;
+        line-height: 1.5;
+        margin-top: 0.6mm;
+      }
+
+      /* Technical skills — list with a level meter, in the certifications slot */
+      .tools {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5mm;
+      }
+
+      .tool {
+        display: flex;
+        align-items: center;
+        gap: 3mm;
+      }
+
+      .tool-ic {
+        width: 6.5mm;
+        height: 6.5mm;
+        border-radius: 2mm;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .tool-ic i {
+        width: 3.2mm;
+        height: 3.2mm;
+        border-radius: 1mm;
+        display: block;
+      }
+
+      .tool-body {
+        flex: 1;
+      }
+
+      .tool-name {
+        font-size: 8.5px;
+        font-weight: 500;
+        color: var(--ink);
+      }
+
+      .meter {
+        display: flex;
+        gap: 1.5px;
+        margin-top: 1.2mm;
+      }
+
+      .meter b {
+        flex: 1;
+        height: 2.5px;
+        border-radius: 2px;
+        background: #e6e2dd;
+      }
+
+      .meter b.on {
+        background: var(--rose);
+        opacity: 0.8;
+      }
+
+      /* Highlights card — the profile summary */
+      .hl {
+        background: var(--card);
+        border-radius: 3mm;
+        box-shadow: var(--shadow);
+        padding: calc(1mm * var(--ps)) calc(3mm * var(--ps));
+      }
+
+      .hl-item {
+        display: flex;
+        gap: calc(2.6mm * var(--ps));
+        padding: calc(1.6mm * var(--ps)) 0;
+        border-bottom: 1px solid #efebe6;
+      }
+
+      .hl-item:last-child {
+        border-bottom: 0;
+      }
+
+      .hl-ic {
+        width: calc(6.5mm * var(--ps));
+        height: calc(6.5mm * var(--ps));
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .hl-ic svg {
+        width: calc(3.4mm * var(--ps));
+        height: calc(3.4mm * var(--ps));
+        fill: none;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .hl-t {
+        font-family: "Source Serif 4", Georgia, serif;
+        font-size: calc(9.2px * var(--ps));
+        font-weight: 600;
+        color: var(--ink);
+        line-height: 1.25;
+      }
+
+      .hl-s {
+        font-size: calc(7.5px * var(--ps));
+        line-height: 1.4;
+        color: #5b6068;
+        margin-top: calc(0.3mm * var(--ps));
+      }
+
+      /* Soft skills — icon row, in the beyond-work slot */
+      .soft {
+        display: flex;
+        justify-content: space-between;
+        padding: 0 1mm;
+      }
+
+      .soft div {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1.4mm;
+        font-size: 7.8px;
+        color: #4a4f57;
+      }
+
+      .soft svg {
+        width: 6.5mm;
+        height: 6.5mm;
+        fill: none;
+        stroke: var(--ink);
+        stroke-width: 1.3;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <!-- Decorations -->
+      <svg class="deco" style="left: 94mm; top: 8mm; width: 17mm; height: 15mm" viewBox="0 0 60 52">
+        <g transform="rotate(-12 30 26)">
+          <path
+            d="M29 26 C 18 6, 2 4, 4 16 C 5 24, 18 28, 29 27 Z"
+            fill="#c9b6f2"
+            stroke="#8d74d6"
+            stroke-width="1"
+          />
+          <path
+            d="M29 28 C 18 30, 8 40, 14 46 C 20 50, 27 40, 29 29 Z"
+            fill="#dccdf8"
+            stroke="#8d74d6"
+            stroke-width="1"
+          />
+          <path
+            d="M31 26 C 42 6, 58 4, 56 16 C 55 24, 42 28, 31 27 Z"
+            fill="#b9a2ee"
+            stroke="#8d74d6"
+            stroke-width="1"
+          />
+          <path
+            d="M31 28 C 42 30, 52 40, 46 46 C 40 50, 33 40, 31 29 Z"
+            fill="#cfbdf6"
+            stroke="#8d74d6"
+            stroke-width="1"
+          />
+          <ellipse cx="30" cy="28" rx="2" ry="9" fill="#c03552" />
+          <path
+            d="M29 19 C 27 12, 24 9, 21 8 M31 19 C 33 12, 36 9, 39 8"
+            stroke="#6a4a55"
+            stroke-width="0.8"
+            fill="none"
+          />
+        </g>
+      </svg>
+      <svg
+        class="deco"
+        style="left: 108mm; top: 1mm; width: 48mm; height: 22mm"
+        viewBox="0 0 180 80"
+      >
+        <path
+          d="M4 60 C 30 36, 60 70, 86 44 S 120 8, 110 20 S 140 50, 176 6"
+          fill="none"
+          stroke="#9aa0a8"
+          stroke-width="1"
+          stroke-dasharray="3 4"
+        />
+      </svg>
+      <svg class="deco" style="right: 5mm; top: 5mm; width: 14mm; height: 14mm" viewBox="0 0 50 50">
+        <g transform="translate(25 25)">
+          <g fill="#f7a8bd" stroke="#ec7d9c" stroke-width="0.8">
+            <ellipse rx="7" ry="11" cy="-11" />
+            <ellipse rx="7" ry="11" cy="-11" transform="rotate(72)" />
+            <ellipse rx="7" ry="11" cy="-11" transform="rotate(144)" />
+            <ellipse rx="7" ry="11" cy="-11" transform="rotate(216)" />
+            <ellipse rx="7" ry="11" cy="-11" transform="rotate(288)" />
+          </g>
+          <circle r="5" fill="#f5c451" />
+          <circle r="2.4" fill="#e39a2b" />
+        </g>
+      </svg>
+      <div
+        class="deco script"
+        style="
+          left: 118mm;
+          top: 25mm;
+          font-size: 15px;
+          transform: rotate(-14deg);
+          transform-origin: left top;
+        "
+      >
+        Design<br />&nbsp;Data<br />&nbsp;&nbsp;Technology<br />&nbsp;&nbsp;&nbsp;beautifully
+        connected.
+        <svg
+          style="display: block; width: 18mm; height: 3mm; margin: 1mm 0 0 14mm"
+          viewBox="0 0 70 10"
+        >
+          <path
+            d="M2 7 C 20 3, 45 2, 68 4"
+            stroke="#4a4f57"
+            stroke-width="1.6"
+            fill="none"
+            stroke-linecap="round"
+          />
+        </svg>
+      </div>
+      <div
+        class="deco script"
+        style="
+          left: 88mm;
+          top: 53.5mm;
+          font-size: 12.5px;
+          transform: rotate(-8deg);
+          text-align: left;
+        "
+      >
+        Turning complexity<br />&nbsp;&nbsp;into clarity.
+      </div>
+      <svg
+        class="deco"
+        style="left: 3mm; bottom: 4mm; width: 12mm; height: 12mm"
+        viewBox="0 0 50 50"
+      >
+        <g transform="translate(25 25)" fill="#ffffff" stroke="#d9d3cb" stroke-width="0.8">
+          <ellipse rx="4.5" ry="11" cy="-11" />
+          <ellipse rx="4.5" ry="11" cy="-11" transform="rotate(45)" />
+          <ellipse rx="4.5" ry="11" cy="-11" transform="rotate(90)" />
+          <ellipse rx="4.5" ry="11" cy="-11" transform="rotate(135)" />
+          <ellipse rx="4.5" ry="11" cy="-11" transform="rotate(180)" />
+          <ellipse rx="4.5" ry="11" cy="-11" transform="rotate(225)" />
+          <ellipse rx="4.5" ry="11" cy="-11" transform="rotate(270)" />
+          <ellipse rx="4.5" ry="11" cy="-11" transform="rotate(315)" />
+          <circle r="5" fill="#f3c24b" stroke="#e0a52c" />
+        </g>
+      </svg>
+      <svg
+        class="deco"
+        style="right: 4mm; bottom: 1.5mm; width: 6mm; height: 5mm"
+        viewBox="0 0 28 24"
+      >
+        <path
+          d="M14 3 C 6 3, 3 10, 3 14 C 3 20, 9 22, 14 22 C 19 22, 25 20, 25 14 C 25 10, 22 3, 14 3 Z"
+          fill="#d9304a"
+        />
+        <path d="M14 3 L14 22" stroke="#3a1a20" stroke-width="1" />
+        <circle cx="8.5" cy="11" r="1.8" fill="#2a1418" />
+        <circle cx="19.5" cy="11" r="1.8" fill="#2a1418" />
+        <circle cx="9" cy="17" r="1.5" fill="#2a1418" />
+        <circle cx="19" cy="17" r="1.5" fill="#2a1418" />
+        <ellipse cx="14" cy="3.5" rx="4" ry="2.6" fill="#2a1418" />
+      </svg>
+      <svg
+        class="deco"
+        style="right: 9mm; bottom: 1mm; width: 14mm; height: 5mm"
+        viewBox="0 0 48 24"
+      >
+        <path
+          d="M2 14 C 14 6, 26 22, 46 8"
+          fill="none"
+          stroke="#9aa0a8"
+          stroke-width="1"
+          stroke-dasharray="3 4"
+        />
+      </svg>
+
+      <!-- Header -->
+      <header class="header">
+        <div class="header-main">
+          <h1>Preeti Soreng<span class="dot">.</span></h1>
+          <div class="title">LEAD PRODUCT DESIGNER</div>
+          <p class="intro">
+            Product designer with 7+ years simplifying complex systems into clear, trustworthy experiences: owning end-to-end flows, building scalable design systems, using research and data to guide decisions, and prototyping rapidly with AI tools, with a B.Des from NIFT.
+          </p>
+        </div>
+
+        <div class="contact">
+          <div class="contact-item">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" />
+              <circle cx="12" cy="9.5" r="2.5" />
+            </svg>
+            <span>Bengaluru, India</span>
+          </div>
+          <div class="contact-item">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"
+              />
+            </svg>
+            <span>+91 92054 69663</span>
+          </div>
+          <div class="contact-item">
+            <svg viewBox="0 0 24 24">
+              <rect x="3" y="5" width="18" height="14" rx="2" />
+              <path d="m3 7 9 6 9-6" />
+            </svg>
+            <a href="mailto:preeti.soreng@gmail.com">preeti.soreng@gmail.com</a>
+          </div>
+          <div class="contact-item link">
+            <svg viewBox="0 0 24 24">
+              <path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7" />
+              <path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7" />
+            </svg>
+            <a href="https://preetisoreng.com">preetisoreng.com</a>
+          </div>
+          <div class="contact-item">
+            <svg viewBox="0 0 24 24" style="fill: var(--ink); stroke: none">
+              <path
+                d="M6.5 8.5h-3V20h3V8.5zM5 3.5a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6zM20.5 13.3c0-3.1-1.7-4.9-4.2-4.9-1.8 0-2.7 1-3.2 1.7V8.5h-3V20h3v-6.1c0-1.6.8-2.6 2.1-2.6 1.3 0 2 .9 2 2.6V20h3.3v-6.7z"
+              />
+            </svg>
+            <a href="https://linkedin.com/in/preetisoreng">linkedin.com/in/preetisoreng</a>
+          </div>
+        </div>
+      </header>
+
+      <div class="grid">
+        <!-- LEFT: Experience, Soft Skills -->
+        <div class="col-left">
+          <section class="sec">
+            <div class="sec-head">
+              <h2>Experience</h2>
+              <div class="rule"></div>
+            </div>
+
+            <!-- MathCo -->
+            <div class="job">
+              <div class="job-body">
+                <div class="job-top">
+                  <div>
+                    <div class="job-role">Lead Product Designer</div>
+                    <div class="job-org">MathCo</div>
+                  </div>
+                  <div class="job-meta">Mar 2023 – Present<span>Bengaluru, India</span></div>
+                </div>
+
+                <div class="phase" style="margin-top: 0">
+                  <div class="phase-head">
+                    <span class="yr">2025</span>NucliOS – Centralized Ecosystem &amp; Platform
+                    Architecture
+                  </div>
+                  <ul class="dots">
+                    <li>
+                      Driving centralized platform architecture, unifying fragmented products into a
+                      single NucliOS ecosystem with structured workflows, artifact organization and
+                      project-based management.
+                    </li>
+                    <li>
+                      Designing a collaborative workspace for multiple personas and teams, applying
+                      persona frameworks, usability analytics and governance systems.
+                    </li>
+                    <li>
+                      Leading cross-functional workshops to gather insights and feedback, fostering
+                      a culture of innovation that drives continuous improvement.
+                    </li>
+                    <li>
+                      Collaborating with product managers and engineers to define user requirements
+                      and translate them into actionable design specifications.
+                    </li>
+                  </ul>
+                  <div class="wins">
+                    <div class="wins-label">Highlights</div>
+                    <ul class="dots">
+                      <li>
+                        Ran a series of design sprints that sped up prototyping and
+                        <strong>reduced time-to-market</strong> for new features.
+                      </li>
+                      <li>
+                        Led process improvements that made the design team
+                        <strong>measurably more efficient</strong>.
+                      </li>
+                      <li>
+                        <strong>Raised team productivity</strong> by introducing agile methodologies
+                        and collaborative design practices.
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+
+                <div class="phase">
+                  <div class="phase-head">
+                    <span class="yr">2024</span>NucliOS – Modular Bento Theme &amp; Design
+                    Leadership
+                  </div>
+                  <ul class="dots">
+                    <li>
+                      Shaped a modular, Bento-inspired design approach with flexible, reusable
+                      components adaptable to diverse business requirements.
+                    </li>
+                    <li>
+                      Mentored and trained campus-hired designers while initiating the Decision Flow
+                      project to capture user needs and strengthen feature prioritization.
+                    </li>
+                  </ul>
+                </div>
+
+                <div class="phase">
+                  <div class="phase-head">
+                    <span class="yr">2023</span>NucliOS – Rebrand &amp; Brand Alignment
+                  </div>
+                  <ul class="dots">
+                    <li>
+                      Repositioned platform through Co.dx-to-NucliOS rebrand, aligning product with
+                      MathCo brand guidelines and introducing a grid-based visual system.
+                    </li>
+                    <li>
+                      Established the organization’s first design system, creating scalable and
+                      consistent UX foundations across the platform.
+                    </li>
+                  </ul>
+                </div>
+
+                <div class="phase">
+                  <div class="phase-head">
+                    <span class="yr">2022</span>Co.dx – Internal AI Platform &amp; UX Foundations
+                  </div>
+                  <ul class="dots">
+                    <li>
+                      Advanced internal AI platform Co.dx via reusable artifacts and workflows.
+                    </li>
+                    <li>
+                      Drove user research and usability feedback cycles, designing foundational
+                      product features and translating requirements into intuitive experiences.
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <!-- UX Designer -->
+            <div class="job">
+              <div class="job-body">
+                <div class="job-top">
+                  <div>
+                    <div class="job-role">UX Designer</div>
+                    <div class="job-org">Data Science &amp; Product Studio</div>
+                  </div>
+                  <div class="job-meta">Jun 2019 – Mar 2023</div>
+                </div>
+                <ul class="dots">
+                  <li>Joined as first UX designer at a data science company.</li>
+                  <li>
+                    Introduced design-thinking across data products and simplified complex analytics
+                    workflows into intuitive experiences.
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Fashion Designer -->
+            <div class="job">
+              <div class="job-body">
+                <div class="job-top">
+                  <div>
+                    <div class="job-role">Fashion Designer</div>
+                    <div class="job-org">Across Boutique, Retail &amp; Export Houses</div>
+                  </div>
+                  <div class="job-meta">Jul 2014 – Dec 2018</div>
+                </div>
+                <ul class="dots">
+                  <li>Practiced across boutique, retail, and export houses.</li>
+                  <li>
+                    Built strong foundations in aesthetics, storytelling, form studies, client
+                    collaboration, and production workflows.
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <section class="sec">
+            <div class="sec-head">
+              <h2>Soft Skills</h2>
+              <div class="rule"></div>
+            </div>
+            <div class="soft">
+              <div>
+                <svg viewBox="0 0 24 24">
+                  <path d="M9 18h6M10 21h4" />
+                  <path
+                    d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"
+                  />
+                </svg>
+                Innovator
+              </div>
+              <div>
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 6 1V6a2 2 0 0 0-3-2z"
+                  />
+                  <path d="M15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-6 1" />
+                </svg>
+                Thinker
+              </div>
+              <div>
+                <svg viewBox="0 0 24 24">
+                  <rect x="4" y="5" width="16" height="15" rx="2" />
+                  <path d="M4 10h16M9 3v4M15 3v4M8 14h3M8 17h6" />
+                </svg>
+                Planner
+              </div>
+              <div>
+                <svg viewBox="0 0 24 24">
+                  <circle cx="8" cy="9" r="3" />
+                  <circle cx="16" cy="9" r="3" />
+                  <path d="M3 20c0-3 2.2-5 5-5s5 2 5 5M11 20c0-3 2.2-5 5-5s5 2 5 5" />
+                </svg>
+                Collaborator
+              </div>
+              <div>
+                <svg viewBox="0 0 24 24">
+                  <path d="M12 3l2.2 5.6L20 9.3l-4.4 3.9L17 19l-5-3-5 3 1.4-5.8L4 9.3l5.8-.7z" />
+                </svg>
+                Change Agent
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- RIGHT: Skills, Education, Technical Skills, Profile Summary -->
+        <div class="col-right">
+          <section class="sec">
+            <div class="sec-head">
+              <h2>Skills</h2>
+              <div class="rule"></div>
+            </div>
+            <div class="chips">
+              <span class="chip p">Product Design</span>
+              <span class="chip l">UX Architecture</span>
+              <span class="chip o">Information Design</span>
+              <span class="chip p">Design Systems</span>
+              <span class="chip g">Systems Thinking</span>
+              <span class="chip l">Data Visualization</span>
+              <span class="chip o">User Research</span>
+              <span class="chip g">Usability Analysis</span>
+              <span class="chip l">End-to-end Product Ownership</span>
+              <span class="chip p">Rapid AI Prototyping</span>
+              <span class="chip p">AI Product Design</span>
+              <span class="chip o">Experience Design</span>
+              <span class="chip g">Cross-functional Collaboration</span>
+              <span class="chip l">Stakeholder Engagement</span>
+            </div>
+          </section>
+
+          <section class="sec">
+            <div class="sec-head">
+              <h2>Education</h2>
+              <div class="rule"></div>
+            </div>
+            <div class="edu">
+              <div class="logo"><span class="mark">NIFT</span></div>
+              <div>
+                <div class="edu-inst">National Institute of Fashion Technology (NIFT)</div>
+                <div class="edu-sub">Bachelor of Design (B.Des)<br />2014 – 2018</div>
+              </div>
+            </div>
+          </section>
+
+          <section class="sec">
+            <div class="sec-head">
+              <h2>Technical Skills</h2>
+              <div class="rule"></div>
+            </div>
+            <div class="tools">
+              <div class="tool">
+                <div class="tool-ic" style="background: var(--lav-bg)">
+                  <i style="background: #8d74d6"></i>
+                </div>
+                <div class="tool-body">
+                  <div class="tool-name">Figma · FigJam · Miro</div>
+                  <div class="meter">
+                    <b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b
+                    ><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b
+                    ><b class="on"></b><b></b>
+                  </div>
+                </div>
+              </div>
+              <div class="tool">
+                <div class="tool-ic" style="background: #e3f3e6">
+                  <i style="background: #3faa5c"></i>
+                </div>
+                <div class="tool-body">
+                  <div class="tool-name">Design Systems &amp; Tokens</div>
+                  <div class="meter">
+                    <b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b
+                    ><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b
+                    ><b class="on"></b><b></b>
+                  </div>
+                </div>
+              </div>
+              <div class="tool">
+                <div class="tool-ic" style="background: var(--peach-bg)">
+                  <i style="background: #f0a33a"></i>
+                </div>
+                <div class="tool-body">
+                  <div class="tool-name">Prototyping &amp; Wireframing</div>
+                  <div class="meter">
+                    <b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b
+                    ><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b></b
+                    ><b></b>
+                  </div>
+                </div>
+              </div>
+              <div class="tool">
+                <div class="tool-ic" style="background: var(--pink-bg)">
+                  <i style="background: #e23a5b"></i>
+                </div>
+                <div class="tool-body">
+                  <div class="tool-name">Info Architecture &amp; Data Viz</div>
+                  <div class="meter">
+                    <b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b
+                    ><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b
+                    ><b class="on"></b><b></b>
+                  </div>
+                </div>
+              </div>
+              <div class="tool">
+                <div class="tool-ic" style="background: #e4ecf8">
+                  <i style="background: #1f4e96"></i>
+                </div>
+                <div class="tool-body">
+                  <div class="tool-name">HTML · CSS · React Basics</div>
+                  <div class="meter">
+                    <b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b
+                    ><b class="on"></b><b class="on"></b><b class="on"></b><b></b><b></b><b></b>
+                  </div>
+                </div>
+              </div>
+              <div class="tool">
+                <div class="tool-ic" style="background: #e0f3f1">
+                  <i style="background: #2a9d8f"></i>
+                </div>
+                <div class="tool-body">
+                  <div class="tool-name">
+                    Claude Code · Codex · Antigravity · ChatGPT · Perplexity
+                  </div>
+                  <div class="meter">
+                    <b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b
+                    ><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b></b
+                    ><b></b>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="sec">
+            <div class="sec-head">
+              <h2>Profile Summary</h2>
+              <div class="rule"></div>
+            </div>
+            <div class="hl">
+              <div class="hl-item">
+                <div class="hl-ic" style="background: var(--pink-bg)">
+                  <svg viewBox="0 0 24 24" stroke="#e23a5b">
+                    <path d="M4 20l4-1L19 8l-3-3L5 16z" />
+                    <path d="M14 7l3 3" />
+                  </svg>
+                </div>
+                <div>
+                  <div class="hl-t">7+ years in product &amp; UX design</div>
+                  <div class="hl-s">
+                    Shaping data-driven products and digital experiences, backed by data science,
+                    information design, UX architecture and visual storytelling.
+                  </div>
+                </div>
+              </div>
+              <div class="hl-item">
+                <div class="hl-ic" style="background: var(--peach-bg)">
+                  <svg viewBox="0 0 24 24" stroke="#e0752c">
+                    <path d="M4 12h5l3-7 3 14 3-7h2" />
+                  </svg>
+                </div>
+                <div>
+                  <div class="hl-t">Design, data &amp; technology</div>
+                  <div class="hl-s">
+                    Combines design expertise with hands-on understanding of full-stack product
+                    development and AI-enabled solutions.
+                  </div>
+                </div>
+              </div>
+              <div class="hl-item">
+                <div class="hl-ic" style="background: var(--lav-bg)">
+                  <svg viewBox="0 0 24 24" stroke="#8d74d6">
+                    <circle cx="12" cy="12" r="3" />
+                    <path d="M12 3v3M12 18v3M3 12h3M18 12h3" />
+                  </svg>
+                </div>
+                <div>
+                  <div class="hl-t">Systems thinking</div>
+                  <div class="hl-s">
+                    Translates complex business, analytical and user requirements into clear,
+                    intuitive, scalable product experiences.
+                  </div>
+                </div>
+              </div>
+              <div class="hl-item">
+                <div class="hl-ic" style="background: #e3f3e6">
+                  <svg viewBox="0 0 24 24" stroke="#3faa5c">
+                    <rect x="4" y="4" width="7" height="7" rx="1.5" />
+                    <rect x="13" y="4" width="7" height="7" rx="1.5" />
+                    <rect x="4" y="13" width="7" height="7" rx="1.5" />
+                    <rect x="13" y="13" width="7" height="7" rx="1.5" />
+                  </svg>
+                </div>
+                <div>
+                  <div class="hl-t">Design systems</div>
+                  <div class="hl-s">
+                    Reusable frameworks and scalable UX foundations that drive consistency and
+                    long-term product evolution.
+                  </div>
+                </div>
+              </div>
+              <div class="hl-item">
+                <div class="hl-ic" style="background: #e4ecf8">
+                  <svg viewBox="0 0 24 24" stroke="#1f4e96">
+                    <circle cx="12" cy="12" r="8" />
+                    <path d="M4 12h16M12 4c3 3 3 13 0 16M12 4c-3 3-3 13 0 16" />
+                  </svg>
+                </div>
+                <div>
+                  <div class="hl-t">Cross-industry perspective</div>
+                  <div class="hl-s">
+                    A data science environment brings wide understanding of business problems,
+                    contexts and user needs.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

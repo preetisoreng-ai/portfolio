@@ -1,0 +1,56 @@
+<template>
+  <style>
+
+  #s09-root { position:absolute; inset:0; overflow:hidden; font-family:'Inter',sans-serif; color:#14142b;
+    background:
+      radial-gradient(ellipse 42% 54% at 12% 48%, rgba(213,224,255,.85) 0%, rgba(230,235,255,.35) 50%, transparent 74%),
+      radial-gradient(ellipse 44% 48% at 86% 40%, rgba(222,214,255,.75) 0%, rgba(235,238,255,.3) 58%, transparent 80%),
+      linear-gradient(180deg,#f9fbff 0%,#f1f4ff 50%,#f8f9ff 100%); }
+  .stage { position:absolute; inset:0; }
+  .kicker { position:absolute; left:160px; top:120px; font-weight:700; font-size:28px; letter-spacing:5px; color:#292967; text-transform:uppercase; }
+  .kicker b { display:inline-block; width:46px; height:2px; background:#292967; vertical-align:middle; margin-right:18px; }
+  .h { font-family:'Playfair Display',serif; font-weight:600; letter-spacing:-.01em; color:#0d0d1f; }
+  .card { background:rgba(255,255,255,.78); border:1px solid rgba(41,41,103,.12); border-radius:22px; box-shadow:0 20px 50px -24px rgba(41,41,103,.35); }
+  .chip { display:inline-flex; align-items:center; gap:14px; padding:18px 30px; border-radius:999px; background:#fff; border:1px solid rgba(41,41,103,.16); font-size:30px; font-weight:600; color:#292967; box-shadow:0 14px 34px -20px rgba(41,41,103,.45); }
+  .dot { width:14px; height:14px; border-radius:50%; background:#7b6cf6; display:inline-block; }
+  .shot { position:absolute; border-radius:18px; overflow:hidden; background:#fff; box-shadow:0 30px 70px -30px rgba(20,20,60,.45); border:1px solid rgba(41,41,103,.1); }
+  .shot img { display:block; width:100%; height:100%; object-fit:cover; }
+
+
+      #s09-h { position:absolute; left:160px; top:190px; font-size:78px; }
+      .s09-f { position:absolute; width:500px; height:240px; padding:36px; }
+      .s09-f b { display:block; font-family:'Playfair Display',serif; font-size:40px; font-weight:600; margin-bottom:12px; }
+      .s09-f span { font-size:28px; color:#4a4a6a; line-height:1.35; }
+      #s09-f1 { left:160px; top:350px; } #s09-f2 { left:710px; top:350px; } #s09-f3 { left:1260px; top:350px; }
+      #s09-f4 { left:160px; top:620px; } #s09-f5 { left:710px; top:620px; width:1050px; background:linear-gradient(120deg,#292967,#5b4fd6); color:#fff; border:none; }
+      #s09-f5 b, #s09-f5 span { color:#fff; }
+    
+  </style>
+  <div id="s09-root" data-composition-id="s09" data-width="1920" data-height="1080" data-layout-allow-overlap>
+    <div id="s09-stage" class="stage" data-layout-allow-overflow>
+
+      <div class="kicker"><b></b>04 · Outcomes</div>
+      <div id="s09-h" class="h">A prioritised feature set</div>
+      <div id="s09-f1" class="s09-f card"><b>Insights Dashboard</b><span>Relevant data &amp; past decisions, without the hunt</span></div>
+      <div id="s09-f2" class="s09-f card"><b>Advanced Search</b><span>Filters, tags &amp; smart suggestions across NucliOS</span></div>
+      <div id="s09-f3" class="s09-f card"><b>Scenarios</b><span>Save, compare &amp; build on alternatives</span></div>
+      <div id="s09-f4" class="s09-f card"><b>Credibility</b><span>Validation markers &amp; transparent data lineage</span></div>
+      <div id="s09-f5" class="s09-f card"><b>AI Decision Intelligence</b><span>Understands context, summarises and recommends actions</span></div>
+    
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s09-stage",{opacity:0},{opacity:1,duration:.5,ease:"power2.out"},0);tl.fromTo("#s09-stage",{scale:1},{scale:1.035,duration:12.86,ease:"none"},0);
+    
+    
+    tl.fromTo("#s09-h",{opacity:0,y:40},{opacity:1,y:0,duration:0.8,ease:"power3.out"},1.916);
+    tl.fromTo("#s09-f1",{opacity:0,scale:.86},{opacity:1,scale:1,duration:.6,ease:"back.out(1.6)"},4.9);
+    tl.fromTo("#s09-f2",{opacity:0,scale:.86},{opacity:1,scale:1,duration:.6,ease:"back.out(1.6)"},6.143);
+    tl.fromTo("#s09-f3",{opacity:0,scale:.86},{opacity:1,scale:1,duration:.6,ease:"back.out(1.6)"},6.641);
+    tl.fromTo("#s09-f4",{opacity:0,scale:.86},{opacity:1,scale:1,duration:.6,ease:"back.out(1.6)"},8.505);
+    tl.fromTo("#s09-f5",{opacity:0,scale:.86},{opacity:1,scale:1,duration:.6,ease:"back.out(1.6)"},10.433);
+    tl.to("#s09-stage",{opacity:0,duration:.35,ease:"power1.in"},12.46);
+    window.__timelines["s09"] = tl;
+  </script>
+</template>

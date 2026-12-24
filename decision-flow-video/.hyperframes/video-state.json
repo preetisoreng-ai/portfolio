@@ -1,0 +1,1160 @@
+{
+  "version": 1,
+  "historyId": "edcf4d08-cf76-452c-8aea-545afcf2dc08",
+  "currentRevision": "74225e11-35f2-41ba-8449-3a3da688826b",
+  "pendingChanges": false,
+  "files": {
+    ".media/manifest.jsonl": {
+      "hash": "41f4899c47bbe60a55a36c0b24af2cbaed544c7805293da6a1a49871b1a10618",
+      "content": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\41\\41f4899c47bbe60a55a36c0b24af2cbaed544c7805293da6a1a49871b1a10618"
+    },
+    "AGENTS.md": {
+      "hash": "97553e61c526a0958e8fc333a25b3b87cc81796a820b9dd40a32b1581fc31013",
+      "content": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\97\\97553e61c526a0958e8fc333a25b3b87cc81796a820b9dd40a32b1581fc31013"
+    },
+    "CLAUDE.md": {
+      "hash": "97553e61c526a0958e8fc333a25b3b87cc81796a820b9dd40a32b1581fc31013",
+      "content": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\97\\97553e61c526a0958e8fc333a25b3b87cc81796a820b9dd40a32b1581fc31013"
+    },
+    "assets/audio/raw/s01.wav": {
+      "hash": "3f01c82c9cf71236cf4df78f80cb331676e2465404b5780ae85663fcb2b8b024",
+      "content": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\3f\\3f01c82c9cf71236cf4df78f80cb331676e2465404b5780ae85663fcb2b8b024"
+    },
+    "assets/audio/raw/s02.wav": {
+      "hash": "bfe168f3cab19f40fc3f3d4acc8ff0ef08934c68eb3a980054c0e01257f00ab5",
+      "content": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\bf\\bfe168f3cab19f40fc3f3d4acc8ff0ef08934c68eb3a980054c0e01257f00ab5"
+    },
+    "assets/audio/raw/s03.wav": {
+      "hash": "c3f62cdf0e9571633cee16fbc6d47c6ef30ca639717e8b70e7668490f11ed390",
+      "content": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\c3\\c3f62cdf0e9571633cee16fbc6d47c6ef30ca639717e8b70e7668490f11ed390"
+    },
+    "assets/audio/raw/s04.wav": {
+      "hash": "50bef6cc5dd923d8d85ea93c99bd39087e4812f81333cb011edcb018c1e684d7",
+      "content": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\50\\50bef6cc5dd923d8d85ea93c99bd39087e4812f81333cb011edcb018c1e684d7"
+    },
+    "assets/audio/raw/s05.wav": {
+      "hash": "4aa064fa1a5262afb039fe53631d3cee403fc708b434340bc8570fb6b61ca082",
+      "content": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\4a\\4aa064fa1a5262afb039fe53631d3cee403fc708b434340bc8570fb6b61ca082"
+    },
+    "assets/audio/raw/s06.wav": {
+      "hash": "ed95d6bd2172441ceeaf0aeaed147a14c7a3ffed86e663a9c5a1c43ca283f48b",
+      "content": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\ed\\ed95d6bd2172441ceeaf0aeaed147a14c7a3ffed86e663a9c5a1c43ca283f48b"
+    },
+    "assets/audio/raw/s07.wav": {
+      "hash": "cabec76fd6f5b125ad307ae413f6fd0825b892e21dc2a74347cffc8c0883efde",
+      "content": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\ca\\cabec76fd6f5b125ad307ae413f6fd0825b892e21dc2a74347cffc8c0883efde"
+    },
+    "assets/audio/raw/s08.wav": {
+      "hash": "62967e6996e02c10ef9f36f4d29f2fc6ff4013958bdc4e549b65b5e0c23396ad",
+      "content": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\62\\62967e6996e02c10ef9f36f4d29f2fc6ff4013958bdc4e549b65b5e0c23396ad"
+    },
+    "assets/audio/raw/s09.wav": {
+      "hash": "baa9aa00fb0f3fc6f3cd38d28755ab9c6f973eb6662947863f93ba666e463fdf",
+      "content": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\ba\\baa9aa00fb0f3fc6f3cd38d28755ab9c6f973eb6662947863f93ba666e463fdf"
+    },
+    "assets/audio/raw/s10.wav": {
+      "hash": "27d6a8d560b66afe9a62169e07e84c7cef4dae5e013a69a9183537babefd92e4",
+      "content": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\27\\27d6a8d560b66afe9a62169e07e84c7cef4dae5e013a69a9183537babefd92e4"
+    },
+    "assets/audio/raw/s11.wav": {
+      "hash": "a35a360a21c8c5268baf90a476d0a662fed7fad507b1e5760f44dc1a301dc84a",
+      "content": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\a3\\a35a360a21c8c5268baf90a476d0a662fed7fad507b1e5760f44dc1a301dc84a"
+    },
+    "assets/audio/raw/s12.wav": {
+      "hash": "947625ff9cb6b875693a817cf5bc95b1b730b2c8e24697ad0134edf1ea399360",
+      "content": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\94\\947625ff9cb6b875693a817cf5bc95b1b730b2c8e24697ad0134edf1ea399360"
+    },
+    "assets/audio/raw/s13.wav": {
+      "hash": "bfd59f6613ef633e9b45002d1323187ce8071c01383e7555ba2c753d74b08fe4",
+      "content": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\bf\\bfd59f6613ef633e9b45002d1323187ce8071c01383e7555ba2c753d74b08fe4"
+    },
+    "assets/audio/s01.txt": {
+      "hash": "2b9bb3e7807a1bd22c151b5611c846cf9ad302353700007a07466cff251809a3",
+      "content": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\2b\\2b9bb3e7807a1bd22c151b5611c846cf9ad302353700007a07466cff251809a3"
+    },
+    "assets/audio/s01.wav": {
+      "hash": "cc530750aa0c97be332832b86ff08d32744fe4e73aadc4915626720136b0341e",
+      "content": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\cc\\cc530750aa0c97be332832b86ff08d32744fe4e73aadc4915626720136b0341e"
+    },
+    "assets/audio/s02.txt": {
+      "hash": "a8ce4b1289f44833a63c25b6234f8b6ce105eeea501ab41bbcf9be948ed2b315",
+      "content": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\a8\\a8ce4b1289f44833a63c25b6234f8b6ce105eeea501ab41bbcf9be948ed2b315"
+    },
+    "assets/audio/s02.wav": {
+      "hash": "beb289065716ec72e220c2b096fb359c6014f71f545df232fc4639ea2abdfa06",
+      "content": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\be\\beb289065716ec72e220c2b096fb359c6014f71f545df232fc4639ea2abdfa06"
+    },
+    "assets/audio/s03.txt": {
+      "hash": "2622fb010b63af77321871fcff3744f3cebb8750963ac541204ec31a10a707a8",
+      "content": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\26\\2622fb010b63af77321871fcff3744f3cebb8750963ac541204ec31a10a707a8"
+    },
+    "assets/audio/s03.wav": {
+      "hash": "148466850e3f6b1b65113100c3837042a0ec0b07258356909d15d8cf17bce8b4",
+      "content": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\14\\148466850e3f6b1b65113100c3837042a0ec0b07258356909d15d8cf17bce8b4"
+    },
+    "assets/audio/s04.txt": {
+      "hash": "2071da19b00928071c62b40b0d64b98299d96bbf6eabe092e9e27e17e6253a95",
+      "content": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\20\\2071da19b00928071c62b40b0d64b98299d96bbf6eabe092e9e27e17e6253a95"
+    },
+    "assets/audio/s04.wav": {
+      "hash": "39716e06755d5f6fe5907a8904eee7e6f6d530c8528fa750d2e8c3315f2e9915",
+      "content": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\39\\39716e06755d5f6fe5907a8904eee7e6f6d530c8528fa750d2e8c3315f2e9915"
+    },
+    "assets/audio/s05.txt": {
+      "hash": "2778d8fdea56e3044f31618da91f7fc63c0e54db837b24a6faab47faa22e36b8",
+      "content": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\27\\2778d8fdea56e3044f31618da91f7fc63c0e54db837b24a6faab47faa22e36b8"
+    },
+    "assets/audio/s05.wav": {
+      "hash": "42e7292681d95c590519d24d1bc9f3e0518e9256cb1471fa0b3a7ffd662f85dd",
+      "content": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\42\\42e7292681d95c590519d24d1bc9f3e0518e9256cb1471fa0b3a7ffd662f85dd"
+    },
+    "assets/audio/s06.txt": {
+      "hash": "368a0a74b39cbccb69ee8edcaaaa85478b3d4e77c00044d9d21e28e48a8f17fd",
+      "content": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\36\\368a0a74b39cbccb69ee8edcaaaa85478b3d4e77c00044d9d21e28e48a8f17fd"
+    },
+    "assets/audio/s06.wav": {
+      "hash": "b0781fc10066d7943bbba8a0c283f4437f9171190ef43e3bd3d25be28b4dead6",
+      "content": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\b0\\b0781fc10066d7943bbba8a0c283f4437f9171190ef43e3bd3d25be28b4dead6"
+    },
+    "assets/audio/s07.txt": {
+      "hash": "90556a026fc1fdc847f286b5ccc47ed5ae22712faa991701344ace5e55fc2262",
+      "content": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\90\\90556a026fc1fdc847f286b5ccc47ed5ae22712faa991701344ace5e55fc2262"
+    },
+    "assets/audio/s07.wav": {
+      "hash": "636f7b60e41daa918efa381b1d389877ea3b7705e2c27d384b48b85d88738d74",
+      "content": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\63\\636f7b60e41daa918efa381b1d389877ea3b7705e2c27d384b48b85d88738d74"
+    },
+    "assets/audio/s08.txt": {
+      "hash": "40af4a200ee9d816ea65835a519efbf62941238d91a1594ab319a1823a24fb0c",
+      "content": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\40\\40af4a200ee9d816ea65835a519efbf62941238d91a1594ab319a1823a24fb0c"
+    },
+    "assets/audio/s08.wav": {
+      "hash": "314e3e5b7a3c43284bf1ce51e43ba0be26bed1b888f029854dbe165e3c46bf63",
+      "content": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\31\\314e3e5b7a3c43284bf1ce51e43ba0be26bed1b888f029854dbe165e3c46bf63"
+    },
+    "assets/audio/s09.txt": {
+      "hash": "868466cb6ff12153f51100ced3e2706f56408f3cdb4e88cef9840d4895cc957f",
+      "content": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\86\\868466cb6ff12153f51100ced3e2706f56408f3cdb4e88cef9840d4895cc957f"
+    },
+    "assets/audio/s10.txt": {
+      "hash": "334c3c16950ddacd169a53caccd51aea108fc6f122260e267f7b99d740ae00b4",
+      "content": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\33\\334c3c16950ddacd169a53caccd51aea108fc6f122260e267f7b99d740ae00b4"
+    },
+    "assets/audio/s10.wav": {
+      "hash": "bd2f70abe23c2a32c612b23adff17e7cfaeaa15b0d6863f169593c52177e1ace",
+      "content": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\bd\\bd2f70abe23c2a32c612b23adff17e7cfaeaa15b0d6863f169593c52177e1ace"
+    },
+    "assets/audio/s11.txt": {
+      "hash": "fc56af5c8ee5f121334d439a50ed274414d54338ede5294523bbccbe07af763b",
+      "content": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\fc\\fc56af5c8ee5f121334d439a50ed274414d54338ede5294523bbccbe07af763b"
+    },
+    "assets/audio/s11.wav": {
+      "hash": "147ccf834f6d986a564dff9e71cbf3e5b074c9b81b581735e3a5cdbedb2a6dd0",
+      "content": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\14\\147ccf834f6d986a564dff9e71cbf3e5b074c9b81b581735e3a5cdbedb2a6dd0"
+    },
+    "assets/audio/s12.txt": {
+      "hash": "92a2008f537bbd4c84f117f9432a9f3a5146b32503dc26f6bebd6cbdf0aff8ed",
+      "content": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\92\\92a2008f537bbd4c84f117f9432a9f3a5146b32503dc26f6bebd6cbdf0aff8ed"
+    },
+    "assets/audio/s12.wav": {
+      "hash": "18b77de78de8f334002cd6a9c80afc54084bb6e3b1a98f123b5a1c49904f1a76",
+      "content": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\18\\18b77de78de8f334002cd6a9c80afc54084bb6e3b1a98f123b5a1c49904f1a76"
+    },
+    "assets/audio/s13.txt": {
+      "hash": "a11705acfac908e2d84363a739d741b12cbc005e5f15a5932f9f3671be4643d2",
+      "content": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\a1\\a11705acfac908e2d84363a739d741b12cbc005e5f15a5932f9f3671be4643d2"
+    },
+    "assets/audio/s13.wav": {
+      "hash": "54890aac814076b76d4ba217368c2e1334d099a76194e3f562d0fe08c3c1ca30",
+      "content": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\54\\54890aac814076b76d4ba217368c2e1334d099a76194e3f562d0fe08c3c1ca30"
+    },
+    "assets/img/csFig1A.png": {
+      "hash": "0fbaca8f28d863d91a47f27671bccb0cc7ecf43b73536905d4eee31811f51c70",
+      "content": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\0f\\0fbaca8f28d863d91a47f27671bccb0cc7ecf43b73536905d4eee31811f51c70"
+    },
+    "assets/img/csFig1C.png": {
+      "hash": "80371a14eca49dbf535d804ff23c321be2edc4dbda0e6204d04196cb6ee664cc",
+      "content": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\80\\80371a14eca49dbf535d804ff23c321be2edc4dbda0e6204d04196cb6ee664cc"
+    },
+    "assets/img/csFig2A.png": {
+      "hash": "e6a79fb1bbc16770c109cb1294d36c25746c871d288b6ea4f34d3cd573ec2034",
+      "content": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\e6\\e6a79fb1bbc16770c109cb1294d36c25746c871d288b6ea4f34d3cd573ec2034"
+    },
+    "assets/img/csImage79.png": {
+      "hash": "3dc42e4b2bd4633aaa9f93f644356e5fc8ca533bd83d0f76b3543c038272fd59",
+      "content": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\3d\\3dc42e4b2bd4633aaa9f93f644356e5fc8ca533bd83d0f76b3543c038272fd59"
+    },
+    "assets/img/csPersonaAryan.jpg": {
+      "hash": "abb8c13aae3982af5422b826cc7660ae15571c548ed3e1214926d5512712ded4",
+      "content": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\ab\\abb8c13aae3982af5422b826cc7660ae15571c548ed3e1214926d5512712ded4"
+    },
+    "assets/img/csPersonaHarshad.jpg": {
+      "hash": "eca3c55f1929cfa4d06dbadb551a221fba8e3fa210815a7b04b2724379fc1b34",
+      "content": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\ec\\eca3c55f1929cfa4d06dbadb551a221fba8e3fa210815a7b04b2724379fc1b34"
+    },
+    "assets/img/csPersonaSarah.jpg": {
+      "hash": "f0e19ff502cce8586d29d82dc3796720f290555fe7e5713a2407be0cb3ae0ed8",
+      "content": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\f0\\f0e19ff502cce8586d29d82dc3796720f290555fe7e5713a2407be0cb3ae0ed8"
+    },
+    "assets/img/csUserInterviewStickies.png": {
+      "hash": "de6fd307c80109be18dff046cf7b922aaa9b2a202c5034d472fc87a1f293949a",
+      "content": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\de\\de6fd307c80109be18dff046cf7b922aaa9b2a202c5034d472fc87a1f293949a"
+    },
+    "audio_meta.json": {
+      "hash": "7e0e9193ec76a5c344f197d5c8047435d1dc1b6fc3735cbf7d34960d6a591e6c",
+      "content": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\7e\\7e0e9193ec76a5c344f197d5c8047435d1dc1b6fc3735cbf7d34960d6a591e6c"
+    },
+    "audio_request.json": {
+      "hash": "323cfc3c6ca89874a6204f934ccd425830368eee82f66a1e47d831a4533fd940",
+      "content": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\32\\323cfc3c6ca89874a6204f934ccd425830368eee82f66a1e47d831a4533fd940"
+    },
+    "build.mjs": {
+      "hash": "12a1c875b9a656f101d75ab22b15f29baa58cd3d86cadebb651aa93f69b0491e",
+      "content": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\12\\12a1c875b9a656f101d75ab22b15f29baa58cd3d86cadebb651aa93f69b0491e"
+    },
+    "compositions/rail.html": {
+      "hash": "8b1fe3fceb8d856334c7386474d5171c33aa282eea89378474a8e805d6130586",
+      "content": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\8b\\8b1fe3fceb8d856334c7386474d5171c33aa282eea89378474a8e805d6130586"
+    },
+    "compositions/s01.html": {
+      "hash": "8b71b4a0543b0dcb37733de709be91b6a80f6722feb0bcd098776934eb349410",
+      "content": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\8b\\8b71b4a0543b0dcb37733de709be91b6a80f6722feb0bcd098776934eb349410"
+    },
+    "compositions/s02.html": {
+      "hash": "213950340329aab2a85d8956d8b8f93fac9dd8bbb0a6bffabb7b42696f7607ef",
+      "content": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\21\\213950340329aab2a85d8956d8b8f93fac9dd8bbb0a6bffabb7b42696f7607ef"
+    },
+    "compositions/s03.html": {
+      "hash": "709906366b20d3320869b915036b41e50f049400ef8e24a84bcc6c195102308f",
+      "content": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\70\\709906366b20d3320869b915036b41e50f049400ef8e24a84bcc6c195102308f"
+    },
+    "compositions/s04.html": {
+      "hash": "2c8415589df2ef6852f60c10779a89c6a87b492db7af5176e53d0787aade027d",
+      "content": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\2c\\2c8415589df2ef6852f60c10779a89c6a87b492db7af5176e53d0787aade027d"
+    },
+    "compositions/s05.html": {
+      "hash": "c1edc5eadabd9470c8e1409ac935533dd596b1afac42535df826500d2492b619",
+      "content": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\c1\\c1edc5eadabd9470c8e1409ac935533dd596b1afac42535df826500d2492b619"
+    },
+    "compositions/s06.html": {
+      "hash": "225f602cef7c786755b7703f7c559d0379259b9bb0c5c532ebfc29bc5c7d9617",
+      "content": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\22\\225f602cef7c786755b7703f7c559d0379259b9bb0c5c532ebfc29bc5c7d9617"
+    },
+    "compositions/s07.html": {
+      "hash": "b8364ffc66a44a71cb026c3235db92d54612108b329d42fe68a6d92d23f71e72",
+      "content": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\b8\\b8364ffc66a44a71cb026c3235db92d54612108b329d42fe68a6d92d23f71e72"
+    },
+    "compositions/s08.html": {
+      "hash": "e19b6eb56d53688f9071a4b9ac2e50422f21beb494a62fa583be15f612642461",
+      "content": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\e1\\e19b6eb56d53688f9071a4b9ac2e50422f21beb494a62fa583be15f612642461"
+    },
+    "compositions/s09.html": {
+      "hash": "6768f55239a39af2c7847f56c17a2244089747558cab279200ffa6e11fde4d25",
+      "content": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\67\\6768f55239a39af2c7847f56c17a2244089747558cab279200ffa6e11fde4d25"
+    },
+    "compositions/s10.html": {
+      "hash": "4b2f9ae2feda0ce4bf3425d249aa57a659daf4ca1ac2f8164ceb23d17dc0cc6f",
+      "content": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\4b\\4b2f9ae2feda0ce4bf3425d249aa57a659daf4ca1ac2f8164ceb23d17dc0cc6f"
+    },
+    "compositions/s11.html": {
+      "hash": "37484895f4671a7ab0bdb0a23c27bb4691769ed5f0789facf27f040597db8dae",
+      "content": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\37\\37484895f4671a7ab0bdb0a23c27bb4691769ed5f0789facf27f040597db8dae"
+    },
+    "compositions/s12.html": {
+      "hash": "d14319ae611b22889d8d6fd3bc847ea83891933d24e84444b8ea674722e78cdb",
+      "content": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\d1\\d14319ae611b22889d8d6fd3bc847ea83891933d24e84444b8ea674722e78cdb"
+    },
+    "compositions/s13.html": {
+      "hash": "d121384127aa2e5af8b2fa7367a85653536be0ba6292c283dd276c62c73fc23e",
+      "content": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\d1\\d121384127aa2e5af8b2fa7367a85653536be0ba6292c283dd276c62c73fc23e"
+    },
+    "hyperframes.json": {
+      "hash": "35a6d4ea79ebe911f0d81705f7aace5d8ff0316b745b0311d56af50c9c237cb7",
+      "content": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\35\\35a6d4ea79ebe911f0d81705f7aace5d8ff0316b745b0311d56af50c9c237cb7"
+    },
+    "index.html": {
+      "hash": "6d4f65280fa7978520948e5ce9dffcff9bb6d53539706fadbfe0caabf03a859a",
+      "content": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\6d\\6d4f65280fa7978520948e5ce9dffcff9bb6d53539706fadbfe0caabf03a859a"
+    },
+    "meta.json": {
+      "hash": "a9d5e69a9dd185e950123631d451cb982452634f5878c3ee6c0a4f2e73fdf6ae",
+      "content": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\a9\\a9d5e69a9dd185e950123631d451cb982452634f5878c3ee6c0a4f2e73fdf6ae"
+    },
+    "package.json": {
+      "hash": "1494f42d3f6ae7281fc00bffedc4faed0af667f2b98af6bf482fd81396c65eb7",
+      "content": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\14\\1494f42d3f6ae7281fc00bffedc4faed0af667f2b98af6bf482fd81396c65eb7"
+    },
+    "assets/audio/bgm-long.wav": {
+      "hash": "dbac2d1392a29355929c76709b98bba3721f3728b172ca910c4eca6e582e6ddd",
+      "content": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\db\\dbac2d1392a29355929c76709b98bba3721f3728b172ca910c4eca6e582e6ddd"
+    },
+    "assets/audio/s09.wav": {
+      "hash": "8753d3cd9bbf4ff4bb5c36bee7b710e2ffa6c684e4f85e66cb1b23acc3a8a710",
+      "content": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\87\\8753d3cd9bbf4ff4bb5c36bee7b710e2ffa6c684e4f85e66cb1b23acc3a8a710"
+    },
+    "assets/bgm/track.mp3": {
+      "hash": "4d9766a43fe6a6655df8a3b2020dbe7bd6e76867040444fe89073883d2724004",
+      "content": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\4d\\4d9766a43fe6a6655df8a3b2020dbe7bd6e76867040444fe89073883d2724004"
+    }
+  },
+  "revisions": {
+    "a8901f3e-ba8f-4c85-8748-0083e5661f5b": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796728192664,
+      "endedAt": 1796728192698,
+      "files": {
+        "build.mjs": {
+          "before": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\cb\\cbe0bda6025deca169d40d098b534f631bafec1b6f3978e48817b6a1c10b6961",
+          "after": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\21\\21ca88207f90dff5469abdb1a0e9e7afb2cc98db3387b1044919a6e0d23bc897"
+        },
+        "index.html": {
+          "before": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\2d\\2d5e362c5c448e218c5885f65ae7fc82b968d0ad3e494c5a8b78849b3766b7c2",
+          "after": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\eb\\eba6b7841a9c9d6cee6e19e430da6d14804a17d2932edadbcc6cd02d8566562f"
+        }
+      }
+    },
+    "90e35236-e13e-4a87-b9b9-ffd19f9f9374": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796728255260,
+      "endedAt": 1796728255344,
+      "files": {
+        "build.mjs": {
+          "before": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\21\\21ca88207f90dff5469abdb1a0e9e7afb2cc98db3387b1044919a6e0d23bc897",
+          "after": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\1c\\1c192a6f5721ea2a5091fafeec4d57a857f76a7da3556f69a45ae8eb1a0f6abb"
+        },
+        "compositions/rail.html": {
+          "before": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\4d\\4d853c4227947b2fd1651bdd50c68613d4325ed21d664628a0886b0a7845951b",
+          "after": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\b0\\b04321a2ab19a47fe508194331aca35e4eca7e180b761f1eedec290c70eb518b"
+        },
+        "compositions/s01.html": {
+          "before": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\c2\\c2236f14886fa2f4eab3c723df2fc7c49dcd6cc1d5202b737b4f2c8353455884",
+          "after": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\96\\96b34e02036573fdab47a0e5bc489257cacd4d3864c47525cb3e3ff172cc3fbc"
+        },
+        "compositions/s02.html": {
+          "before": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\b4\\b477518112a89e28f6eb2999e514bb8eb86757597962301cb72b12a90751855d",
+          "after": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\f9\\f986006edcbda86d4251a84acafd89350f64a14a26a562216b243aea236f0784"
+        },
+        "compositions/s03.html": {
+          "before": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\2e\\2ece13f811b4d2739117bc87afc10b27caa420fa92d5b379252478144f5769f0",
+          "after": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\57\\5735ae9a6a1dc1d221770f7dfefe2950df56a54eefa3fd18af8d4f8396276ce8"
+        },
+        "compositions/s04.html": {
+          "before": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\92\\928354432f13c43dd081f6e99c71ca213a5a4bbf98baa315e2922097fb9bc09f",
+          "after": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\b4\\b438e2bc96098cf2cac69b296625bedee9cc0f1a3954831ac6ab9c1409ea5065"
+        },
+        "compositions/s05.html": {
+          "before": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\a0\\a02dac06c325992b3764560606d4d529217a5d71f356f3ff512806bd04fd0edf",
+          "after": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\34\\343c965fae5364274e15260daf80392293d32d3dfbdcd4b9fec14c5c2087aea4"
+        },
+        "compositions/s06.html": {
+          "before": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\83\\83a5ee01dc49b1842ff8aa8afe33ecf5b87c5f247726bd7db11096e3c86fe3c3",
+          "after": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\93\\934026ffc96512e3aa042fedae5a85773dae74db99a1b15efca022c59c19589b"
+        },
+        "compositions/s07.html": {
+          "before": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\78\\786e37d68e96e12578b3a4ac2c3aa466ed1561482fdc22556e1f913530808be7",
+          "after": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\0a\\0a8eae0cf0fa58de74a8abd32b1c500994adbabdb37ab6462db4dd92c562a0b6"
+        },
+        "compositions/s08.html": {
+          "before": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\b4\\b42805a9cfd79759a3b909ab6663e33d913a76d59ca27e53c244dc77442be0df",
+          "after": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\3b\\3b1b117b193c5bb5e3c749a03525d03847d4fc90dc42637e7cb06f67fc6744da"
+        },
+        "compositions/s09.html": {
+          "before": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\9a\\9a41f1f2663398f5598fd03f05c84037fa1b3d7c0d6602398961700d0d0edd10",
+          "after": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\77\\777368ae5c97b915aecd4803159e42bee327dbf35a32d86b45eeace855b7228d"
+        },
+        "compositions/s10.html": {
+          "before": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\66\\661fb83632669cb39df25ed5fabf3bd4fa55f7fe3b9dd1e8c2cfa4c010e6d066",
+          "after": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\57\\5745e7371ab4cd4b68f94e1a1f48cfad9815c26a1b96606d358c98ab79f5d469"
+        },
+        "compositions/s11.html": {
+          "before": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\63\\6389e3e8d16f03eda7291a1ebe896038c0a5f6fc0fdb1b97956ef9f2bcef5a84",
+          "after": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\0a\\0aea8c094cddab0742f4a684777e89584a613b70a48bf2e47c1e60669feb88db"
+        },
+        "compositions/s12.html": {
+          "before": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\85\\85900529aa670dbebf05711b94f8d934eaedb21e07b61d189f241002ec68d282",
+          "after": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\25\\25e816b502bbbb47866e0ac90f9e1a175688ed08569efe6cc0623ad2ce77cf2e"
+        },
+        "compositions/s13.html": {
+          "before": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\61\\6111eaf9090856488a58cbee71dc26433a0c115f9cb0927faa5e050b0e4ce7fe",
+          "after": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\73\\73dc022a5192bfb18e2a0513bc5b99e27dbe7212e9f1301862027fa040f3f076"
+        }
+      }
+    },
+    "0a01edd3-1136-4d32-a268-aeb965c4e2a9": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796728307264,
+      "endedAt": 1796728308372,
+      "files": {
+        "build.mjs": {
+          "before": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\1c\\1c192a6f5721ea2a5091fafeec4d57a857f76a7da3556f69a45ae8eb1a0f6abb",
+          "after": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\0a\\0afb7feea8312d600848745e6e02555750e18347bd0872dd696f071623af2a5a"
+        },
+        "compositions/rail.html": {
+          "before": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\b0\\b04321a2ab19a47fe508194331aca35e4eca7e180b761f1eedec290c70eb518b",
+          "after": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\6d\\6d8603b96a8671c3ab9f84e38d7bbf487150edc3f189e0be6ce4b4b8c540c872"
+        },
+        "compositions/s01.html": {
+          "before": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\96\\96b34e02036573fdab47a0e5bc489257cacd4d3864c47525cb3e3ff172cc3fbc",
+          "after": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\68\\68db383dfae3d19b8ed4fe76b278ccd128dddf314db0db0b9780fee211ba2965"
+        },
+        "compositions/s02.html": {
+          "before": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\f9\\f986006edcbda86d4251a84acafd89350f64a14a26a562216b243aea236f0784",
+          "after": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\81\\8100a9bc8687ee56c60e761d602924c5d207b02b666a27809b9a18488607b033"
+        },
+        "compositions/s03.html": {
+          "before": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\57\\5735ae9a6a1dc1d221770f7dfefe2950df56a54eefa3fd18af8d4f8396276ce8",
+          "after": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\db\\db1e43b4e035cae88f86c33e12456e3f4c3d5f460d4bab242703cf835d3e644e"
+        },
+        "compositions/s04.html": {
+          "before": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\b4\\b438e2bc96098cf2cac69b296625bedee9cc0f1a3954831ac6ab9c1409ea5065",
+          "after": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\d6\\d60a3a3fc7b17198990a9cc89afeed2e12f7dae05a9e78f0239ed073b77a2f54"
+        },
+        "compositions/s05.html": {
+          "before": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\34\\343c965fae5364274e15260daf80392293d32d3dfbdcd4b9fec14c5c2087aea4",
+          "after": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\b3\\b32c91c36c9a559f1d9e6ba8f573337a66f8857077e349ae4d2b16e2d8c1acb9"
+        },
+        "compositions/s06.html": {
+          "before": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\93\\934026ffc96512e3aa042fedae5a85773dae74db99a1b15efca022c59c19589b",
+          "after": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\60\\6074eb314833f596a1e03208df6be2621967740f093e9ad05f1d41057c684a1b"
+        },
+        "compositions/s07.html": {
+          "before": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\0a\\0a8eae0cf0fa58de74a8abd32b1c500994adbabdb37ab6462db4dd92c562a0b6",
+          "after": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\ab\\ab738a80906d8035fddae3ba621d447a7e17b48bf38401985d5d91420afb6279"
+        },
+        "compositions/s08.html": {
+          "before": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\3b\\3b1b117b193c5bb5e3c749a03525d03847d4fc90dc42637e7cb06f67fc6744da",
+          "after": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\3c\\3cce41829326541b22870c19f015a3507e973a5460e11a5dd3f681c5ee74e779"
+        },
+        "compositions/s09.html": {
+          "before": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\77\\777368ae5c97b915aecd4803159e42bee327dbf35a32d86b45eeace855b7228d",
+          "after": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\8e\\8ea59f20a82017922545fa3c9d2be3bc7407c215857f9edb8831379583f0c54b"
+        },
+        "compositions/s10.html": {
+          "before": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\57\\5745e7371ab4cd4b68f94e1a1f48cfad9815c26a1b96606d358c98ab79f5d469",
+          "after": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\00\\00ee70f22fdadd00743c00a7adb0653dcac73438f5c6cfbdcb1587f8bf5830df"
+        },
+        "compositions/s11.html": {
+          "before": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\0a\\0aea8c094cddab0742f4a684777e89584a613b70a48bf2e47c1e60669feb88db",
+          "after": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\c7\\c7d5ef555754bda1d725254c641ec9f9fcfad7d1c542f831d563673a5b81a4f9"
+        },
+        "compositions/s12.html": {
+          "before": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\25\\25e816b502bbbb47866e0ac90f9e1a175688ed08569efe6cc0623ad2ce77cf2e",
+          "after": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\71\\710b0d5d5b29279c55846947f3961238a4ee6e2d148461496a30a660adc3325c"
+        },
+        "compositions/s13.html": {
+          "before": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\73\\73dc022a5192bfb18e2a0513bc5b99e27dbe7212e9f1301862027fa040f3f076",
+          "after": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\7a\\7a409f8b82def846cc52ceee4b0922cfee2a227be24d07da9a8d14c8427bb610"
+        },
+        "index.html": {
+          "before": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\eb\\eba6b7841a9c9d6cee6e19e430da6d14804a17d2932edadbcc6cd02d8566562f",
+          "after": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\c0\\c04af500cc97ddfba506ee756354f17654dd6fbc4ee7315c436936f0340a5177"
+        }
+      }
+    },
+    "1ccbed30-2df9-4a31-b26f-f5d3ed04feba": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796728355921,
+      "endedAt": 1796728355984,
+      "files": {
+        "build.mjs": {
+          "before": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\0a\\0afb7feea8312d600848745e6e02555750e18347bd0872dd696f071623af2a5a",
+          "after": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\a1\\a1bbec83d53d45e7d41c8c80c76e472e6134c0b2cce1e6be41a05ace1a50f9cd"
+        },
+        "compositions/s01.html": {
+          "before": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\68\\68db383dfae3d19b8ed4fe76b278ccd128dddf314db0db0b9780fee211ba2965",
+          "after": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\8b\\8b71b4a0543b0dcb37733de709be91b6a80f6722feb0bcd098776934eb349410"
+        },
+        "compositions/s02.html": {
+          "before": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\81\\8100a9bc8687ee56c60e761d602924c5d207b02b666a27809b9a18488607b033",
+          "after": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\21\\213950340329aab2a85d8956d8b8f93fac9dd8bbb0a6bffabb7b42696f7607ef"
+        },
+        "compositions/s03.html": {
+          "before": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\db\\db1e43b4e035cae88f86c33e12456e3f4c3d5f460d4bab242703cf835d3e644e",
+          "after": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\2e\\2e78d1fbeadcf61301ed5e5b27a4ae7bc89ac6de76d8c8c25c7891781801e5ec"
+        },
+        "compositions/s04.html": {
+          "before": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\d6\\d60a3a3fc7b17198990a9cc89afeed2e12f7dae05a9e78f0239ed073b77a2f54",
+          "after": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\2c\\2c8415589df2ef6852f60c10779a89c6a87b492db7af5176e53d0787aade027d"
+        },
+        "compositions/s05.html": {
+          "before": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\b3\\b32c91c36c9a559f1d9e6ba8f573337a66f8857077e349ae4d2b16e2d8c1acb9",
+          "after": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\c0\\c0326ee10d45f737bb13ba678c254938681d465f39281ae0df126fdfe5e71afc"
+        },
+        "compositions/s06.html": {
+          "before": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\60\\6074eb314833f596a1e03208df6be2621967740f093e9ad05f1d41057c684a1b",
+          "after": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\22\\225f602cef7c786755b7703f7c559d0379259b9bb0c5c532ebfc29bc5c7d9617"
+        },
+        "compositions/s07.html": {
+          "before": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\ab\\ab738a80906d8035fddae3ba621d447a7e17b48bf38401985d5d91420afb6279",
+          "after": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\b8\\b8364ffc66a44a71cb026c3235db92d54612108b329d42fe68a6d92d23f71e72"
+        },
+        "compositions/s08.html": {
+          "before": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\3c\\3cce41829326541b22870c19f015a3507e973a5460e11a5dd3f681c5ee74e779",
+          "after": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\e1\\e19b6eb56d53688f9071a4b9ac2e50422f21beb494a62fa583be15f612642461"
+        },
+        "compositions/s09.html": {
+          "before": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\8e\\8ea59f20a82017922545fa3c9d2be3bc7407c215857f9edb8831379583f0c54b",
+          "after": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\67\\6768f55239a39af2c7847f56c17a2244089747558cab279200ffa6e11fde4d25"
+        },
+        "compositions/s10.html": {
+          "before": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\00\\00ee70f22fdadd00743c00a7adb0653dcac73438f5c6cfbdcb1587f8bf5830df",
+          "after": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\4b\\4b2f9ae2feda0ce4bf3425d249aa57a659daf4ca1ac2f8164ceb23d17dc0cc6f"
+        },
+        "compositions/s11.html": {
+          "before": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\c7\\c7d5ef555754bda1d725254c641ec9f9fcfad7d1c542f831d563673a5b81a4f9",
+          "after": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\88\\881ab6de219ad2a53af90a76a0a0df1cf8ae9e6061e1516cbbc4d65ec56bf7a7"
+        },
+        "compositions/s12.html": {
+          "before": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\71\\710b0d5d5b29279c55846947f3961238a4ee6e2d148461496a30a660adc3325c",
+          "after": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\d1\\d14319ae611b22889d8d6fd3bc847ea83891933d24e84444b8ea674722e78cdb"
+        },
+        "compositions/s13.html": {
+          "before": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\7a\\7a409f8b82def846cc52ceee4b0922cfee2a227be24d07da9a8d14c8427bb610",
+          "after": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\d1\\d121384127aa2e5af8b2fa7367a85653536be0ba6292c283dd276c62c73fc23e"
+        }
+      }
+    },
+    "ef9dca2f-f00f-4f00-acc6-e46775924f41": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796728404343,
+      "endedAt": 1796728404367,
+      "files": {
+        "build.mjs": {
+          "before": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\a1\\a1bbec83d53d45e7d41c8c80c76e472e6134c0b2cce1e6be41a05ace1a50f9cd",
+          "after": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\26\\2621d3325f8a7b2ae2e39558f40f3401394db37d5e198b78a43b9840a80eff7e"
+        },
+        "compositions/rail.html": {
+          "before": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\6d\\6d8603b96a8671c3ab9f84e38d7bbf487150edc3f189e0be6ce4b4b8c540c872",
+          "after": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\8b\\8b1fe3fceb8d856334c7386474d5171c33aa282eea89378474a8e805d6130586"
+        },
+        "compositions/s03.html": {
+          "before": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\2e\\2e78d1fbeadcf61301ed5e5b27a4ae7bc89ac6de76d8c8c25c7891781801e5ec",
+          "after": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\a0\\a0fcdd0b3aa69e916708aea81ded2586c5574a5ca8842072a20123deaf576951"
+        },
+        "compositions/s05.html": {
+          "before": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\c0\\c0326ee10d45f737bb13ba678c254938681d465f39281ae0df126fdfe5e71afc",
+          "after": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\c1\\c1edc5eadabd9470c8e1409ac935533dd596b1afac42535df826500d2492b619"
+        },
+        "compositions/s11.html": {
+          "before": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\88\\881ab6de219ad2a53af90a76a0a0df1cf8ae9e6061e1516cbbc4d65ec56bf7a7",
+          "after": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\d5\\d531d1a0c82d8229ea240ac322bdc2c5c67c139e80541794efeae613f32444b5"
+        },
+        "index.html": {
+          "before": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\c0\\c04af500cc97ddfba506ee756354f17654dd6fbc4ee7315c436936f0340a5177",
+          "after": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\6d\\6d4f65280fa7978520948e5ce9dffcff9bb6d53539706fadbfe0caabf03a859a"
+        }
+      }
+    },
+    "3e521c7c-3a66-4d49-af27-189e4394bbc1": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796728430043,
+      "endedAt": 1796728430076,
+      "files": {
+        "build.mjs": {
+          "before": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\26\\2621d3325f8a7b2ae2e39558f40f3401394db37d5e198b78a43b9840a80eff7e",
+          "after": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\da\\da1295591e524ce31f0a04deb7dc8f9d88e062e546a245fea35430475dc7df5e"
+        },
+        "compositions/s11.html": {
+          "before": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\d5\\d531d1a0c82d8229ea240ac322bdc2c5c67c139e80541794efeae613f32444b5",
+          "after": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\37\\37484895f4671a7ab0bdb0a23c27bb4691769ed5f0789facf27f040597db8dae"
+        }
+      }
+    },
+    "74225e11-35f2-41ba-8449-3a3da688826b": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796728772034,
+      "endedAt": 1796728772125,
+      "files": {
+        "build.mjs": {
+          "before": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\da\\da1295591e524ce31f0a04deb7dc8f9d88e062e546a245fea35430475dc7df5e",
+          "after": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\12\\12a1c875b9a656f101d75ab22b15f29baa58cd3d86cadebb651aa93f69b0491e"
+        },
+        "compositions/s03.html": {
+          "before": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\a0\\a0fcdd0b3aa69e916708aea81ded2586c5574a5ca8842072a20123deaf576951",
+          "after": "C:\\Users\\vanguard\\.cache\\hyperframes\\history\\edcf4d08-cf76-452c-8aea-545afcf2dc08\\blobs\\70\\709906366b20d3320869b915036b41e50f049400ef8e24a84bcc6c195102308f"
+        }
+      }
+    }
+  },
+  "checks": {
+    "latest": {
+      "revision": "3e521c7c-3a66-4d49-af27-189e4394bbc1",
+      "id": "5f4e1965-2632-4580-bfec-0454d0bbe348"
+    },
+    "revisions": {
+      "a8901f3e-ba8f-4c85-8748-0083e5661f5b": [
+        {
+          "id": "e95ee210-359c-46a4-b535-4bae2e7818e6",
+          "scope": "project",
+          "report": "C:\\Users\\vanguard\\Downloads\\terminal\\portfolio\\decision-flow-video\\.hyperframes\\artifacts\\checks\\e95ee210-359c-46a4-b535-4bae2e7818e6.json",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1796728221558,
+          "contentHash": "006d3dd23b12961596d470ff4c2a5e16cb9ef6c16cb00d9407b6de44d60d268e",
+          "revision": "a8901f3e-ba8f-4c85-8748-0083e5661f5b",
+          "inputFingerprint": "bf9735ecb2f1e922e476e854e74afca02699acf7554d7b582bae3ad122e5240d",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ],
+      "90e35236-e13e-4a87-b9b9-ffd19f9f9374": [
+        {
+          "id": "c2d727c0-f7db-4805-acf1-8a4a9d0cfb26",
+          "scope": "project",
+          "report": "C:\\Users\\vanguard\\Downloads\\terminal\\portfolio\\decision-flow-video\\.hyperframes\\artifacts\\checks\\c2d727c0-f7db-4805-acf1-8a4a9d0cfb26.json",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1796728282231,
+          "contentHash": "0032561648c313258b7fc35b3b6220790d5741bb3542d2280b7703ab58154663",
+          "revision": "90e35236-e13e-4a87-b9b9-ffd19f9f9374",
+          "inputFingerprint": "610df3ec75bafbaf14bd5b7393962f0ceeb3912f3523376db129c208653591c9",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ],
+      "0a01edd3-1136-4d32-a268-aeb965c4e2a9": [
+        {
+          "id": "75417503-9980-4fdf-bb35-f881945de96d",
+          "scope": "project",
+          "report": "C:\\Users\\vanguard\\Downloads\\terminal\\portfolio\\decision-flow-video\\.hyperframes\\artifacts\\checks\\75417503-9980-4fdf-bb35-f881945de96d.json",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1796728335677,
+          "contentHash": "03dbb3848e21949f0d16c27ad5e078f6f823eb6c95cf4fab67e9be137ecafe6c",
+          "revision": "0a01edd3-1136-4d32-a268-aeb965c4e2a9",
+          "inputFingerprint": "0fc80d259d8ea3a2f5b969300c8e13ae4cd3fa794fd0006a5f09978c7adf7f57",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ],
+      "3e521c7c-3a66-4d49-af27-189e4394bbc1": [
+        {
+          "id": "5f4e1965-2632-4580-bfec-0454d0bbe348",
+          "scope": "project",
+          "report": "C:\\Users\\vanguard\\Downloads\\terminal\\portfolio\\decision-flow-video\\.hyperframes\\artifacts\\checks\\5f4e1965-2632-4580-bfec-0454d0bbe348.json",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1796728457964,
+          "contentHash": "e656d61052e6931897ae5980a32697eafc3cc92f2afc0c1de14b21e21f67b917",
+          "revision": "3e521c7c-3a66-4d49-af27-189e4394bbc1",
+          "inputFingerprint": "edab6eeebe6d95af0394e2732ce9c7ca67cfdca5c96f4519b1da38b8921b96c9",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ]
+    },
+    "unversioned": [
+      {
+        "id": "354c8ce5-9bef-470e-b522-e5c0b576e272",
+        "scope": "project",
+        "report": "C:\\Users\\vanguard\\Downloads\\terminal\\portfolio\\decision-flow-video\\.hyperframes\\artifacts\\checks\\354c8ce5-9bef-470e-b522-e5c0b576e272.json",
+        "metadata": {
+          "ok": true,
+          "browserSkipped": false,
+          "options": {
+            "samples": 9,
+            "atTransitions": false,
+            "maxIssues": 80,
+            "collapseStatic": true,
+            "tolerance": 2,
+            "timeout": 45000,
+            "cache": true,
+            "contrast": true,
+            "craft": true,
+            "strict": false,
+            "snapshots": false,
+            "safeZones": [
+              "tiktok",
+              "reels",
+              "shorts"
+            ],
+            "browserGpuMode": "auto",
+            "includeUnmounted": false
+          }
+        },
+        "createdAt": 1796728171727,
+        "contentHash": "1d956840210ca4fa8e9c4068ba52e17ed48a76796d274e2bbfa8c50766932206",
+        "revision": null,
+        "inputFingerprint": "4bad55953244c46bf31341611115e26b7c79926d48f433f21181f5abc7f61580",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      }
+    ]
+  },
+  "snapshots": {
+    "latest": {
+      "revision": null,
+      "id": "1e6d9378-9cd9-4dee-9ed2-a358175978c2-3"
+    },
+    "revisions": {},
+    "unversioned": [
+      {
+        "scope": "full",
+        "id": "145d2c3c-a5f9-4dcf-974b-c9a4c555b5d9-0",
+        "image": "C:\\Users\\vanguard\\Downloads\\terminal\\portfolio\\decision-flow-video\\.snap\\frame-00-at-8.33s.png",
+        "time": 8.33,
+        "metadata": {
+          "width": 1920,
+          "height": 1080,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796728370002,
+        "contentHash": "6d48cab56c6d8f9e8171a5d890405dbe0d69f1e086fe401cf45b60f177b978f8",
+        "revision": null,
+        "inputFingerprint": "6b0def0826890bbe9cef5941fef9ca4abc908034b648bd28ab462193f568a1d6",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "145d2c3c-a5f9-4dcf-974b-c9a4c555b5d9-1",
+        "image": "C:\\Users\\vanguard\\Downloads\\terminal\\portfolio\\decision-flow-video\\.snap\\frame-01-at-18.41s.png",
+        "time": 18.41,
+        "metadata": {
+          "width": 1920,
+          "height": 1080,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796728370002,
+        "contentHash": "7f4a309b38fb986d23369a8ef6bd99424e6862c256869c47803a3fbfb5979e64",
+        "revision": null,
+        "inputFingerprint": "6b0def0826890bbe9cef5941fef9ca4abc908034b648bd28ab462193f568a1d6",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "145d2c3c-a5f9-4dcf-974b-c9a4c555b5d9-2",
+        "image": "C:\\Users\\vanguard\\Downloads\\terminal\\portfolio\\decision-flow-video\\.snap\\frame-02-at-27.06s.png",
+        "time": 27.06,
+        "metadata": {
+          "width": 1920,
+          "height": 1080,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796728370003,
+        "contentHash": "dcefae55c8bd75db4c24236d662dbc748e0c20ce75dd3fe48270bca55a6f1e91",
+        "revision": null,
+        "inputFingerprint": "6b0def0826890bbe9cef5941fef9ca4abc908034b648bd28ab462193f568a1d6",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "145d2c3c-a5f9-4dcf-974b-c9a4c555b5d9-3",
+        "image": "C:\\Users\\vanguard\\Downloads\\terminal\\portfolio\\decision-flow-video\\.snap\\frame-03-at-36.66s.png",
+        "time": 36.66,
+        "metadata": {
+          "width": 1920,
+          "height": 1080,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796728370003,
+        "contentHash": "3bf13be10f0e18d4a4c12b73bb80a263602079b237b5ee913f8cdbc6ec6ba88c",
+        "revision": null,
+        "inputFingerprint": "6b0def0826890bbe9cef5941fef9ca4abc908034b648bd28ab462193f568a1d6",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "145d2c3c-a5f9-4dcf-974b-c9a4c555b5d9-4",
+        "image": "C:\\Users\\vanguard\\Downloads\\terminal\\portfolio\\decision-flow-video\\.snap\\frame-04-at-46.71s.png",
+        "time": 46.71,
+        "metadata": {
+          "width": 1920,
+          "height": 1080,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796728370004,
+        "contentHash": "68fb4c04d1e29840ff7e6241f6dcf58519e575b6bd0eaafea53466a50647bbcd",
+        "revision": null,
+        "inputFingerprint": "6b0def0826890bbe9cef5941fef9ca4abc908034b648bd28ab462193f568a1d6",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "145d2c3c-a5f9-4dcf-974b-c9a4c555b5d9-5",
+        "image": "C:\\Users\\vanguard\\Downloads\\terminal\\portfolio\\decision-flow-video\\.snap\\frame-05-at-57.39s.png",
+        "time": 57.39,
+        "metadata": {
+          "width": 1920,
+          "height": 1080,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796728370004,
+        "contentHash": "345ff91a50fcdd2004ad7ec27624278f94398ddd79038822cee0a446d7355f52",
+        "revision": null,
+        "inputFingerprint": "6b0def0826890bbe9cef5941fef9ca4abc908034b648bd28ab462193f568a1d6",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "145d2c3c-a5f9-4dcf-974b-c9a4c555b5d9-6",
+        "image": "C:\\Users\\vanguard\\Downloads\\terminal\\portfolio\\decision-flow-video\\.snap\\frame-06-at-67.32s.png",
+        "time": 67.32,
+        "metadata": {
+          "width": 1920,
+          "height": 1080,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796728370005,
+        "contentHash": "cad83f84e9296ac348fe3aab60c3e7598f4effcc65fb41a16c3fd1fe7679cbe2",
+        "revision": null,
+        "inputFingerprint": "6b0def0826890bbe9cef5941fef9ca4abc908034b648bd28ab462193f568a1d6",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "145d2c3c-a5f9-4dcf-974b-c9a4c555b5d9-7",
+        "image": "C:\\Users\\vanguard\\Downloads\\terminal\\portfolio\\decision-flow-video\\.snap\\frame-07-at-78.45s.png",
+        "time": 78.45,
+        "metadata": {
+          "width": 1920,
+          "height": 1080,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796728370006,
+        "contentHash": "82cb0603bd032c23880707159853c1f8228a76c1b31fdb16a0f81bece076c7b2",
+        "revision": null,
+        "inputFingerprint": "6b0def0826890bbe9cef5941fef9ca4abc908034b648bd28ab462193f568a1d6",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "145d2c3c-a5f9-4dcf-974b-c9a4c555b5d9-8",
+        "image": "C:\\Users\\vanguard\\Downloads\\terminal\\portfolio\\decision-flow-video\\.snap\\frame-08-at-91.31s.png",
+        "time": 91.31,
+        "metadata": {
+          "width": 1920,
+          "height": 1080,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796728370006,
+        "contentHash": "923c3af7c268585ff1e8219a8a29407b1be306f96086fad27dbf89a085dacb58",
+        "revision": null,
+        "inputFingerprint": "6b0def0826890bbe9cef5941fef9ca4abc908034b648bd28ab462193f568a1d6",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "145d2c3c-a5f9-4dcf-974b-c9a4c555b5d9-9",
+        "image": "C:\\Users\\vanguard\\Downloads\\terminal\\portfolio\\decision-flow-video\\.snap\\frame-09-at-101.22s.png",
+        "time": 101.22,
+        "metadata": {
+          "width": 1920,
+          "height": 1080,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796728370007,
+        "contentHash": "4b3f5ac28d0fcbb01af2a80ea760800f42edc3e722f98d6b664ba9b3b3de1d29",
+        "revision": null,
+        "inputFingerprint": "6b0def0826890bbe9cef5941fef9ca4abc908034b648bd28ab462193f568a1d6",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "145d2c3c-a5f9-4dcf-974b-c9a4c555b5d9-10",
+        "image": "C:\\Users\\vanguard\\Downloads\\terminal\\portfolio\\decision-flow-video\\.snap\\frame-10-at-112.3s.png",
+        "time": 112.3,
+        "metadata": {
+          "width": 1920,
+          "height": 1080,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796728370008,
+        "contentHash": "4b38ddac2092be884042d950f56a735a1d55e87e5ea30c44a43a07c410769dab",
+        "revision": null,
+        "inputFingerprint": "6b0def0826890bbe9cef5941fef9ca4abc908034b648bd28ab462193f568a1d6",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "145d2c3c-a5f9-4dcf-974b-c9a4c555b5d9-11",
+        "image": "C:\\Users\\vanguard\\Downloads\\terminal\\portfolio\\decision-flow-video\\.snap\\frame-11-at-123.82s.png",
+        "time": 123.82,
+        "metadata": {
+          "width": 1920,
+          "height": 1080,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796728370009,
+        "contentHash": "e4afefb0a0d3342b422903dfb4bbe1506b418220138da09f84c196a01ab20712",
+        "revision": null,
+        "inputFingerprint": "6b0def0826890bbe9cef5941fef9ca4abc908034b648bd28ab462193f568a1d6",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "145d2c3c-a5f9-4dcf-974b-c9a4c555b5d9-12",
+        "image": "C:\\Users\\vanguard\\Downloads\\terminal\\portfolio\\decision-flow-video\\.snap\\frame-12-at-130.5s.png",
+        "time": 130.5,
+        "metadata": {
+          "width": 1920,
+          "height": 1080,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796728370010,
+        "contentHash": "02b7cb19aac208d75e9fb81cc5f9a2ced9785193cf1d6c33c90488c048b9b953",
+        "revision": null,
+        "inputFingerprint": "6b0def0826890bbe9cef5941fef9ca4abc908034b648bd28ab462193f568a1d6",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "1e6d9378-9cd9-4dee-9ed2-a358175978c2-0",
+        "image": "C:\\Users\\vanguard\\Downloads\\terminal\\portfolio\\decision-flow-video\\.snap2\\frame-00-at-8.33s.png",
+        "time": 8.33,
+        "metadata": {
+          "width": 1920,
+          "height": 1080,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796728411773,
+        "contentHash": "645008da89901c3811c4db9c333955d7bd6e442e26a30d19d9f5cdaa28fcb758",
+        "revision": null,
+        "inputFingerprint": "e40b7ffe1bb329504ccb0504ec61dad6b298eda94414c1924ae69f5cca7d8ca3",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "1e6d9378-9cd9-4dee-9ed2-a358175978c2-1",
+        "image": "C:\\Users\\vanguard\\Downloads\\terminal\\portfolio\\decision-flow-video\\.snap2\\frame-01-at-27.5s.png",
+        "time": 27.5,
+        "metadata": {
+          "width": 1920,
+          "height": 1080,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796728411775,
+        "contentHash": "e43abee8b2a6d6e0cf990e1ab8f3c6d7485c2104ccc998c1d1931b04a727383a",
+        "revision": null,
+        "inputFingerprint": "e40b7ffe1bb329504ccb0504ec61dad6b298eda94414c1924ae69f5cca7d8ca3",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "1e6d9378-9cd9-4dee-9ed2-a358175978c2-2",
+        "image": "C:\\Users\\vanguard\\Downloads\\terminal\\portfolio\\decision-flow-video\\.snap2\\frame-02-at-46.71s.png",
+        "time": 46.71,
+        "metadata": {
+          "width": 1920,
+          "height": 1080,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796728411776,
+        "contentHash": "9ac2e7655404bbf753a1f0b8494aa34bfe9bafbf76c128dbf0547ab42013c137",
+        "revision": null,
+        "inputFingerprint": "e40b7ffe1bb329504ccb0504ec61dad6b298eda94414c1924ae69f5cca7d8ca3",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "1e6d9378-9cd9-4dee-9ed2-a358175978c2-3",
+        "image": "C:\\Users\\vanguard\\Downloads\\terminal\\portfolio\\decision-flow-video\\.snap2\\frame-03-at-113.6s.png",
+        "time": 113.6,
+        "metadata": {
+          "width": 1920,
+          "height": 1080,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796728411778,
+        "contentHash": "93637bcede9a42f28e348b7d3607a50893bb77a47f3b9bdb1a552c087cdd03e1",
+        "revision": null,
+        "inputFingerprint": "e40b7ffe1bb329504ccb0504ec61dad6b298eda94414c1924ae69f5cca7d8ca3",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      }
+    ]
+  },
+  "renders": {
+    "latest": {
+      "id": "31ebd0f9-b5c4-4bc7-b185-49cb84607961",
+      "completedAt": 1796729291971,
+      "output": "C:\\Users\\vanguard\\Downloads\\terminal\\portfolio\\decision-flow-video\\renders\\decision-flow-story.mp4",
+      "status": "completed",
+      "revision": null
+    },
+    "retainedRevisions": []
+  },
+  "pendingArtifactCleanup": []
+}

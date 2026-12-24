@@ -1,0 +1,31 @@
+{
+  "envelope": { "duration": 7, "width": 1920, "height": 1080, "fps": 30 },
+  "category": "webpage",
+  "search_decision": "no-search",
+  "asset_needs": [],
+  "brief": "The original flat 'grid' build of the Supplier Risk Analytics screen holds for a beat, then dissolves away with a slight scale-up. The rebuilt Bento-component version assembles in its place: the left nav slides in from the left, then the header, tab strip and filter bar drop in from above, then the five KPI cards pop up in sequence, then the levers block and finally the Super Availability chart. Ends on a full-screen hold of the finished Bento screen.",
+  "content": {
+    "block": "hand-authored",
+    "assets": ["assets/grid.png", "assets/bento.png"],
+    "technique": "single-image slicing via background-position; each section is an absolutely positioned div revealing its region of bento.png"
+  },
+  "motion": {
+    "rules": ["cross-dissolve", "directional-enter", "staggered-assembly"],
+    "beats": [
+      { "t": 0.0, "event": "grid frame holds" },
+      { "t": 1.0, "event": "grid dissolves out (opacity + 1.03 scale)" },
+      { "t": 1.4, "event": "white canvas washes in" },
+      { "t": 1.95, "event": "left rail slides in from x -44" },
+      { "t": 2.12, "event": "header / tabs / filters drop in" },
+      { "t": 2.56, "event": "five KPI cards rise in sequence, 0.12s apart" },
+      { "t": 3.22, "event": "levers block rises" },
+      { "t": 3.44, "event": "chart rises" },
+      { "t": 4.0, "event": "final hold on assembled screen" }
+    ]
+  },
+  "source": {
+    "figma_file": "3bOXGFIhjnHPqaJwqva2n8",
+    "grid_frame": "241503:73",
+    "bento_frame": "241505:15842"
+  }
+}

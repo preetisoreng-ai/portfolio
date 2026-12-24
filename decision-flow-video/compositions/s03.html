@@ -1,0 +1,63 @@
+<template>
+  <style>
+
+  #s03-root { position:absolute; inset:0; overflow:hidden; font-family:'Inter',sans-serif; color:#14142b;
+    background:
+      radial-gradient(ellipse 42% 54% at 12% 48%, rgba(213,224,255,.85) 0%, rgba(230,235,255,.35) 50%, transparent 74%),
+      radial-gradient(ellipse 44% 48% at 86% 40%, rgba(222,214,255,.75) 0%, rgba(235,238,255,.3) 58%, transparent 80%),
+      linear-gradient(180deg,#f9fbff 0%,#f1f4ff 50%,#f8f9ff 100%); }
+  .stage { position:absolute; inset:0; }
+  .kicker { position:absolute; left:160px; top:120px; font-weight:700; font-size:28px; letter-spacing:5px; color:#292967; text-transform:uppercase; }
+  .kicker b { display:inline-block; width:46px; height:2px; background:#292967; vertical-align:middle; margin-right:18px; }
+  .h { font-family:'Playfair Display',serif; font-weight:600; letter-spacing:-.01em; color:#0d0d1f; }
+  .card { background:rgba(255,255,255,.78); border:1px solid rgba(41,41,103,.12); border-radius:22px; box-shadow:0 20px 50px -24px rgba(41,41,103,.35); }
+  .chip { display:inline-flex; align-items:center; gap:14px; padding:18px 30px; border-radius:999px; background:#fff; border:1px solid rgba(41,41,103,.16); font-size:30px; font-weight:600; color:#292967; box-shadow:0 14px 34px -20px rgba(41,41,103,.45); }
+  .dot { width:14px; height:14px; border-radius:50%; background:#7b6cf6; display:inline-block; }
+  .shot { position:absolute; border-radius:18px; overflow:hidden; background:#fff; box-shadow:0 30px 70px -30px rgba(20,20,60,.45); border:1px solid rgba(41,41,103,.1); }
+  .shot img { display:block; width:100%; height:100%; object-fit:cover; }
+
+
+      #s03-h { position:absolute; left:160px; top:190px; font-size:84px; line-height:1.1; width:1600px; }
+      .s03-n { position:absolute; top:560px; width:400px; height:220px; padding:40px; }
+      .s03-n small { display:block; font-size:28px; letter-spacing:4px; font-weight:700; color:#7b6cf6; margin-bottom:18px; }
+      .s03-n div { font-family:'Playfair Display',serif; font-size:52px; font-weight:600; }
+      #s03-n1 { left:160px; } #s03-n2 { left:760px; } #s03-n3 { left:1360px; }
+      .s03-l { position:absolute; top:668px; height:4px; width:200px; background:#292967; transform-origin:left center; }
+      #s03-l1 { left:560px; } #s03-l2 { left:1160px; }
+      .s03-x { position:absolute; top:636px; font-size:64px; font-weight:700; color:#e0567a; }
+      #s03-x1 { left:640px; } #s03-x2 { left:1240px; }
+      #s03-note { position:absolute; left:160px; top:860px; font-size:34px; color:#36365a; }
+    
+  </style>
+  <div id="s03-root" data-composition-id="s03" data-width="1920" data-height="1080" data-layout-allow-overlap>
+    <div id="s03-stage" class="stage" data-layout-allow-overflow>
+
+      <div class="kicker"><b></b>01 · Problem Statement</div>
+      <div id="s03-h" class="h">Context &amp; rationale got lost at every handoff.</div>
+      <div id="s03-n1" class="s03-n card"><small>BEGINS</small><div>Opportunity</div></div>
+      <div id="s03-l1" class="s03-l"></div><div id="s03-x1" class="s03-x">✕</div>
+      <div id="s03-n2" class="s03-n card"><small>EVOLVES</small><div>Analysis</div></div>
+      <div id="s03-l2" class="s03-l"></div><div id="s03-x2" class="s03-x">✕</div>
+      <div id="s03-n3" class="s03-n card"><small>BECOMES</small><div>Outcome</div></div>
+      <div id="s03-note">No unified, traceable flow → repeated work, misalignment, limited visibility.</div>
+    
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s03-stage",{opacity:0},{opacity:1,duration:.5,ease:"power2.out"},0);tl.fromTo("#s03-stage",{scale:1},{scale:1.035,duration:9.842,ease:"none"},0);
+    
+    
+    tl.fromTo("#s03-h",{opacity:0,y:40},{opacity:1,y:0,duration:0.8,ease:"power3.out"},0.1);
+    tl.fromTo("#s03-n1",{opacity:0,y:40},{opacity:1,y:0,duration:0.8,ease:"power3.out"},5.157);
+    tl.fromTo("#s03-l1",{scaleX:0},{scaleX:1,duration:0.9,ease:"power2.inOut"},5.157);
+    tl.fromTo("#s03-n2",{opacity:0,y:40},{opacity:1,y:0,duration:0.8,ease:"power3.out"},5.976);
+    tl.fromTo("#s03-l2",{scaleX:0},{scaleX:1,duration:0.9,ease:"power2.inOut"},5.976);
+    tl.fromTo("#s03-n3",{opacity:0,y:40},{opacity:1,y:0,duration:0.8,ease:"power3.out"},7.674);
+    tl.fromTo("#s03-x1",{opacity:0,scale:.86},{opacity:1,scale:1,duration:.6,ease:"back.out(1.6)"},7.974);
+    tl.fromTo("#s03-x2",{opacity:0,scale:.86},{opacity:1,scale:1,duration:.6,ease:"back.out(1.6)"},8.124);
+    tl.fromTo("#s03-note",{opacity:0,y:40},{opacity:1,y:0,duration:0.8,ease:"power3.out"},3.928);
+    tl.to("#s03-stage",{opacity:0,duration:.35,ease:"power1.in"},9.442);
+    window.__timelines["s03"] = tl;
+  </script>
+</template>

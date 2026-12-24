@@ -5,3 +5,7 @@ tsconfig.tsbuildinfo
 *.local
 .DS_Store
 *.log
+
+# Clone of the GitHub repo itself; never commit it here
+final1/
+.github/workflows/deploy.yml.disabled

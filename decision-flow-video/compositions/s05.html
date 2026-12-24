@@ -1,0 +1,54 @@
+<template>
+  <style>
+
+  #s05-root { position:absolute; inset:0; overflow:hidden; font-family:'Inter',sans-serif; color:#14142b;
+    background:
+      radial-gradient(ellipse 42% 54% at 12% 48%, rgba(213,224,255,.85) 0%, rgba(230,235,255,.35) 50%, transparent 74%),
+      radial-gradient(ellipse 44% 48% at 86% 40%, rgba(222,214,255,.75) 0%, rgba(235,238,255,.3) 58%, transparent 80%),
+      linear-gradient(180deg,#f9fbff 0%,#f1f4ff 50%,#f8f9ff 100%); }
+  .stage { position:absolute; inset:0; }
+  .kicker { position:absolute; left:160px; top:120px; font-weight:700; font-size:28px; letter-spacing:5px; color:#292967; text-transform:uppercase; }
+  .kicker b { display:inline-block; width:46px; height:2px; background:#292967; vertical-align:middle; margin-right:18px; }
+  .h { font-family:'Playfair Display',serif; font-weight:600; letter-spacing:-.01em; color:#0d0d1f; }
+  .card { background:rgba(255,255,255,.78); border:1px solid rgba(41,41,103,.12); border-radius:22px; box-shadow:0 20px 50px -24px rgba(41,41,103,.35); }
+  .chip { display:inline-flex; align-items:center; gap:14px; padding:18px 30px; border-radius:999px; background:#fff; border:1px solid rgba(41,41,103,.16); font-size:30px; font-weight:600; color:#292967; box-shadow:0 14px 34px -20px rgba(41,41,103,.45); }
+  .dot { width:14px; height:14px; border-radius:50%; background:#7b6cf6; display:inline-block; }
+  .shot { position:absolute; border-radius:18px; overflow:hidden; background:#fff; box-shadow:0 30px 70px -30px rgba(20,20,60,.45); border:1px solid rgba(41,41,103,.1); }
+  .shot img { display:block; width:100%; height:100%; object-fit:cover; }
+
+
+      #s05-h { position:absolute; left:160px; top:190px; font-size:78px; width:1600px; }
+      #s05-img { left:160px; top:320px; width:1600px; height:480px; }
+      #s05-img img { object-fit:cover; object-position:left top; }
+      .s05-t { position:absolute; top:835px; }
+      #s05-t1 { left:160px; } #s05-t2 { left:500px; } #s05-t3 { left:800px; } #s05-t4 { left:1190px; }
+    
+  </style>
+  <div id="s05-root" data-composition-id="s05" data-width="1920" data-height="1080" data-layout-allow-overlap>
+    <div id="s05-stage" class="stage" data-layout-allow-overflow>
+
+      <div class="kicker"><b></b>02 · Design Process</div>
+      <div id="s05-h" class="h">Listening first: user interviews</div>
+      <div id="s05-img" class="shot"><img id="s05-pic" src="assets/img/csUserInterviewStickies.png" alt="" /></div>
+      <div id="s05-t1" class="s05-t chip">Actions</div>
+      <div id="s05-t2" class="s05-t chip">Goals</div>
+      <div id="s05-t3" class="s05-t chip">Pain points</div>
+      <div id="s05-t4" class="s05-t chip">Emotions</div>
+    
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s05-stage",{opacity:0},{opacity:1,duration:.5,ease:"power2.out"},0);tl.fromTo("#s05-stage",{scale:1},{scale:1.035,duration:10.054,ease:"none"},0);
+    
+    tl.fromTo("#s05-pic",{scale:1,x:0,y:0},{scale:1.35,x:-260,y:-40,duration:10.054,ease:"sine.inOut",transformOrigin:"left top"},0);
+    tl.fromTo("#s05-h",{opacity:0,y:40},{opacity:1,y:0,duration:0.8,ease:"power3.out"},0.1);
+    tl.fromTo("#s05-img",{opacity:0,y:40},{opacity:1,y:0,duration:0.8,ease:"power3.out"},2.299);
+    tl.fromTo("#s05-t1",{opacity:0,scale:.86},{opacity:1,scale:1,duration:.6,ease:"back.out(1.6)"},6.298);
+    tl.fromTo("#s05-t2",{opacity:0,scale:.86},{opacity:1,scale:1,duration:.6,ease:"back.out(1.6)"},6.812);
+    tl.fromTo("#s05-t3",{opacity:0,scale:.86},{opacity:1,scale:1,duration:.6,ease:"back.out(1.6)"},7.212);
+    tl.fromTo("#s05-t4",{opacity:0,scale:.86},{opacity:1,scale:1,duration:.6,ease:"back.out(1.6)"},8.183);
+    tl.to("#s05-stage",{opacity:0,duration:.35,ease:"power1.in"},9.654);
+    window.__timelines["s05"] = tl;
+  </script>
+</template>

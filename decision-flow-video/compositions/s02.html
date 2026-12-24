@@ -1,0 +1,54 @@
+<template>
+  <style>
+
+  #s02-root { position:absolute; inset:0; overflow:hidden; font-family:'Inter',sans-serif; color:#14142b;
+    background:
+      radial-gradient(ellipse 42% 54% at 12% 48%, rgba(213,224,255,.85) 0%, rgba(230,235,255,.35) 50%, transparent 74%),
+      radial-gradient(ellipse 44% 48% at 86% 40%, rgba(222,214,255,.75) 0%, rgba(235,238,255,.3) 58%, transparent 80%),
+      linear-gradient(180deg,#f9fbff 0%,#f1f4ff 50%,#f8f9ff 100%); }
+  .stage { position:absolute; inset:0; }
+  .kicker { position:absolute; left:160px; top:120px; font-weight:700; font-size:28px; letter-spacing:5px; color:#292967; text-transform:uppercase; }
+  .kicker b { display:inline-block; width:46px; height:2px; background:#292967; vertical-align:middle; margin-right:18px; }
+  .h { font-family:'Playfair Display',serif; font-weight:600; letter-spacing:-.01em; color:#0d0d1f; }
+  .card { background:rgba(255,255,255,.78); border:1px solid rgba(41,41,103,.12); border-radius:22px; box-shadow:0 20px 50px -24px rgba(41,41,103,.35); }
+  .chip { display:inline-flex; align-items:center; gap:14px; padding:18px 30px; border-radius:999px; background:#fff; border:1px solid rgba(41,41,103,.16); font-size:30px; font-weight:600; color:#292967; box-shadow:0 14px 34px -20px rgba(41,41,103,.45); }
+  .dot { width:14px; height:14px; border-radius:50%; background:#7b6cf6; display:inline-block; }
+  .shot { position:absolute; border-radius:18px; overflow:hidden; background:#fff; box-shadow:0 30px 70px -30px rgba(20,20,60,.45); border:1px solid rgba(41,41,103,.1); }
+  .shot img { display:block; width:100%; height:100%; object-fit:cover; }
+
+
+      #s02-h { position:absolute; left:160px; top:190px; font-size:84px; width:1500px; line-height:1.1; }
+      .s02-c { position:absolute; }
+      #s02-c1 { left:220px; top:560px; } #s02-c2 { left:720px; top:690px; } #s02-c3 { left:1130px; top:540px; } #s02-c4 { left:1420px; top:760px; }
+      #s02-net { position:absolute; left:0; top:0; width:1920px; height:1080px; }
+      #s02-net path { fill:none; stroke:#7b6cf6; stroke-width:3; stroke-dasharray:10 14; opacity:.55; }
+    
+  </style>
+  <div id="s02-root" data-composition-id="s02" data-width="1920" data-height="1080" data-layout-allow-overlap>
+    <div id="s02-stage" class="stage" data-layout-allow-overflow>
+
+      <div class="kicker"><b></b>01 · Problem Statement</div>
+      <div id="s02-h" class="h">One decision. Many teams, personas &amp; tools.</div>
+      <svg id="s02-net" viewBox="0 0 1920 1080" data-layout-ignore><path d="M420 600 C 560 640, 640 700, 760 720"/><path d="M960 720 C 1050 690, 1100 620, 1170 590"/><path d="M1370 590 C 1450 640, 1480 700, 1510 770"/></svg>
+      <div id="s02-c1" class="s02-c chip"><span class="dot"></span>NucliOS</div>
+      <div id="s02-c2" class="s02-c chip"><span class="dot" style="background:#1f9d55"></span>Excel</div>
+      <div id="s02-c3" class="s02-c chip"><span class="dot" style="background:#f0a020"></span>Dashboards</div>
+      <div id="s02-c4" class="s02-c chip"><span class="dot" style="background:#e0567a"></span>Email threads</div>
+    
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s02-stage",{opacity:0},{opacity:1,duration:.5,ease:"power2.out"},0);tl.fromTo("#s02-stage",{scale:1},{scale:1.035,duration:10.083,ease:"none"},0);
+    
+    
+    tl.fromTo("#s02-h",{opacity:0,y:40},{opacity:1,y:0,duration:0.8,ease:"power3.out"},1.035);
+    tl.fromTo("#s02-c1",{opacity:0,scale:.86},{opacity:1,scale:1,duration:.6,ease:"back.out(1.6)"},5.576);
+    tl.fromTo("#s02-c2",{opacity:0,scale:.86},{opacity:1,scale:1,duration:.6,ease:"back.out(1.6)"},6.377);
+    tl.fromTo("#s02-net",{opacity:0},{opacity:1,duration:0.8,ease:"power2.out"},6.377);
+    tl.fromTo("#s02-c3",{opacity:0,scale:.86},{opacity:1,scale:1,duration:.6,ease:"back.out(1.6)"},7.045);
+    tl.fromTo("#s02-c4",{opacity:0,scale:.86},{opacity:1,scale:1,duration:.6,ease:"back.out(1.6)"},8.648);
+    tl.to("#s02-stage",{opacity:0,duration:.35,ease:"power1.in"},9.683);
+    window.__timelines["s02"] = tl;
+  </script>
+</template>

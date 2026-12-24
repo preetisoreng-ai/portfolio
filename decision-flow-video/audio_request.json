@@ -1,0 +1,58 @@
+{
+  "lang": "en",
+  "lines": [
+    {
+      "id": "s01",
+      "text": "Decision Flow. A NucliOS case study on how enterprise teams make decisions, and how to make that journey visible, traceable, and faster."
+    },
+    {
+      "id": "s02",
+      "text": "At MathCo, every decision spans many teams, personas, and tools. Data lived in NucliOS, in Excel, in dashboards, and in long email threads."
+    },
+    {
+      "id": "s03",
+      "text": "Context and rationale got lost at every handoff. Nobody could trace how a decision began, how it evolved, or how it became an outcome."
+    },
+    {
+      "id": "s04",
+      "text": "So we set five goals. Make decisions visible. Preserve their context. Create one source of truth. Move faster. And build an organisational memory."
+    },
+    {
+      "id": "s05",
+      "text": "The design process began with user interviews, mapping the journey before, during, and after a decision. Actions, goals, pain points, and emotions, at every step."
+    },
+    {
+      "id": "s06",
+      "text": "We mapped real journeys, from assortment and pricing to annual operation planning, and distilled three personas. The executive. The manager. And the analyst."
+    },
+    {
+      "id": "s07",
+      "text": "The key insight: every project followed the same five stages. Discoverability. Validation. Comparison and tracking. Collaboration. And approval."
+    },
+    {
+      "id": "s08",
+      "text": "Underneath sat three truths. Executives drown in disconnected reports. Managers spend half their time moving information. And analysts rarely see what happens to their work."
+    },
+    {
+      "id": "s09",
+      "text": "Those insights became the outcome: a prioritised feature set. An insights dashboard, advanced search, saved and compared scenarios, credibility indicators, and an AI decision intelligence layer."
+    },
+    {
+      "id": "s10",
+      "text": "Around it, a collaborative workspace, a full decision log, smart notifications, and a structured approval workflow with live status."
+    },
+    {
+      "id": "s11",
+      "text": "The expected impact: discovery sixty percent faster, search three times faster, half the back and forth, approvals thirty five percent quicker, and over ten hours saved every week."
+    },
+    {
+      "id": "s12",
+      "text": "What I learned: a decision is not a single moment, it is a chain of micro decisions. Design for context, not just screens. And treat trust as a feature, so every insight is traceable."
+    },
+    { "id": "s13", "text": "Decision Flow. Turning fragmented choices into one connected journey." }
+  ],
+  "bgm": {
+    "mode": "retrieve",
+    "query": "calm thoughtful minimal piano and soft synth, corporate documentary, gentle pulse, 90 bpm"
+  }
+}

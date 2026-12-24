@@ -1,0 +1,27 @@
+<template>
+  <style>
+    #rail-root { position:absolute; inset:0; pointer-events:none; }
+    #rail-wrap { position:absolute; left:160px; right:160px; bottom:70px; display:flex; gap:18px; }
+    .rail-i { flex:1; }
+    .rail-i { position:relative; height:44px; }
+    .rail-i::before { content:""; position:absolute; left:0; right:0; top:0; height:3px; background:rgba(41,41,103,.14); border-radius:2px; }
+    .rail-i span { position:absolute; left:0; right:0; top:0; height:3px; background:#292967; border-radius:2px; transform-origin:left center; }
+    .rail-i em { position:absolute; left:0; top:16px; font-style:normal; font-family:'Inter',sans-serif; font-weight:700; font-size:20px; letter-spacing:3px; text-transform:uppercase; color:#292967; }
+  </style>
+  <div id="rail-root" data-composition-id="rail" data-width="1920" data-height="1080">
+    <div id="rail-wrap" data-layout-ignore><div class="rail-i" id="rail-i0"><span id="rail-b0"></span><em>Intro</em></div><div class="rail-i" id="rail-i1"><span id="rail-b1"></span><em>Problem</em></div><div class="rail-i" id="rail-i2"><span id="rail-b2"></span><em>Process</em></div><div class="rail-i" id="rail-i3"><span id="rail-b3"></span><em>Insights</em></div><div class="rail-i" id="rail-i4"><span id="rail-b4"></span><em>Outcomes</em></div><div class="rail-i" id="rail-i5"><span id="rail-b5"></span><em>Impact</em></div><div class="rail-i" id="rail-i6"><span id="rail-b6"></span><em>Learnings</em></div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#rail-b0",{scaleX:0},{scaleX:1,duration:8.932,ease:"none"},0);tl.fromTo("#rail-i0 em",{opacity:.4},{opacity:1,duration:.3},0);tl.to("#rail-i0 em",{opacity:.4,duration:.3},8.632);
+    tl.fromTo("#rail-b1",{scaleX:0},{scaleX:1,duration:29.525,ease:"none"},8.932);tl.fromTo("#rail-i1 em",{opacity:.4},{opacity:1,duration:.3},8.932);tl.to("#rail-i1 em",{opacity:.4,duration:.3},38.157);
+    tl.fromTo("#rail-b2",{scaleX:0},{scaleX:1,duration:20.73,ease:"none"},38.457);tl.fromTo("#rail-i2 em",{opacity:.4},{opacity:1,duration:.3},38.457);tl.to("#rail-i2 em",{opacity:.4,duration:.3},58.887);
+    tl.fromTo("#rail-b3",{scaleX:0},{scaleX:1,duration:21.061,ease:"none"},59.187);tl.fromTo("#rail-i3 em",{opacity:.4},{opacity:1,duration:.3},59.187);tl.to("#rail-i3 em",{opacity:.4,duration:.3},79.948);
+    tl.fromTo("#rail-b4",{scaleX:0},{scaleX:1,duration:22.771,ease:"none"},80.248);tl.fromTo("#rail-i4 em",{opacity:.4},{opacity:1,duration:.3},80.248);tl.to("#rail-i4 em",{opacity:.4,duration:.3},102.719);
+    tl.fromTo("#rail-b5",{scaleX:0},{scaleX:1,duration:11.084,ease:"none"},103.019);tl.fromTo("#rail-i5 em",{opacity:.4},{opacity:1,duration:.3},103.019);tl.to("#rail-i5 em",{opacity:.4,duration:.3},113.803);
+    tl.fromTo("#rail-b6",{scaleX:0},{scaleX:1,duration:18.2,ease:"none"},114.103);tl.fromTo("#rail-i6 em",{opacity:.4},{opacity:1,duration:.3},114.103);tl.to("#rail-i6 em",{opacity:.4,duration:.3},132.003);
+    tl.fromTo("#rail-wrap",{opacity:0},{opacity:1,duration:.5},8.732);
+    tl.to("#rail-wrap",{opacity:0,duration:.4},125.415);
+    window.__timelines["rail"] = tl;
+  </script>
+</template>

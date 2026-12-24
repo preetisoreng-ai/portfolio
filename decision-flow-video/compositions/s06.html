@@ -1,0 +1,55 @@
+<template>
+  <style>
+
+  #s06-root { position:absolute; inset:0; overflow:hidden; font-family:'Inter',sans-serif; color:#14142b;
+    background:
+      radial-gradient(ellipse 42% 54% at 12% 48%, rgba(213,224,255,.85) 0%, rgba(230,235,255,.35) 50%, transparent 74%),
+      radial-gradient(ellipse 44% 48% at 86% 40%, rgba(222,214,255,.75) 0%, rgba(235,238,255,.3) 58%, transparent 80%),
+      linear-gradient(180deg,#f9fbff 0%,#f1f4ff 50%,#f8f9ff 100%); }
+  .stage { position:absolute; inset:0; }
+  .kicker { position:absolute; left:160px; top:120px; font-weight:700; font-size:28px; letter-spacing:5px; color:#292967; text-transform:uppercase; }
+  .kicker b { display:inline-block; width:46px; height:2px; background:#292967; vertical-align:middle; margin-right:18px; }
+  .h { font-family:'Playfair Display',serif; font-weight:600; letter-spacing:-.01em; color:#0d0d1f; }
+  .card { background:rgba(255,255,255,.78); border:1px solid rgba(41,41,103,.12); border-radius:22px; box-shadow:0 20px 50px -24px rgba(41,41,103,.35); }
+  .chip { display:inline-flex; align-items:center; gap:14px; padding:18px 30px; border-radius:999px; background:#fff; border:1px solid rgba(41,41,103,.16); font-size:30px; font-weight:600; color:#292967; box-shadow:0 14px 34px -20px rgba(41,41,103,.45); }
+  .dot { width:14px; height:14px; border-radius:50%; background:#7b6cf6; display:inline-block; }
+  .shot { position:absolute; border-radius:18px; overflow:hidden; background:#fff; box-shadow:0 30px 70px -30px rgba(20,20,60,.45); border:1px solid rgba(41,41,103,.1); }
+  .shot img { display:block; width:100%; height:100%; object-fit:cover; }
+
+
+      #s06-h { position:absolute; left:160px; top:190px; font-size:78px; }
+      #s06-img { left:160px; top:330px; width:820px; height:543px; }
+      #s06-img img { object-fit:contain; background:#fff; }
+      .s06-p { position:absolute; left:1060px; width:700px; height:160px; display:flex; align-items:center; gap:30px; padding:20px; }
+      .s06-p img { width:150px; height:120px; object-fit:cover; border-radius:14px; }
+      .s06-p b { display:block; font-family:'Playfair Display',serif; font-size:40px; font-weight:600; }
+      .s06-p span { font-size:28px; color:#5a5a7a; }
+      #s06-p1 { top:330px; } #s06-p2 { top:522px; } #s06-p3 { top:714px; }
+    
+  </style>
+  <div id="s06-root" data-composition-id="s06" data-width="1920" data-height="1080" data-layout-allow-overlap>
+    <div id="s06-stage" class="stage" data-layout-allow-overflow>
+
+      <div class="kicker"><b></b>02 · Design Process</div>
+      <div id="s06-h" class="h">Real journeys, three personas</div>
+      <div id="s06-img" class="shot"><img src="assets/img/csFig1C.png" alt="" /></div>
+      <div id="s06-p1" class="s06-p card"><img src="assets/img/csPersonaSarah.jpg" alt="" /><div><b>The Executive</b><span>C-level decision maker</span></div></div>
+      <div id="s06-p2" class="s06-p card"><img src="assets/img/csPersonaHarshad.jpg" alt="" /><div><b>The Manager</b><span>Bridges vision &amp; execution</span></div></div>
+      <div id="s06-p3" class="s06-p card"><img src="assets/img/csPersonaAryan.jpg" alt="" /><div><b>The Analyst</b><span>Builds the models &amp; insights</span></div></div>
+    
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s06-stage",{opacity:0},{opacity:1,duration:.5,ease:"power2.out"},0);tl.fromTo("#s06-stage",{scale:1},{scale:1.035,duration:10.676,ease:"none"},0);
+    
+    
+    tl.fromTo("#s06-h",{opacity:0,y:40},{opacity:1,y:0,duration:0.8,ease:"power3.out"},0.1);
+    tl.fromTo("#s06-img",{opacity:0,y:40},{opacity:1,y:0,duration:0.8,ease:"power3.out"},1.996);
+    tl.fromTo("#s06-p1",{opacity:0,x:60},{opacity:1,x:0,duration:0.8,ease:"power3.out"},6.915);
+    tl.fromTo("#s06-p2",{opacity:0,x:60},{opacity:1,x:0,duration:0.8,ease:"power3.out"},7.763);
+    tl.fromTo("#s06-p3",{opacity:0,x:60},{opacity:1,x:0,duration:0.8,ease:"power3.out"},8.724);
+    tl.to("#s06-stage",{opacity:0,duration:.35,ease:"power1.in"},10.276);
+    window.__timelines["s06"] = tl;
+  </script>
+</template>

@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Preeti Soreng — Data Storytelling & Product Design Portfolio</title>
+  <meta name="description" content="Lead Product Designer specializing in Enterprise AI Platforms, Complex Data Products, Systems Thinking, and Information Design." />
+
+  <!-- Google Fonts: Space Grotesk, Plus Jakarta Sans, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN for standalone file reliability -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['"Space Grotesk"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            iib: {
+              magenta: '#f43f5e',
+              coral: '#ff5e57',
+              cyan: '#06b6d4',
+              teal: '#0d9488',
+              emerald: '#10b981',
+              mint: '#34d399',
+              amber: '#f59e0b',
+              purple: '#8b5cf6',
+              violet: '#6366f1',
+              dark: '#0d1117',
+              darkcard: '#161b22',
+              darkborder: '#30363d',
+              lightbg: '#f8fafc',
+              lightcard: '#ffffff',
+              lightborder: '#e2e8f0',
+            }
+          },
+          animation: {
+            'float-slow': 'float 6s ease-in-out infinite',
+            'pulse-subtle': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'spin-slow': 'spin 25s linear infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-10px)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Information is Beautiful styling touches */
+    ::selection {
+      background: #f43f5e;
+      color: #ffffff;
+    }
+    .iib-grid-bg {
+      background-size: 32px 32px;
+      background-image: 
+        linear-gradient(to right, rgba(0,0,0,0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0,0,0,0.035) 1px, transparent 1px);
+    }
+    .dark .iib-grid-bg {
+      background-image: 
+        linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+    }
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .dark .glass-panel {
+      background: rgba(14, 19, 29, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .bubble-node {
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.3s ease, border-color 0.2s ease;
+    }
+    .bubble-node:hover {
+      transform: scale(1.06);
+      filter: drop-shadow(0 12px 24px rgba(0,0,0,0.12));
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    .dark ::-webkit-scrollbar-track {
+      background: #0d1117;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
+    }
+    .dark ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #f43f5e;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* KPI Card Smooth Hover View */
+    .kpi-card {
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease, border-color 0.2s ease;
+      will-change: transform;
+    }
+    .kpi-card:hover {
+      transform: translateY(-6px);
+    }
+  </style>
+</head>
+
+<body class="bg-slate-50 text-slate-900 dark:bg-[#0b0f17] dark:text-slate-100 font-sans antialiased transition-colors duration-200 min-h-screen flex flex-col iib-grid-bg">
+
+  <!-- Top Navigation & Story Controller Bar -->
+  <header class="sticky top-0 z-50 glass-panel border-b border-slate-200/80 dark:border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        
+        <!-- Logo / Name & Data Tag -->
+        <a href="#hero" class="flex items-center gap-3 group">
+          <div class="w-9 h-9 rounded-full bg-gradient-to-tr from-rose-500 via-purple-600 to-cyan-400 flex items-center justify-center text-white font-display font-bold text-sm shadow-md group-hover:scale-105 transition-transform">
+            PS
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-display font-bold text-base sm:text-lg tracking-tight group-hover:text-rose-500 transition-colors">PREETI SORENG</span>
+            </div>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 font-mono hidden md:block">AI & Data Visualization</p>
+          </div>
+        </a>
+
+        <!-- Story Sections Nav -->
+        <nav class="hidden lg:flex items-center gap-1 font-medium text-sm">
+          <a href="#story-matrix" class="px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-rose-500 dark:hover:text-rose-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-all">
+            Visual Story
+          </a>
+          <a href="#skills-ecosystem" class="px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-cyan-500 dark:hover:text-cyan-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-all">
+            Skills Cluster
+          </a>
+          <a href="#case-studies" class="px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-purple-500 dark:hover:text-purple-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-all">
+            Works Matrix
+          </a>
+          <a href="#career-flow" class="px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-emerald-500 dark:hover:text-emerald-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-all">
+            Career Journey
+          </a>
+          <a href="#creative-gallery" class="px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-amber-500 dark:hover:text-amber-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-all">
+            Fine Art
+          </a>
+        </nav>
+
+        <!-- Right Side Actions: Theme & Contact CTA -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <!-- Dark Mode Toggle -->
+          <button id="theme-toggle" aria-label="Toggle dark mode" class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+            <svg id="theme-icon-sun" class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+            <svg id="theme-icon-moon" class="w-4 h-4 block dark:hidden text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+            </svg>
+          </button>
+
+          <!-- Contact Button -->
+          <a href="#contact" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-rose-500 hover:bg-rose-600 text-white shadow-sm shadow-rose-500/20 hover:shadow-md hover:shadow-rose-500/30 transition-all">
+            <span>Get in Touch</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+
+
+  <!-- HERO SECTION: Data-Driven Narrative & Visual Constellation -->
+  <section id="hero" class="relative pt-12 pb-16 md:pt-16 md:pb-24 overflow-hidden">
+    <!-- Ambient glowing gradients -->
+    <div class="absolute top-10 left-1/2 -translate-x-1/2 w-[800px] h-[350px] bg-gradient-to-tr from-rose-500/10 via-purple-500/10 to-cyan-500/10 blur-3xl pointer-events-none -z-10 rounded-full"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Top Infographic Header -->
+      <div class="text-center max-w-4xl mx-auto mb-12">
+        <div class="inline-flex items-center px-3.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-xs font-mono text-slate-600 dark:text-slate-300 mb-6">
+          <span>ENTERPRISE AI • SYSTEMS THINKING • DATA PRODUCTS</span>
+        </div>
+
+        <h1 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl tracking-tight text-slate-900 dark:text-white leading-[1.1] mb-6">
+          Distilling Complex Systems Into 
+          <span class="bg-gradient-to-r from-rose-500 via-purple-600 to-cyan-500 bg-clip-text text-transparent">Intuitive Human Narratives</span>
+        </h1>
+
+        <p class="text-slate-600 dark:text-slate-300 leading-relaxed max-w-3xl mx-auto">
+          I am <strong class="font-semibold text-slate-900 dark:text-white">Preeti Kanchan Soreng</strong>, a Lead Product Designer with 6+ years transforming complex AI pipelines, enterprise analytics, and fragmented workflows into high-impact digital experiences.
+        </p>
+
+
+      </div>
+
+      <!-- Information is Beautiful KPI & Impact Matrix -->
+      <div id="story-matrix" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3.5 sm:gap-4 mb-24 sm:mb-28">
+        
+        <!-- KPI 1: Experience -->
+        <div class="kpi-card bg-white dark:bg-slate-800/80 p-4 sm:p-5 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 shadow-sm hover:border-rose-400 dark:hover:border-rose-500 hover:shadow-lg hover:shadow-rose-500/10 dark:hover:shadow-rose-500/20 transition-all duration-300 group cursor-default">
+          <div class="text-xs font-mono text-slate-400 mb-2">
+            <span>EXP</span>
+          </div>
+          <div class="font-display font-bold text-3xl sm:text-4xl text-slate-900 dark:text-white mb-1 group-hover:text-rose-500 transition-colors">
+            6+ <span class="text-base font-normal text-slate-500">yrs</span>
+          </div>
+          <div class="text-xs text-slate-500 dark:text-slate-400">Enterprise UX & Data Products</div>
+        </div>
+
+        <!-- KPI 2: Centralized Platform -->
+        <div class="kpi-card bg-white dark:bg-slate-800/80 p-4 sm:p-5 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 shadow-sm hover:border-purple-400 dark:hover:border-purple-500 hover:shadow-lg hover:shadow-purple-500/10 dark:hover:shadow-purple-500/20 transition-all duration-300 group cursor-default">
+          <div class="text-xs font-mono text-slate-400 mb-2">
+            <span>PLATFORM</span>
+          </div>
+          <div class="font-display font-bold text-3xl sm:text-4xl text-slate-900 dark:text-white mb-1 group-hover:text-purple-500 transition-colors">
+            NucliOS
+          </div>
+          <div class="text-xs text-slate-500 dark:text-slate-400">Unified AI Ecosystem</div>
+        </div>
+
+        <!-- KPI 3: AI Prototyping -->
+        <div class="kpi-card bg-white dark:bg-slate-800/80 p-4 sm:p-5 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 shadow-sm hover:border-cyan-400 dark:hover:border-cyan-500 hover:shadow-lg hover:shadow-cyan-500/10 dark:hover:shadow-cyan-500/20 transition-all duration-300 group cursor-default">
+          <div class="text-xs font-mono text-slate-400 mb-2">
+            <span>TECH EXPLORED</span>
+          </div>
+          <div class="font-display font-bold text-3xl sm:text-4xl text-slate-900 dark:text-white mb-1 group-hover:text-cyan-500 transition-colors">
+            4 <span class="text-base font-normal text-slate-500">stacks</span>
+          </div>
+          <div class="text-xs text-slate-500 dark:text-slate-400">AI Prototyping Harness</div>
+        </div>
+
+        <!-- KPI 4: Recognition Awards -->
+        <div class="kpi-card bg-white dark:bg-slate-800/80 p-4 sm:p-5 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 shadow-sm hover:border-amber-400 dark:hover:border-amber-500 hover:shadow-lg hover:shadow-amber-500/10 dark:hover:shadow-amber-500/20 transition-all duration-300 group cursor-default">
+          <div class="text-xs font-mono text-slate-400 mb-2">
+            <span>HONORS</span>
+          </div>
+          <div class="font-display font-bold text-3xl sm:text-4xl text-slate-900 dark:text-white mb-1 group-hover:text-amber-500 transition-colors">
+            3x <span class="text-base font-normal text-slate-500">awards</span>
+          </div>
+          <div class="text-xs text-slate-500 dark:text-slate-400">Elevated Experience & Impact</div>
+        </div>
+
+        <!-- KPI 5: Design System -->
+        <div class="kpi-card bg-white dark:bg-slate-800/80 p-4 sm:p-5 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 shadow-sm hover:border-emerald-400 dark:hover:border-emerald-500 hover:shadow-lg hover:shadow-emerald-500/10 dark:hover:shadow-emerald-500/20 transition-all duration-300 group cursor-default">
+          <div class="text-xs font-mono text-slate-400 mb-2">
+            <span>MODULAR</span>
+          </div>
+          <div class="font-display font-bold text-3xl sm:text-4xl text-slate-900 dark:text-white mb-1 group-hover:text-emerald-500 transition-colors">
+            Bento
+          </div>
+          <div class="text-xs text-slate-500 dark:text-slate-400">Scalable System Foundations</div>
+        </div>
+
+        <!-- KPI 6: Fine Art & Craft -->
+        <div class="kpi-card bg-white dark:bg-slate-800/80 p-4 sm:p-5 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 shadow-sm hover:border-rose-400 dark:hover:border-rose-500 hover:shadow-lg hover:shadow-rose-500/10 dark:hover:shadow-rose-500/20 transition-all duration-300 group cursor-default">
+          <div class="text-xs font-mono text-slate-400 mb-2">
+            <span>ART WORKS</span>
+          </div>
+          <div class="font-display font-bold text-3xl sm:text-4xl text-slate-900 dark:text-white mb-1 group-hover:text-rose-400 transition-colors">
+            18+ <span class="text-base font-normal text-slate-500">pieces</span>
+          </div>
+          <div class="text-xs text-slate-500 dark:text-slate-400">Miniature & Pen Artistry</div>
+        </div>
+
+      </div>
+
+      <!-- Hero Visual Dual-Pane: Persona Portrait & Story Arc -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-white/70 dark:bg-slate-900/70 p-6 sm:p-8 rounded-3xl border border-slate-200/80 dark:border-slate-800 backdrop-blur-md shadow-sm">
+        
+        <!-- Left: Profile & Core Philosophy Card -->
+        <div class="lg:col-span-5 flex flex-col sm:flex-row items-center gap-6">
+          <div class="relative shrink-0 group">
+            <div class="w-36 h-36 sm:w-44 sm:h-44 rounded-2xl overflow-hidden shadow-lg border-2 border-white dark:border-slate-700 ring-4 ring-rose-500/20 group-hover:ring-rose-500/40 transition-all">
+              <img src="./assets/imgRectangle56.png" onerror="this.src='../public/assets/imgRectangle56.png'" alt="Preeti Kanchan Soreng" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+            </div>
+            <div class="absolute -bottom-2 -right-2 bg-slate-900 text-white dark:bg-rose-600 px-2.5 py-1 rounded-lg text-[10px] font-mono shadow-md flex items-center gap-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Bangalore, IN
+            </div>
+          </div>
+
+          <div>
+            <div class="text-xs font-mono text-rose-500 dark:text-rose-400 font-semibold mb-1">LEAD PRODUCT DESIGNER</div>
+            <h2 class="font-display font-bold text-xl sm:text-2xl text-slate-900 dark:text-white">Preeti Kanchan Soreng</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
+              Design strategist passionate about data aesthetics, behavioral psychology, and bridging the gap between algorithmic complexity and human intent.
+            </p>
+
+            <div class="flex flex-wrap gap-1.5 mt-3">
+              <span class="text-[10px] px-2 py-0.5 rounded bg-rose-50 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300 font-mono">MathCo</span>
+              <span class="text-[10px] px-2 py-0.5 rounded bg-purple-50 text-purple-700 dark:bg-purple-950/60 dark:text-purple-300 font-mono">AI Systems</span>
+              <span class="text-[10px] px-2 py-0.5 rounded bg-cyan-50 text-cyan-700 dark:bg-cyan-950/60 dark:text-cyan-300 font-mono">Decision Flow</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Storyteller Paradigm Matrix (IIB Style Diagram) -->
+        <div class="lg:col-span-7 border-t lg:border-t-0 lg:border-l border-slate-200 dark:border-slate-800 pt-6 lg:pt-0 lg:pl-8">
+          <div class="flex items-center justify-between mb-4">
+            <span class="text-xs font-mono font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5 text-rose-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+              The 4 Pillars of My Design Paradigm
+            </span>
+            <span class="text-[11px] font-mono text-slate-400">Interactive Focus</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60 hover:bg-rose-50/50 dark:hover:bg-rose-950/20 transition-all">
+              <div class="flex items-center gap-2 text-rose-600 dark:text-rose-400 font-display font-semibold text-sm mb-1">
+                <span class="text-xs px-1.5 py-0.5 rounded bg-rose-100 dark:bg-rose-900/60 font-mono">01</span>
+                <span>Systems Thinking</span>
+              </div>
+              <p class="text-xs text-slate-600 dark:text-slate-300 leading-normal">
+                Structuring multi-persona workspaces, artifact hierarchies, and scalable modular token systems.
+              </p>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60 hover:bg-cyan-50/50 dark:hover:bg-cyan-950/20 transition-all">
+              <div class="flex items-center gap-2 text-cyan-600 dark:text-cyan-400 font-display font-semibold text-sm mb-1">
+                <span class="text-xs px-1.5 py-0.5 rounded bg-cyan-100 dark:bg-cyan-900/60 font-mono">02</span>
+                <span>Data Storytelling</span>
+              </div>
+              <p class="text-xs text-slate-600 dark:text-slate-300 leading-normal">
+                Synthesizing dense analytical models, KPI states, and complex search vectors into instant clarity.
+              </p>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60 hover:bg-purple-50/50 dark:hover:bg-purple-950/20 transition-all">
+              <div class="flex items-center gap-2 text-purple-600 dark:text-purple-400 font-display font-semibold text-sm mb-1">
+                <span class="text-xs px-1.5 py-0.5 rounded bg-purple-100 dark:bg-purple-900/60 font-mono">03</span>
+                <span>AI-Assisted Craft</span>
+              </div>
+              <p class="text-xs text-slate-600 dark:text-slate-300 leading-normal">
+                Rapidly exploring multi-stack AI prototypes (Claude, Bolt, Lovable) to compress ideation cycles.
+              </p>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60 hover:bg-emerald-50/50 dark:hover:bg-emerald-950/20 transition-all">
+              <div class="flex items-center gap-2 text-emerald-600 dark:text-emerald-400 font-display font-semibold text-sm mb-1">
+                <span class="text-xs px-1.5 py-0.5 rounded bg-emerald-100 dark:bg-emerald-900/60 font-mono">04</span>
+                <span>Tactile Artistry</span>
+              </div>
+              <p class="text-xs text-slate-600 dark:text-slate-300 leading-normal">
+                Grounding digital architecture with fine-art precision: miniature detailing, ink balance, and color harmony.
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- SECTION 2: Interactive Skills & Competency Bubble Cluster (IIB Style Pack) -->
+  <section id="skills-ecosystem" class="py-16 bg-white dark:bg-[#0e131d] border-y border-slate-200 dark:border-slate-800 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Section Title & Information Is Beautiful Intro -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+        <div>
+          <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded bg-cyan-50 dark:bg-cyan-950/60 border border-cyan-200 dark:border-cyan-800 text-cyan-700 dark:text-cyan-300 font-mono text-xs mb-2">
+            <span>02 // ECOSYSTEM CLUSTER</span>
+          </div>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-slate-900 dark:text-white tracking-tight">
+            The Interactive Competency Map
+          </h2>
+          <p class="text-slate-500 dark:text-slate-400 text-sm sm:text-base mt-1 max-w-2xl">
+            Click or hover over any skill bubble to explore domain depth, core applications across the NucliOS ecosystem, and related artifacts.
+          </p>
+        </div>
+
+        <!-- View Info Badge -->
+        <div class="flex items-center gap-2 bg-slate-100 dark:bg-slate-800 px-3 py-1.5 rounded-xl text-xs font-mono text-slate-600 dark:text-slate-300">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span>INTERACTIVE BUBBLE PACKING</span>
+        </div>
+      </div>
+
+      <!-- Live Interactive Visualizer Container -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        
+        <!-- Left: Interactive Visual Bubble Sandbox -->
+        <div id="bubble-canvas-container" class="lg:col-span-7 bg-slate-50 dark:bg-slate-900/60 p-6 sm:p-8 rounded-3xl border border-slate-200 dark:border-slate-800 relative min-h-[480px] h-full flex items-center justify-center overflow-hidden">
+          
+          <!-- Decorative orbit rings -->
+          <div class="absolute inset-0 flex items-center justify-center pointer-events-none opacity-30 dark:opacity-20">
+            <div class="w-[260px] h-[260px] rounded-full border border-dashed border-slate-400 animate-spin-slow"></div>
+            <div class="absolute w-[390px] h-[390px] rounded-full border border-slate-300"></div>
+          </div>
+
+          <!-- Dynamic Bubble Nodes Grid (Scaled & Color-coded by IIB rules) -->
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 sm:gap-6 relative z-10 w-full max-w-lg">
+            
+            <!-- Bubble 1: Systems Thinking -->
+            <button data-skill="systems" class="skill-node bubble-node group p-4 sm:p-5 rounded-3xl bg-purple-100/90 dark:bg-purple-950/70 border-2 border-purple-300 dark:border-purple-700 text-left cursor-pointer shadow-sm hover:border-purple-500">
+              <div class="w-7 h-7 rounded-full bg-purple-500 text-white flex items-center justify-center text-xs font-mono font-bold mb-2">95%</div>
+              <div class="font-display font-bold text-sm sm:text-base text-purple-950 dark:text-purple-100">System Thinking</div>
+              <div class="text-[11px] text-purple-700 dark:text-purple-300 font-mono mt-0.5">Ecosystem Architecture</div>
+            </button>
+
+            <!-- Bubble 2: Data Visualisation -->
+            <button data-skill="datavis" class="skill-node bubble-node group p-4 sm:p-5 rounded-3xl bg-rose-100/90 dark:bg-rose-950/70 border-2 border-rose-300 dark:border-rose-700 text-left cursor-pointer shadow-sm hover:border-rose-500 ring-4 ring-rose-500/40">
+              <div class="w-7 h-7 rounded-full bg-rose-500 text-white flex items-center justify-center text-xs font-mono font-bold mb-2">98%</div>
+              <div class="font-display font-bold text-sm sm:text-base text-rose-950 dark:text-rose-100">Data Visualisation</div>
+              <div class="text-[11px] text-rose-700 dark:text-rose-300 font-mono mt-0.5">Information Design</div>
+            </button>
+
+            <!-- Bubble 3: Design Systems -->
+            <button data-skill="designsystems" class="skill-node bubble-node group p-4 sm:p-5 rounded-3xl bg-cyan-100/90 dark:bg-cyan-950/70 border-2 border-cyan-300 dark:border-cyan-700 text-left cursor-pointer shadow-sm hover:border-cyan-500">
+              <div class="w-7 h-7 rounded-full bg-cyan-500 text-white flex items-center justify-center text-xs font-mono font-bold mb-2">92%</div>
+              <div class="font-display font-bold text-sm sm:text-base text-cyan-950 dark:text-cyan-100">Design Systems</div>
+              <div class="text-[11px] text-cyan-700 dark:text-cyan-300 font-mono mt-0.5">Bento & Tokens</div>
+            </button>
+
+            <!-- Bubble 4: UX Architecture -->
+            <button data-skill="uxarch" class="skill-node bubble-node group p-4 sm:p-5 rounded-3xl bg-emerald-100/90 dark:bg-emerald-950/70 border-2 border-emerald-300 dark:border-emerald-700 text-left cursor-pointer shadow-sm hover:border-emerald-500">
+              <div class="w-7 h-7 rounded-full bg-emerald-500 text-white flex items-center justify-center text-xs font-mono font-bold mb-2">90%</div>
+              <div class="font-display font-bold text-sm sm:text-base text-emerald-950 dark:text-emerald-100">UX Architecture</div>
+              <div class="text-[11px] text-emerald-700 dark:text-emerald-300 font-mono mt-0.5">Workflow Simplification</div>
+            </button>
+
+            <!-- Bubble 5: User Research -->
+            <button data-skill="research" class="skill-node bubble-node group p-4 sm:p-5 rounded-3xl bg-amber-100/90 dark:bg-amber-950/70 border-2 border-amber-300 dark:border-amber-700 text-left cursor-pointer shadow-sm hover:border-amber-500">
+              <div class="w-7 h-7 rounded-full bg-amber-500 text-white flex items-center justify-center text-xs font-mono font-bold mb-2">88%</div>
+              <div class="font-display font-bold text-sm sm:text-base text-amber-950 dark:text-amber-100">User Research</div>
+              <div class="text-[11px] text-amber-700 dark:text-amber-300 font-mono mt-0.5">Persona & Discovery</div>
+            </button>
+
+            <!-- Bubble 6: UI Design & Micro-interaction -->
+            <button data-skill="uidesign" class="skill-node bubble-node group p-4 sm:p-5 rounded-3xl bg-pink-100/90 dark:bg-pink-950/70 border-2 border-pink-300 dark:border-pink-700 text-left cursor-pointer shadow-sm hover:border-pink-500">
+              <div class="w-7 h-7 rounded-full bg-pink-500 text-white flex items-center justify-center text-xs font-mono font-bold mb-2">94%</div>
+              <div class="font-display font-bold text-sm sm:text-base text-pink-950 dark:text-pink-100">UI Design</div>
+              <div class="text-[11px] text-pink-700 dark:text-pink-300 font-mono mt-0.5">Micro-interactions</div>
+            </button>
+
+          </div>
+
+          <div class="absolute bottom-3 right-4 text-[10px] font-mono text-slate-400">
+            CLICK ANY BUBBLE FOR DEEP DIVE ↘
+          </div>
+        </div>
+
+        <!-- Right: Dynamic Skill Telemetry & Artifact Inspector Panel -->
+        <div id="skill-detail-panel" class="lg:col-span-5 bg-slate-50 dark:bg-slate-900/60 p-6 sm:p-7 rounded-3xl border border-slate-200 dark:border-slate-800 h-full flex flex-col justify-between">
+          
+          <div class="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-800 mb-4">
+            <div class="flex items-center gap-2">
+              <span id="skill-badge-dot" class="w-3 h-3 rounded-full bg-rose-500"></span>
+              <span id="skill-category-label" class="text-xs font-mono font-semibold text-slate-500 dark:text-slate-400 uppercase">CORE COMPETENCY</span>
+            </div>
+            <span id="skill-weight-badge" class="px-2 py-0.5 rounded text-xs font-mono bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300 font-bold">
+              WEIGHT: 98/100
+            </span>
+          </div>
+
+          <h3 id="skill-detail-title" class="font-display font-bold text-2xl text-slate-900 dark:text-white mb-2">
+            Data Visualisation & Information Design
+          </h3>
+
+          <p id="skill-detail-desc" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
+            Translating multidimensional analytics, unstructured decision trees, and probabilistic AI signals into cognitive-first interactive representations that reduce decision fatigue.
+          </p>
+
+          <!-- Core Applications Checklist -->
+          <div class="mb-6">
+            <h4 class="text-xs font-mono text-slate-400 uppercase tracking-wider mb-2.5">Key Deliverables in NucliOS:</h4>
+            <ul id="skill-deliverables" class="space-y-2 text-xs text-slate-700 dark:text-slate-300">
+              <li class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-rose-500 shrink-0"></span>
+                <span>Decision Flow Analytics & Workflow Optimization Engine</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-rose-500 shrink-0"></span>
+                <span>Multi-Persona Metrics Dashboards & Role-based Telemetry</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-rose-500 shrink-0"></span>
+                <span>Information Architecture for AI Platform Co.dx & NucliOS</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Tools & Frameworks Tags -->
+          <div>
+            <h4 class="text-xs font-mono text-slate-400 uppercase tracking-wider mb-2">Primary Toolkit:</h4>
+            <div id="skill-tools" class="flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300">Figma</span>
+              <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300">Tailwind CSS</span>
+              <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300">React & Framer Motion</span>
+              <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300">AI Prompting & Prototypes</span>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- SECTION 3: Featured Works as Visual Case Stories (Information is Beautiful Cards) -->
+  <section id="case-studies" class="py-16 md:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+      <div>
+        <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded bg-purple-50 dark:bg-purple-950/60 border border-purple-200 dark:border-purple-800 text-purple-700 dark:text-purple-300 font-mono text-xs mb-2">
+          <span>03 // WORK PORTFOLIO MATRIX</span>
+        </div>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl text-slate-900 dark:text-white tracking-tight">
+          Featured Product Case Stories
+        </h2>
+        <p class="text-slate-500 dark:text-slate-400 text-sm sm:text-base mt-1 max-w-2xl">
+          Deep dives into complex digital systems, AI product prototyping, gamified spatial apps, and platform architecture.
+        </p>
+      </div>
+
+      <!-- Case study category pills -->
+      <div class="flex flex-wrap gap-2 text-xs font-mono">
+        <span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300 border border-rose-200 dark:border-rose-800">4 Full Case Studies</span>
+        <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">Interactive Flows</span>
+      </div>
+    </div>
+
+    <!-- Case Studies Infographic Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+      
+      <!-- Card 1: Decision Flow -->
+      <article class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col group">
+        <!-- Visual Banner with Data Overlays -->
+        <div class="relative h-64 sm:h-72 overflow-hidden bg-gradient-to-br from-orange-100 via-rose-50 to-purple-100 dark:from-slate-800 dark:to-slate-900">
+          <img src="./assets/imgImage72.png" onerror="this.src='../public/assets/imgImage72.png'" alt="Decision Flow Case Study" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500" />
+          
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
+          
+          <!-- Top Badges -->
+          <div class="absolute top-4 left-4 flex gap-2">
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono font-semibold bg-rose-600 text-white shadow-sm">
+              NUCLIOS AI PLATFORM
+            </span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-black/60 text-white backdrop-blur-md">
+              LEAD DESIGNER
+            </span>
+          </div>
+
+          <!-- Bottom Metric Bar -->
+          <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between text-white text-xs font-mono">
+            <span>IMPACT: 4X DECISION SPEEDUP</span>
+            <span>ARTIFACT ARCHITECTURE</span>
+          </div>
+        </div>
+
+        <!-- Content Body -->
+        <div class="p-6 sm:p-8 flex-1 flex flex-col justify-between">
+          <div>
+            <h3 class="font-display font-bold text-2xl text-slate-900 dark:text-white group-hover:text-rose-500 transition-colors mb-2">
+              Decision Flow — Optimizing Enterprise Workflows
+            </h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
+              An all-new decision flow to analyze, prioritize, and optimize complex decision-making pipelines in MathCo's proprietary AI-powered NucliOS platform.
+            </p>
+
+            <!-- Visual Infographic Comparison Highlights -->
+            <div class="grid grid-cols-3 gap-2 p-3 bg-slate-50 dark:bg-slate-800/60 rounded-xl mb-6 text-center text-xs font-mono">
+              <div class="border-r border-slate-200 dark:border-slate-700 pr-2">
+                <div class="text-rose-500 font-bold text-sm">Search</div>
+                <div class="text-[10px] text-slate-500">Fast Retrieval</div>
+              </div>
+              <div class="border-r border-slate-200 dark:border-slate-700 pr-2">
+                <div class="text-purple-500 font-bold text-sm">Personas</div>
+                <div class="text-[10px] text-slate-500">Unified Roles</div>
+              </div>
+              <div>
+                <div class="text-emerald-500 font-bold text-sm">Bento</div>
+                <div class="text-[10px] text-slate-500">Modular UI</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Links -->
+          <div class="flex items-center justify-between pt-4 border-t border-slate-100 dark:border-slate-800">
+            <div class="flex gap-2">
+              <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">UX Research</span>
+              <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Design System</span>
+            </div>
+            <a href="../dist-V2/decision-flow.html" class="inline-flex items-center gap-1.5 text-sm font-semibold text-rose-500 hover:text-rose-600 hover:underline">
+              <span>Read Case Study</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 2: Building with AI (4 Tech Stacks) -->
+      <article class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col group">
+        <!-- Visual Banner -->
+        <div class="relative h-64 sm:h-72 overflow-hidden bg-gradient-to-br from-amber-100 via-lime-50 to-cyan-100 dark:from-slate-800 dark:to-slate-900">
+          <img src="./assets/imgImage98.png" onerror="this.src='../public/assets/imgImage98.png'" alt="Building with AI Case Study" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500" />
+          
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
+          
+          <div class="absolute top-4 left-4 flex gap-2">
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono font-semibold bg-cyan-600 text-white shadow-sm">
+              AI TECH EXPLORATION
+            </span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-black/60 text-white backdrop-blur-md">
+              FULL-STACK APP
+            </span>
+          </div>
+
+          <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between text-white text-xs font-mono">
+            <span>4 TECH STACKS EXPLORED</span>
+            <span>PET BOARDING WEB APP</span>
+          </div>
+        </div>
+
+        <div class="p-6 sm:p-8 flex-1 flex flex-col justify-between">
+          <div>
+            <h3 class="font-display font-bold text-2xl text-slate-900 dark:text-white group-hover:text-cyan-500 transition-colors mb-2">
+              Building with AI — 4 Stack Exploration
+            </h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
+              A comprehensive benchmark exploring 4 AI development stacks (Claude CLI, Bolt, Lovable, Claude Desktop) to design and ship an end-to-end pet boarding web application.
+            </p>
+
+            <!-- 4-Stack Mini Comparison Bar -->
+            <div class="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-xl mb-6">
+              <div class="text-[11px] font-mono text-slate-500 mb-2 flex justify-between">
+                <span>STACK COMPARISON</span>
+                <span class="text-cyan-500 font-bold">4 Frameworks Tested</span>
+              </div>
+              <div class="grid grid-cols-4 gap-1.5 text-center text-[10px] font-mono">
+                <a href="../dist-V2/claude-cli.html" class="p-1.5 rounded bg-white dark:bg-slate-700 text-slate-800 dark:text-slate-200 hover:bg-cyan-50 hover:text-cyan-600 transition-colors">Claude CLI</a>
+                <a href="../dist-V2/bolt.html" class="p-1.5 rounded bg-white dark:bg-slate-700 text-slate-800 dark:text-slate-200 hover:bg-cyan-50 hover:text-cyan-600 transition-colors">Bolt.new</a>
+                <a href="../dist-V2/lovable.html" class="p-1.5 rounded bg-white dark:bg-slate-700 text-slate-800 dark:text-slate-200 hover:bg-cyan-50 hover:text-cyan-600 transition-colors">Lovable</a>
+                <a href="../dist-V2/claude-desktop.html" class="p-1.5 rounded bg-white dark:bg-slate-700 text-slate-800 dark:text-slate-200 hover:bg-cyan-50 hover:text-cyan-600 transition-colors">Claude App</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between pt-4 border-t border-slate-100 dark:border-slate-800">
+            <div class="flex gap-2">
+              <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Prompt Eng</span>
+              <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Full Stack</span>
+            </div>
+            <a href="../dist-V2/building-with-ai.html" class="inline-flex items-center gap-1.5 text-sm font-semibold text-cyan-500 hover:text-cyan-600 hover:underline">
+              <span>Read Case Study</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 3: Scavvy Gaming App -->
+      <article class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col group">
+        <!-- Visual Banner -->
+        <div class="relative h-64 sm:h-72 overflow-hidden bg-gradient-to-br from-pink-100 via-rose-50 to-purple-100 dark:from-slate-800 dark:to-slate-900">
+          <img src="./assets/imgImage103.png" onerror="this.src='../public/assets/imgImage103.png'" alt="Scavvy Gaming App Case Study" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500" />
+          
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
+          
+          <div class="absolute top-4 left-4 flex gap-2">
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono font-semibold bg-pink-600 text-white shadow-sm">
+              CONSUMER & SOCIAL GAMING
+            </span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-black/60 text-white backdrop-blur-md">
+              MOBILE UX
+            </span>
+          </div>
+
+          <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between text-white text-xs font-mono">
+            <span>SPATIAL OUTDOOR INTERACTION</span>
+            <span>13 STEP USER JOURNEY</span>
+          </div>
+        </div>
+        
+        <div class="p-6 sm:p-8 flex-1 flex flex-col justify-between">
+          <div>
+            <h3 class="font-display font-bold text-2xl text-slate-900 dark:text-white group-hover:text-pink-500 transition-colors mb-2">
+              Scavvy — Park & Social Group Game
+            </h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
+              A playful mobile gaming application designed to be played in public parks and social groups, featuring treasure hunting mechanics, real-time sync, and micro-rewards.
+            </p>
+
+            <div class="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-xl mb-6">
+              <div class="flex justify-between text-xs font-mono mb-1">
+                <span class="text-slate-500">Core Experience Pillar:</span>
+                <span class="text-pink-600 font-bold">Physical + Digital Blend</span>
+              </div>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">
+                Fosters organic physical movement, collaboration, and high-energy social banter.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between pt-4 border-t border-slate-100 dark:border-slate-800">
+            <div class="flex gap-2">
+              <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Gamification</span>
+              <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Mobile UI</span>
+            </div>
+            <a href="../dist-V2/scavvy.html" class="inline-flex items-center gap-1.5 text-sm font-semibold text-pink-500 hover:text-pink-600 hover:underline">
+              <span>Read Case Study</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 4: Design System (Bento & Foundations - Coming Soon, Text-Only) -->
+      <article class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
+        <div>
+          <!-- Top Tag & Coming Soon Badge -->
+          <div class="flex items-center justify-between gap-2 mb-6">
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60">
+              DESIGN SYSTEM
+            </span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono font-semibold bg-amber-50 text-amber-700 dark:bg-amber-950/80 dark:text-amber-300 border border-amber-200 dark:border-amber-800/60 flex items-center gap-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span>
+              COMING SOON
+            </span>
+          </div>
+
+          <h3 class="font-display font-bold text-2xl text-slate-900 dark:text-white group-hover:text-emerald-500 transition-colors mb-3">
+            Design System — Modular Bento & Token Foundations
+          </h3>
+
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
+            Architecting MathCo's first centralized token-driven design system with modular zero-radius Bento components, scalable theme tokens, high-density data tables, and accessible UI patterns for enterprise AI platforms.
+          </p>
+
+          <div class="grid grid-cols-2 gap-2.5 mb-6">
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 text-xs font-mono text-slate-600 dark:text-slate-300 flex items-center justify-between border border-slate-100 dark:border-slate-800">
+              <span>01. Design Tokens</span>
+              <span class="text-[10px] text-amber-500 font-medium">Soon</span>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 text-xs font-mono text-slate-600 dark:text-slate-300 flex items-center justify-between border border-slate-100 dark:border-slate-800">
+              <span>02. Bento Components</span>
+              <span class="text-[10px] text-amber-500 font-medium">Soon</span>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 text-xs font-mono text-slate-600 dark:text-slate-300 flex items-center justify-between border border-slate-100 dark:border-slate-800">
+              <span>03. Data Visualization</span>
+              <span class="text-[10px] text-amber-500 font-medium">Soon</span>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 text-xs font-mono text-slate-600 dark:text-slate-300 flex items-center justify-between border border-slate-100 dark:border-slate-800">
+              <span>04. Multi-Theme Engine</span>
+              <span class="text-[10px] text-amber-500 font-medium">Soon</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between pt-4 border-t border-slate-100 dark:border-slate-800">
+          <div class="flex gap-2">
+            <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Design Tokens</span>
+            <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Component Library</span>
+          </div>
+          <div class="inline-flex items-center gap-1.5 text-xs font-mono font-semibold px-3 py-1.5 rounded-lg bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 border border-amber-200 dark:border-amber-800/60">
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+            <span>Coming Soon</span>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+  </section>
+
+
+  <!-- SECTION 4: Career Evolution Stream & Milestone Timeline (Information is Beautiful Flow) -->
+  <section id="career-flow" class="py-16 md:py-24 bg-white dark:bg-[#0e131d] border-t border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 font-mono text-xs mb-2">
+          <span>04 // EVOLUTIONARY STREAM</span>
+        </div>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl text-slate-900 dark:text-white tracking-tight">
+          The Career Trajectory & Paradigm Shifts
+        </h2>
+        <p class="text-slate-500 dark:text-slate-400 text-sm sm:text-base mt-2">
+          From fashion aesthetic foundations to pioneering UX at a data science vanguard and architecting centralized enterprise AI platforms.
+        </p>
+      </div>
+
+      <!-- Chronological Interactive Flow Diagram -->
+      <div class="relative">
+        <!-- Connecting Vertical Timeline Spine -->
+        <div class="hidden md:block absolute left-1/2 top-0 bottom-0 w-0.5 bg-gradient-to-b from-rose-500 via-purple-500 to-emerald-500 -translate-x-1/2"></div>
+
+        <div class="space-y-12">
+          
+          <!-- Node 1: 2014-2018 (Fashion Design Foundation) -->
+          <div class="relative flex flex-col md:flex-row items-center gap-6 md:gap-12">
+            <div class="w-full md:w-1/2 md:text-right">
+              <div class="bg-slate-50 dark:bg-slate-900/90 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm hover:border-rose-400 transition-all">
+                <span class="text-xs font-mono font-bold text-rose-500">2014 — 2018</span>
+                <h3 class="font-display font-bold text-xl text-slate-900 dark:text-white mt-1">Fashion Design Foundation</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-2 leading-relaxed">
+                  Began career working with boutique, retail, and export fashion houses. Mastered aesthetics, client communication workflows, material storytelling, and high-precision execution.
+                </p>
+                <div class="flex flex-wrap gap-1.5 mt-3 md:justify-end">
+                  <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-rose-50 dark:bg-rose-950 text-rose-700 dark:text-rose-300">Material Design</span>
+                  <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">Storytelling</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Central Badge -->
+            <div class="w-10 h-10 rounded-full bg-rose-500 text-white flex items-center justify-center font-mono font-bold text-xs shadow-lg shrink-0 z-10">
+              01
+            </div>
+
+            <div class="w-full md:w-1/2 hidden md:block text-xs font-mono text-slate-400">
+              ESTABLISHED VISUAL EYE & ARTISAN EXECUTION
+            </div>
+          </div>
+
+          <!-- Node 2: 2019 (Transition to UX & Data Products) -->
+          <div class="relative flex flex-col md:flex-row items-center gap-6 md:gap-12">
+            <div class="w-full md:w-1/2 hidden md:block text-xs font-mono text-slate-400 text-right">
+              FIRST UX DESIGNER AT DATA SCIENCE FIRM
+            </div>
+
+            <!-- Central Badge -->
+            <div class="w-10 h-10 rounded-full bg-cyan-500 text-white flex items-center justify-center font-mono font-bold text-xs shadow-lg shrink-0 z-10">
+              02
+            </div>
+
+            <div class="w-full md:w-1/2">
+              <div class="bg-slate-50 dark:bg-slate-900/90 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm hover:border-cyan-400 transition-all">
+                <span class="text-xs font-mono font-bold text-cyan-500">2019</span>
+                <h3 class="font-display font-bold text-xl text-slate-900 dark:text-white mt-1">Transition into UX & Data Products</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-2 leading-relaxed">
+                  Became the foundational UX designer at a data science company. Introduced human-centered design-thinking practices and simplified complex analytics algorithms into intuitive user journeys.
+                </p>
+                <div class="flex flex-wrap gap-1.5 mt-3">
+                  <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-cyan-50 dark:bg-cyan-950 text-cyan-700 dark:text-cyan-300">Design Thinking</span>
+                  <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">Data Dashboards</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Node 3: 2022 (Internal AI Platform Co.dx) -->
+          <div class="relative flex flex-col md:flex-row items-center gap-6 md:gap-12">
+            <div class="w-full md:w-1/2 md:text-right">
+              <div class="bg-slate-50 dark:bg-slate-900/90 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm hover:border-purple-400 transition-all">
+                <span class="text-xs font-mono font-bold text-purple-500">2022</span>
+                <h3 class="font-display font-bold text-xl text-slate-900 dark:text-white mt-1">AI Platform Co.dx & Foundations</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-2 leading-relaxed">
+                  Designed core workflows for internal AI platform Co.dx. Accelerated multi-team delivery through reusable artifacts, structured user feedback cycles, and improved platform ergonomics.
+                </p>
+                <div class="flex flex-wrap gap-1.5 mt-3 md:justify-end">
+                  <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-purple-50 dark:bg-purple-950 text-purple-700 dark:text-purple-300">AI Platform</span>
+                  <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">Reusable Artifacts</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Central Badge -->
+            <div class="w-10 h-10 rounded-full bg-purple-500 text-white flex items-center justify-center font-mono font-bold text-xs shadow-lg shrink-0 z-10">
+              03
+            </div>
+
+            <div class="w-full md:w-1/2 hidden md:block text-xs font-mono text-slate-400">
+              SCALABLE ARTIFACT & WORKFLOW REUSABILITY
+            </div>
+          </div>
+
+          <!-- Node 4: 2023-2024 (NucliOS Rebrand & Bento Theme) -->
+          <div class="relative flex flex-col md:flex-row items-center gap-6 md:gap-12">
+            <div class="w-full md:w-1/2 hidden md:block text-xs font-mono text-slate-400 text-right">
+              GRID SYSTEM, BENTO THEME & MENTORSHIP
+            </div>
+
+            <!-- Central Badge -->
+            <div class="w-10 h-10 rounded-full bg-amber-500 text-white flex items-center justify-center font-mono font-bold text-xs shadow-lg shrink-0 z-10">
+              04
+            </div>
+
+            <div class="w-full md:w-1/2">
+              <div class="bg-slate-50 dark:bg-slate-900/90 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm hover:border-amber-400 transition-all">
+                <span class="text-xs font-mono font-bold text-amber-500">2023 — 2024</span>
+                <h3 class="font-display font-bold text-xl text-slate-900 dark:text-white mt-1">NucliOS Rebrand & Modular Bento UI</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-2 leading-relaxed">
+                  Led platform redesign under new MathCo brand alignment. Created MathCo’s first grid-based design system, modular Bento components, mentored campus design recruits, and initiated Decision Flow.
+                </p>
+                <div class="flex flex-wrap gap-1.5 mt-3">
+                  <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-50 dark:bg-amber-950 text-amber-700 dark:text-amber-300">Bento UI</span>
+                  <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">Mentorship</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Node 5: 2025 (Centralized Platform Architecture) -->
+          <div class="relative flex flex-col md:flex-row items-center gap-6 md:gap-12">
+            <div class="w-full md:w-1/2 md:text-right">
+              <div class="bg-slate-50 dark:bg-slate-900/90 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm hover:border-emerald-400 transition-all ring-2 ring-emerald-500/20">
+                <span class="text-xs font-mono font-bold text-emerald-500">2025 — PRESENT</span>
+                <h3 class="font-display font-bold text-xl text-slate-900 dark:text-white mt-1">Centralized Ecosystem & Governance</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-2 leading-relaxed">
+                  Unified scattered internal products into one centralized NucliOS ecosystem with structured project management, persona-based governance frameworks, and usability telemetry.
+                </p>
+                <div class="flex flex-wrap gap-1.5 mt-3 md:justify-end">
+                  <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">Centralized Ecosystem</span>
+                  <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">Usability Analytics</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Central Badge -->
+            <div class="w-10 h-10 rounded-full bg-emerald-500 text-white flex items-center justify-center font-mono font-bold text-xs shadow-lg shrink-0 z-10 ring-4 ring-emerald-500/30">
+              05
+            </div>
+
+            <div class="w-full md:w-1/2 hidden md:block text-xs font-mono text-emerald-500 font-bold">
+              UNIFIED MULTI-PERSONA ECOSYSTEM SCALE
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- SECTION 5: Honors, Recognition & Certificates (Adaptive Light/Dark Theme) -->
+  <section class="py-16 md:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="bg-white dark:bg-gradient-to-br dark:from-slate-900 dark:to-slate-950 text-slate-900 dark:text-white rounded-3xl p-8 sm:p-12 relative overflow-hidden shadow-lg shadow-slate-200/60 dark:shadow-xl border border-slate-200 dark:border-slate-800">
+      
+      <!-- Glowing background orbs -->
+      <div class="absolute -top-24 -right-24 w-96 h-96 bg-rose-500/10 dark:bg-rose-500/20 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-cyan-500/10 dark:bg-cyan-500/20 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="relative z-10">
+        <div class="text-center max-w-3xl mx-auto mb-12">
+          <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded bg-amber-50 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/30 text-amber-700 dark:text-amber-300 font-mono text-xs mb-3">
+            <span>INDUSTRY & ENTERPRISE HONORS</span>
+          </div>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-slate-900 dark:text-white tracking-tight">
+            Recognized for Elevated Experience & Value Creation
+          </h2>
+          <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base mt-2">
+            Awards bestowed for redefining user experience standards, enterprise AI interface innovation, and exemplary business value.
+          </p>
+        </div>
+
+        <!-- 3-Certificate Interactive Fan -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          
+          <!-- Certificate 1 -->
+          <div class="bg-slate-50 dark:bg-slate-800/80 p-5 rounded-2xl border border-slate-200 dark:border-slate-700/80 hover:border-amber-400 dark:hover:border-amber-400 transition-all group hover:-translate-y-1 shadow-sm hover:shadow-md">
+            <div class="aspect-[4/3] rounded-xl overflow-hidden mb-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+              <img src="./assets/imgCreatingElevatedExperienceValueAward135152281.png" onerror="this.src='../public/assets/imgCreatingElevatedExperienceValueAward135152281.png'" alt="Creating Elevated Experience Award" class="w-full h-full object-cover group-hover:scale-105 transition-transform" />
+            </div>
+            <div class="text-xs font-mono text-amber-600 dark:text-amber-400 font-bold mb-1">EXCELLENCE AWARD</div>
+            <h3 class="font-display font-bold text-base text-slate-900 dark:text-white">Creating Elevated Experience & Value</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">Recognized for transformative UX impact on MathCo's flagship AI platforms.</p>
+          </div>
+
+          <!-- Certificate 2 -->
+          <div class="bg-slate-50 dark:bg-slate-800/80 p-5 rounded-2xl border border-slate-200 dark:border-slate-700/80 hover:border-rose-400 dark:hover:border-rose-400 transition-all group hover:-translate-y-1 shadow-sm hover:shadow-md">
+            <div class="aspect-[4/3] rounded-xl overflow-hidden mb-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+              <img src="./assets/imgImage25.jpg" onerror="this.src='../public/assets/imgImage25.jpg'" alt="Design Innovation Recognition" class="w-full h-full object-cover group-hover:scale-105 transition-transform" />
+            </div>
+            <div class="text-xs font-mono text-rose-600 dark:text-rose-400 font-bold mb-1">INNOVATION AWARD</div>
+            <h3 class="font-display font-bold text-base text-slate-900 dark:text-white">Design Leadership & Co.dx Evolution</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">Awarded for establishing foundational UI consistency across analytics tools.</p>
+          </div>
+
+          <!-- Certificate 3 -->
+          <div class="bg-slate-50 dark:bg-slate-800/80 p-5 rounded-2xl border border-slate-200 dark:border-slate-700/80 hover:border-cyan-400 dark:hover:border-cyan-400 transition-all group hover:-translate-y-1 shadow-sm hover:shadow-md">
+            <div class="aspect-[4/3] rounded-xl overflow-hidden mb-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+              <img src="./assets/imgImage26.jpg" onerror="this.src='../public/assets/imgImage26.jpg'" alt="MathCo Impact Recognition" class="w-full h-full object-cover group-hover:scale-105 transition-transform" />
+            </div>
+            <div class="text-xs font-mono text-cyan-600 dark:text-cyan-400 font-bold mb-1">COMMENDATION</div>
+            <h3 class="font-display font-bold text-base text-slate-900 dark:text-white">MathCo Brand & Design Alignment</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">Honored for driving adoption of the unified NucliOS design language.</p>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- SECTION 6: The Creative Soul — Fine Art, Sketches & Miniatures Gallery -->
+  <section id="creative-gallery" class="py-16 md:py-24 bg-white dark:bg-[#0e131d] border-t border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+        <div>
+          <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800 text-amber-700 dark:text-amber-300 font-mono text-xs mb-2">
+            <span>05 // ART & CRAFT PARALLEL</span>
+          </div>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-slate-900 dark:text-white tracking-tight">
+            The Maker's Mind — Tactile Artistry
+          </h2>
+          <p class="text-slate-500 dark:text-slate-400 text-sm sm:text-base mt-1 max-w-2xl">
+            "What I do in my free time makes me awesome at my work 😬" — Precision, patience, and fine-line detail reflected in miniature paintings and sketches.
+          </p>
+        </div>
+
+        <!-- Gallery Filter Tabs -->
+        <div class="flex items-center gap-1.5 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl text-xs font-medium self-start md:self-auto" id="art-filter-container">
+          <button data-art="all" class="art-filter-btn px-3 py-1.5 rounded-lg bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm transition-all">All Artworks</button>
+          <button data-art="miniatures" class="art-filter-btn px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all">Miniatures</button>
+          <button data-art="pen" class="art-filter-btn px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all">Pen Inks</button>
+          <button data-art="pencil" class="art-filter-btn px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all">Pencil</button>
+        </div>
+      </div>
+
+      <!-- Art Gallery Grid with Lightbox Triggers -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4" id="art-grid">
+        
+        <!-- Miniature 1 -->
+        <div class="art-card group cursor-pointer" data-category="miniatures" onclick="openLightbox('./assets/imgImage128.jpg', 'Miniature Painting // Floral Intricacy')">
+          <div class="aspect-[3/4] rounded-2xl overflow-hidden bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 relative">
+            <img src="./assets/imgImage128.jpg" onerror="this.src='../public/assets/imgImage128.jpg'" alt="Miniature Painting" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" />
+            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-3 text-white text-xs font-mono">
+              <span>Miniature I ↗</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Miniature 2 -->
+        <div class="art-card group cursor-pointer" data-category="miniatures" onclick="openLightbox('./assets/imgImage129.jpg', 'Miniature Painting // Botanical Micro-Detail')">
+          <div class="aspect-[3/4] rounded-2xl overflow-hidden bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 relative">
+            <img src="./assets/imgImage129.jpg" onerror="this.src='../public/assets/imgImage129.jpg'" alt="Miniature Painting" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" />
+            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-3 text-white text-xs font-mono">
+              <span>Miniature II ↗</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Miniature 3 -->
+        <div class="art-card group cursor-pointer" data-category="miniatures" onclick="openLightbox('./assets/imgImage130.jpg', 'Miniature Painting // Nature Study')">
+          <div class="aspect-[3/4] rounded-2xl overflow-hidden bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 relative">
+            <img src="./assets/imgImage130.jpg" onerror="this.src='../public/assets/imgImage130.jpg'" alt="Miniature Painting" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" />
+            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-3 text-white text-xs font-mono">
+              <span>Miniature III ↗</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pen 1 -->
+        <div class="art-card group cursor-pointer" data-category="pen" onclick="openLightbox('./assets/imgImage118.jpg', 'Pen & Ink Illustration // Architecture')">
+          <div class="aspect-[3/4] rounded-2xl overflow-hidden bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 relative">
+            <img src="./assets/imgImage118.jpg" onerror="this.src='../public/assets/imgImage118.jpg'" alt="Pen Illustration" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" />
+            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-3 text-white text-xs font-mono">
+              <span>Pen Work I ↗</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pen 2 -->
+        <div class="art-card group cursor-pointer" data-category="pen" onclick="openLightbox('./assets/imgImage119.jpg', 'Pen & Ink Illustration // Perspective')">
+          <div class="aspect-[3/4] rounded-2xl overflow-hidden bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 relative">
+            <img src="./assets/imgImage119.jpg" onerror="this.src='../public/assets/imgImage119.jpg'" alt="Pen Illustration" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" />
+            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-3 text-white text-xs font-mono">
+              <span>Pen Work II ↗</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pencil 1 -->
+        <div class="art-card group cursor-pointer" data-category="pencil" onclick="openLightbox('./assets/imgImage9.jpg', 'Pencil Sketch // Anatomical Form')">
+          <div class="aspect-[3/4] rounded-2xl overflow-hidden bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 relative">
+            <img src="./assets/imgImage9.jpg" onerror="this.src='../public/assets/imgImage9.jpg'" alt="Pencil Sketch" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" />
+            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-3 text-white text-xs font-mono">
+              <span>Pencil Study ↗</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- SECTION 7: Contact, Telemetry & Footer -->
+  <footer id="contact" class="py-16 md:py-24 bg-slate-100 dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 relative">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-100 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-800 text-xs font-mono text-rose-700 dark:text-rose-300 mb-6">
+        <span class="w-2 h-2 rounded-full bg-rose-500 animate-ping"></span>
+        <span>OPEN TO DESIGN LEADERSHIP & COLLABORATIONS</span>
+      </div>
+
+      <h2 class="font-display font-bold text-4xl sm:text-5xl text-slate-900 dark:text-white tracking-tight mb-4">
+        Let’s Build Something Beautiful Together
+      </h2>
+
+      <p class="text-slate-600 dark:text-slate-300 text-base sm:text-lg mb-8 max-w-2xl mx-auto">
+        Whether you are building complex AI products, defining design systems, or looking for a design partner to unlock clarity from data chaos.
+      </p>
+
+      <!-- Large Contact Box -->
+      <div class="bg-white dark:bg-slate-900 p-6 sm:p-8 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm max-w-xl mx-auto mb-10">
+        <div class="text-xs font-mono text-slate-400 mb-2">DIRECT EMAIL CHANNEL</div>
+        <a href="mailto:preeti.soreng@gmail.com" class="font-display font-bold text-xl sm:text-2xl text-rose-500 hover:text-rose-600 hover:underline">
+          preeti.soreng@gmail.com
+        </a>
+
+        <!-- Social Media Grid -->
+        <div class="flex items-center justify-center gap-4 mt-6 pt-6 border-t border-slate-100 dark:border-slate-800">
+          <a href="https://www.linkedin.com/in/preeti-soreng-229a4a10a/" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 text-xs font-mono font-medium text-slate-700 dark:text-slate-300 hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-950 transition-all flex items-center gap-2">
+            <span>LinkedIn</span> ↗
+          </a>
+          <a href="https://www.behance.net/preetisoreng" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 text-xs font-mono font-medium text-slate-700 dark:text-slate-300 hover:bg-purple-50 hover:text-purple-600 dark:hover:bg-purple-950 transition-all flex items-center gap-2">
+            <span>Behance</span> ↗
+          </a>
+          <a href="https://dribbble.com/PREETISORENG" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 text-xs font-mono font-medium text-slate-700 dark:text-slate-300 hover:bg-pink-50 hover:text-pink-600 dark:hover:bg-pink-950 transition-all flex items-center gap-2">
+            <span>Dribbble</span> ↗
+          </a>
+          <a href="https://www.instagram.com/preeti.soreng/" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 text-xs font-mono font-medium text-slate-700 dark:text-slate-300 hover:bg-amber-50 hover:text-amber-600 dark:hover:bg-amber-950 transition-all flex items-center gap-2">
+            <span>Instagram</span> ↗
+          </a>
+        </div>
+      </div>
+
+      <!-- Copyright & System Info -->
+      <div class="text-xs font-mono text-slate-400 dark:text-slate-600 flex flex-col sm:flex-row items-center justify-center gap-2">
+        <span>© 2026 Preeti Kanchan Soreng</span>
+        <span class="hidden sm:inline">•</span>
+        <span>Information is Beautiful Storytelling Edition</span>
+        <span class="hidden sm:inline">•</span>
+        <span>Built with Flat Zero-Radius Principles</span>
+      </div>
+
+    </div>
+  </footer>
+
+
+  <!-- Interactive Lightbox Modal for Artworks -->
+  <div id="art-lightbox" class="fixed inset-0 z-50 bg-black/90 backdrop-blur-md hidden flex-col items-center justify-center p-4">
+    <button onclick="closeLightbox()" class="absolute top-6 right-6 text-white text-2xl font-mono p-2 hover:text-rose-400">✕</button>
+    <div class="max-w-3xl max-h-[80vh] overflow-hidden rounded-2xl mb-4">
+      <img id="lightbox-img" src="" alt="Enlarged Artwork" class="w-full h-full object-contain max-h-[75vh]" />
+    </div>
+    <div id="lightbox-caption" class="text-white font-mono text-sm tracking-wide"></div>
+  </div>
+
+
+  <!-- Vanilla JavaScript Logic for Interactive Information is Beautiful Elements -->
+  <script>
+    // 1. Theme Toggle Logic
+    const themeToggleBtn = document.getElementById('theme-toggle');
+    if (localStorage.getItem('color-theme') === 'dark' || (!('color-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+
+    themeToggleBtn.addEventListener('click', () => {
+      if (document.documentElement.classList.contains('dark')) {
+        document.documentElement.classList.remove('dark');
+        localStorage.setItem('color-theme', 'light');
+      } else {
+        document.documentElement.classList.add('dark');
+        localStorage.setItem('color-theme', 'dark');
+      }
+    });
+
+    // 2. Interactive Skills Cluster Telemetry
+    const skillData = {
+      systems: {
+        title: "System Thinking & Platform Architecture",
+        category: "ECOSYSTEM FOUNDATION",
+        weight: "95/100",
+        color: "bg-purple-500",
+        desc: "Designing multi-layered product ecosystems, unifying disjointed apps into single-pane governance, and architecting artifact-based navigation paradigms.",
+        deliverables: [
+          "Centralized NucliOS multi-team ecosystem design",
+          "Artifact management hierarchy and project-based workflows",
+          "Cross-functional governance and multi-persona permission models"
+        ],
+        tools: ["Figma", "Information Architecture", "Bento Grid", "Miro"]
+      },
+      datavis: {
+        title: "Data Visualisation & Information Design",
+        category: "INFORMATION BEAUTY",
+        weight: "98/100",
+        color: "bg-rose-500",
+        desc: "Translating multidimensional analytics, unstructured decision trees, and probabilistic AI signals into cognitive-first interactive representations that reduce decision fatigue.",
+        deliverables: [
+          "Decision Flow Analytics & Workflow Optimization Engine",
+          "Multi-Persona Metrics Dashboards & Role-based Telemetry",
+          "Information Architecture for AI Platform Co.dx & NucliOS"
+        ],
+        tools: ["Figma", "Tailwind CSS", "React & Framer Motion", "AI Prompting & Prototypes"]
+      },
+      designsystems: {
+        title: "Modular Design Systems & Bento Tokens",
+        category: "DESIGN INFRASTRUCTURE",
+        weight: "92/100",
+        color: "bg-cyan-500",
+        desc: "Creating scalable, zero-radius tokenized component libraries with high accessibility standards, dark/light adaptability, and strict mathematical consistency.",
+        deliverables: [
+          "First MathCo enterprise grid design system",
+          "Modular Bento UI card component library",
+          "Campus designer mentorship and token governance documentation"
+        ],
+        tools: ["Figma Variables", "Component Architecture", "Tailwind v4", "Storybook"]
+      },
+      uxarch: {
+        title: "UX Architecture & Workflow Engineering",
+        category: "WORKFLOW CLARITY",
+        weight: "90/100",
+        color: "bg-emerald-500",
+        desc: "Untangling non-linear enterprise user paths into deterministic, low-friction interactions with intelligent drawers, contextual modals, and instant search.",
+        deliverables: [
+          "Collaborator right-drawer contextual synchronization",
+          "Multi-step Decision Flow audit and node optimizer",
+          "Notification Matrix setting multi-tier subscription engine"
+        ],
+        tools: ["User Flow Mapping", "Interaction Design", "Prototyping", "Usability Testing"]
+      },
+      research: {
+        title: "User Research & Persona Discovery",
+        category: "HUMAN PSYCHOLOGY",
+        weight: "88/100",
+        color: "bg-amber-500",
+        desc: "Conducting user interviews across data science personas, synthesizing stickies into actionable insight clusters, and aligning business requirements with user delight.",
+        deliverables: [
+          "Persona frameworks for Data Scientists, Managers, and Engineers",
+          "Qualitative sticky matrix synthesis for Decision Flow",
+          "Continuous usability feedback loops across internal AI tooling"
+        ],
+        tools: ["User Interviews", "Synthesized Stickies", "Affinity Diagrams", "Hotjar"]
+      },
+      uidesign: {
+        title: "UI Design & Tactile Micro-Interactions",
+        category: "CRAFT & POLISH",
+        weight: "94/100",
+        color: "bg-pink-500",
+        desc: "Obsessing over typography hierarchy, optical alignment, physics-based micro-animations, and rich visual textures inspired by fine art mastery.",
+        deliverables: [
+          "NucliOS platform theme & high-contrast flat zero-radius layouts",
+          "Interactive mobile gaming UI for Scavvy",
+          "High fidelity interactive web prototypes"
+        ],
+        tools: ["Figma", "CSS Animations", "Framer Motion", "Typography System"]
+      }
+    };
+
+    document.querySelectorAll('.skill-node').forEach(node => {
+      node.addEventListener('click', () => {
+        const key = node.getAttribute('data-skill');
+        const data = skillData[key];
+        if (!data) return;
+
+        // Update DOM
+        document.getElementById('skill-detail-title').innerText = data.title;
+        document.getElementById('skill-category-label').innerText = data.category;
+        document.getElementById('skill-weight-badge').innerText = `WEIGHT: ${data.weight}`;
+        document.getElementById('skill-detail-desc').innerText = data.desc;
+        document.getElementById('skill-badge-dot').className = `w-3 h-3 rounded-full ${data.color}`;
+
+        // Update deliverables
+        const delivContainer = document.getElementById('skill-deliverables');
+        delivContainer.innerHTML = data.deliverables.map(item => `
+          <li class="flex items-center gap-2">
+            <span class="w-1.5 h-1.5 rounded-full ${data.color} shrink-0"></span>
+            <span>${item}</span>
+          </li>
+        `).join('');
+
+        // Update tools
+        const toolsContainer = document.getElementById('skill-tools');
+        toolsContainer.innerHTML = data.tools.map(tool => `
+          <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300">${tool}</span>
+        `).join('');
+
+        // Highlight active bubble
+        document.querySelectorAll('.skill-node').forEach(b => b.classList.remove('ring-4', 'ring-rose-500/40'));
+        node.classList.add('ring-4', 'ring-rose-500/40');
+      });
+    });
+
+    // 3. Story Filter Switching
+    const filterButtons = document.querySelectorAll('.story-filter-btn');
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => {
+          b.className = "story-filter-btn px-3 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300 hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-950/40 dark:hover:text-rose-300 transition-all";
+        });
+        btn.className = "story-filter-btn px-3 py-1 rounded-full text-xs font-medium bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900 transition-all";
+        
+        const filter = btn.getAttribute('data-filter');
+        if (filter === 'ai') {
+          document.getElementById('case-studies').scrollIntoView({ behavior: 'smooth' });
+        } else if (filter === 'systems') {
+          document.getElementById('skills-ecosystem').scrollIntoView({ behavior: 'smooth' });
+        } else if (filter === 'trajectory') {
+          document.getElementById('career-flow').scrollIntoView({ behavior: 'smooth' });
+        } else if (filter === 'art') {
+          document.getElementById('creative-gallery').scrollIntoView({ behavior: 'smooth' });
+        } else {
+          document.getElementById('hero').scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+
+    // 4. Art Filter Logic
+    const artButtons = document.querySelectorAll('.art-filter-btn');
+    const artCards = document.querySelectorAll('.art-card');
+
+    artButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        artButtons.forEach(b => {
+          b.className = "art-filter-btn px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all";
+        });
+        btn.className = "art-filter-btn px-3 py-1.5 rounded-lg bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm transition-all";
+
+        const category = btn.getAttribute('data-art');
+        artCards.forEach(card => {
+          if (category === 'all' || card.getAttribute('data-category') === category) {
+            card.style.display = 'block';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // 5. Lightbox Logic
+    function openLightbox(src, caption) {
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-caption').innerText = caption;
+      document.getElementById('art-lightbox').classList.remove('hidden');
+      document.getElementById('art-lightbox').classList.add('flex');
+    }
+
+    function closeLightbox() {
+      document.getElementById('art-lightbox').classList.add('hidden');
+      document.getElementById('art-lightbox').classList.remove('flex');
+    }
+
+    document.getElementById('art-lightbox').addEventListener('click', (e) => {
+      if (e.target.id === 'art-lightbox') closeLightbox();
+    });
+  </script>
+</body>
+</html>

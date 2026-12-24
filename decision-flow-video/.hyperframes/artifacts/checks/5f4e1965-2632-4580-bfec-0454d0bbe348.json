@@ -1,0 +1,179 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "filesScanned": 15
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "duration": 132.303,
+    "samples": [
+      7.35,
+      22.051,
+      36.751,
+      51.451,
+      66.152,
+      80.852,
+      95.552,
+      110.253,
+      124.953
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 0,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      7.35,
+      36.751,
+      66.152,
+      95.552,
+      124.953
+    ],
+    "checked": 15,
+    "passed": 15
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"No unified, traceable flow → repeated work, misalignment,...\" (9 words) is on screen 1.10 s (±0.01 s), under its 2.40 s floor: hold it about 0.5 s + 0.3 s a word (3.20 s here) before it leaves or changes; see references/motion.md.",
+        "text": "No unified, traceable flow → repeated work, misalignment, limited visibility.",
+        "selector": "#s03-note",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s03.html",
+        "bbox": {
+          "x": 135.04,
+          "y": 875.74,
+          "width": 1240.89,
+          "height": 42.27999999999997
+        },
+        "time": 27.637,
+        "words": 9,
+        "seconds": 1.105,
+        "floorSeconds": 2.4,
+        "measured": [
+          {
+            "time": 27.167,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 27.388,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 27.609,
+            "opacity": 0.45,
+            "heightPx": 42
+          },
+          {
+            "time": 27.83,
+            "opacity": 0.86,
+            "heightPx": 42
+          },
+          {
+            "time": 28.051,
+            "opacity": 0.99,
+            "heightPx": 42
+          },
+          {
+            "time": 28.272,
+            "opacity": 1,
+            "heightPx": 42
+          },
+          {
+            "time": 28.493,
+            "opacity": 1,
+            "heightPx": 42
+          },
+          {
+            "time": 28.714,
+            "opacity": 0.52,
+            "heightPx": 42
+          },
+          {
+            "time": 28.934,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 29.155,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 29.376,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.22100000000000009,
+    "samples": 599
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

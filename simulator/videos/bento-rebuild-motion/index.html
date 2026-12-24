@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Bento Rebuild</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #e8e4ef;
+      }
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: radial-gradient(120% 120% at 50% 0%, #f2eff7 0%, #e4dfec 55%, #d9d3e6 100%);
+      }
+      /* the screen sits on a raised card so it separates from the backdrop */
+      #stage {
+        position: absolute;
+        inset: 0;
+        transform: scale(0.86);
+        transform-origin: 50% 50%;
+        border-radius: 18px;
+        overflow: hidden;
+        background: #ffffff;
+        box-shadow:
+          0 4px 10px rgba(31, 18, 53, 0.06),
+          0 18px 40px rgba(31, 18, 53, 0.14),
+          0 48px 110px rgba(31, 18, 53, 0.22);
+      }
+      .clip {
+        position: absolute;
+        inset: 0;
+      }
+
+      /* ---- outgoing grid frame ---- */
+      #grid-img {
+        position: absolute;
+        inset: 0;
+        background-image: url(assets/grid.png);
+        background-size: 1920px 1080px;
+        background-position: 0 0;
+        background-repeat: no-repeat;
+        transform-origin: 50% 50%;
+      }
+
+      /* ---- incoming bento screen ---- */
+      #bento-base {
+        position: absolute;
+        inset: 0;
+        background: #ffffff;
+      }
+      .slice {
+        position: absolute;
+        background-image: url(assets/bento.png);
+        background-size: 1920px 1080px;
+        background-repeat: no-repeat;
+        will-change: transform, opacity;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-width="1920"
+      data-height="1080"
+      data-duration="7"
+    >
+      <div id="stage">
+        <!-- the original grid frame, dissolving out -->
+        <section
+          id="grid-clip"
+          class="clip"
+          data-start="0"
+          data-duration="2.3"
+          data-track-index="0"
+        >
+          <div id="grid-img"></div>
+        </section>
+
+        <!-- the rebuilt bento screen, assembling piece by piece -->
+        <section
+          id="bento-clip"
+          class="clip"
+          data-start="1.3"
+          data-duration="5.7"
+          data-track-index="1"
+        >
+          <div id="bento-base"></div>
+
+          <div
+            class="slice"
+            id="s-rail"
+            style="left: 0px; top: 0px; width: 269px; height: 1080px; background-position: 0px 0px"
+          ></div>
+          <div
+            class="slice"
+            id="s-header"
+            style="
+              left: 269px;
+              top: 0px;
+              width: 1651px;
+              height: 57px;
+              background-position: -269px 0px;
+            "
+          ></div>
+          <div
+            class="slice"
+            id="s-tabs"
+            style="
+              left: 269px;
+              top: 57px;
+              width: 1651px;
+              height: 48px;
+              background-position: -269px -57px;
+            "
+          ></div>
+          <div
+            class="slice"
+            id="s-filters"
+            style="
+              left: 269px;
+              top: 105px;
+              width: 1651px;
+              height: 49px;
+              background-position: -269px -105px;
+            "
+          ></div>
+
+          <div
+            class="slice kpi"
+            id="s-kpi1"
+            style="
+              left: 293px;
+              top: 170px;
+              width: 298px;
+              height: 120px;
+              background-position: -293px -170px;
+            "
+          ></div>
+          <div
+            class="slice kpi"
+            id="s-kpi2"
+            style="
+              left: 611px;
+              top: 170px;
+              width: 298px;
+              height: 120px;
+              background-position: -611px -170px;
+            "
+          ></div>
+          <div
+            class="slice kpi"
+            id="s-kpi3"
+            style="
+              left: 929px;
+              top: 170px;
+              width: 298px;
+              height: 120px;
+              background-position: -929px -170px;
+            "
+          ></div>
+          <div
+            class="slice kpi"
+            id="s-kpi4"
+            style="
+              left: 1248px;
+              top: 170px;
+              width: 298px;
+              height: 120px;
+              background-position: -1248px -170px;
+            "
+          ></div>
+          <div
+            class="slice kpi"
+            id="s-kpi5"
+            style="
+              left: 1566px;
+              top: 170px;
+              width: 298px;
+              height: 120px;
+              background-position: -1566px -170px;
+            "
+          ></div>
+
+          <div
+            class="slice"
+            id="s-levers"
+            style="
+              left: 269px;
+              top: 306px;
+              width: 1651px;
+              height: 337px;
+              background-position: -269px -306px;
+            "
+          ></div>
+          <div
+            class="slice"
+            id="s-chart"
+            style="
+              left: 269px;
+              top: 643px;
+              width: 1651px;
+              height: 376px;
+              background-position: -269px -643px;
+            "
+          ></div>
+        </section>
+      </div>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+
+      // 1. hold the grid frame, then dissolve it away
+      tl.fromTo(
+        "#grid-img",
+        { opacity: 1, scale: 1 },
+        { opacity: 0, scale: 1.03, duration: 1.0, ease: "power2.inOut" },
+        1.0
+      );
+
+      // 2. the white canvas of the new screen washes in under the dissolve
+      tl.fromTo(
+        "#bento-base",
+        { opacity: 0 },
+        { opacity: 1, duration: 0.5, ease: "power1.out" },
+        1.4
+      );
+
+      // 3. components assemble one after another
+      const order = [
+        ["#s-rail", 1.95, -44, 0],
+        ["#s-header", 2.12, 0, -18],
+        ["#s-tabs", 2.26, 0, -14],
+        ["#s-filters", 2.4, 0, -14],
+        ["#s-kpi1", 2.56, 0, 20],
+        ["#s-kpi2", 2.68, 0, 20],
+        ["#s-kpi3", 2.8, 0, 20],
+        ["#s-kpi4", 2.92, 0, 20],
+        ["#s-kpi5", 3.04, 0, 20],
+        ["#s-levers", 3.22, 0, 24],
+        ["#s-chart", 3.44, 0, 28],
+      ];
+
+      order.forEach(function (row) {
+        const sel = row[0];
+        const at = row[1];
+        const dx = row[2];
+        const dy = row[3];
+        tl.fromTo(
+          sel,
+          { opacity: 0, x: dx, y: dy },
+          { opacity: 1, x: 0, y: 0, duration: 0.55, ease: "power3.out" },
+          at
+        );
+      });
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

@@ -1,0 +1,59 @@
+<template>
+  <style>
+
+  #s10-root { position:absolute; inset:0; overflow:hidden; font-family:'Inter',sans-serif; color:#14142b;
+    background:
+      radial-gradient(ellipse 42% 54% at 12% 48%, rgba(213,224,255,.85) 0%, rgba(230,235,255,.35) 50%, transparent 74%),
+      radial-gradient(ellipse 44% 48% at 86% 40%, rgba(222,214,255,.75) 0%, rgba(235,238,255,.3) 58%, transparent 80%),
+      linear-gradient(180deg,#f9fbff 0%,#f1f4ff 50%,#f8f9ff 100%); }
+  .stage { position:absolute; inset:0; }
+  .kicker { position:absolute; left:160px; top:120px; font-weight:700; font-size:28px; letter-spacing:5px; color:#292967; text-transform:uppercase; }
+  .kicker b { display:inline-block; width:46px; height:2px; background:#292967; vertical-align:middle; margin-right:18px; }
+  .h { font-family:'Playfair Display',serif; font-weight:600; letter-spacing:-.01em; color:#0d0d1f; }
+  .card { background:rgba(255,255,255,.78); border:1px solid rgba(41,41,103,.12); border-radius:22px; box-shadow:0 20px 50px -24px rgba(41,41,103,.35); }
+  .chip { display:inline-flex; align-items:center; gap:14px; padding:18px 30px; border-radius:999px; background:#fff; border:1px solid rgba(41,41,103,.16); font-size:30px; font-weight:600; color:#292967; box-shadow:0 14px 34px -20px rgba(41,41,103,.45); }
+  .dot { width:14px; height:14px; border-radius:50%; background:#7b6cf6; display:inline-block; }
+  .shot { position:absolute; border-radius:18px; overflow:hidden; background:#fff; box-shadow:0 30px 70px -30px rgba(20,20,60,.45); border:1px solid rgba(41,41,103,.1); }
+  .shot img { display:block; width:100%; height:100%; object-fit:cover; }
+
+
+      #s10-h { position:absolute; left:160px; top:190px; font-size:78px; }
+      #s10-core { position:absolute; left:760px; top:500px; width:400px; height:180px; border-radius:24px; background:linear-gradient(120deg,#292967,#5b4fd6); color:#fff; display:flex; align-items:center; justify-content:center; text-align:center; font-family:'Playfair Display',serif; font-size:40px; font-weight:600; box-shadow:0 30px 60px -24px rgba(41,41,103,.6); }
+      .s10-f { position:absolute; width:440px; padding:30px 34px; }
+      .s10-f b { display:block; font-family:'Playfair Display',serif; font-size:34px; font-weight:600; margin-bottom:8px; }
+      .s10-f span { font-size:28px; color:#4a4a6a; }
+      #s10-f1 { left:160px; top:380px; } #s10-f2 { left:1320px; top:380px; } #s10-f3 { left:160px; top:700px; } #s10-f4 { left:1320px; top:700px; }
+      #s10-net { position:absolute; left:0; top:0; width:1920px; height:1080px; }
+      #s10-net path { fill:none; stroke:#7b6cf6; stroke-width:3; opacity:.6; }
+    
+  </style>
+  <div id="s10-root" data-composition-id="s10" data-width="1920" data-height="1080" data-layout-allow-overlap>
+    <div id="s10-stage" class="stage" data-layout-allow-overflow>
+
+      <div class="kicker"><b></b>04 · Outcomes</div>
+      <div id="s10-h" class="h">Connected, end to end</div>
+      <svg id="s10-net" viewBox="0 0 1920 1080" data-layout-ignore><path d="M600 460 C 680 470, 700 540, 760 560"/><path d="M1320 460 C 1240 470, 1220 540, 1160 560"/><path d="M600 780 C 680 770, 700 680, 760 640"/><path d="M1320 780 C 1240 770, 1220 680, 1160 640"/></svg>
+      <div id="s10-core">Collaborative<br/>Decision Workspace</div>
+      <div id="s10-f1" class="s10-f card"><b>Decision Log</b><span>Edits, discussion, approvals &amp; rationale</span></div>
+      <div id="s10-f2" class="s10-f card"><b>Smart Notifications</b><span>Status changes &amp; requests, in context</span></div>
+      <div id="s10-f3" class="s10-f card"><b>Approval Workflow</b><span>Structured feedback, reasons for denial</span></div>
+      <div id="s10-f4" class="s10-f card"><b>Live Status</b><span>Who owns each step, what’s next</span></div>
+    
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s10-stage",{opacity:0},{opacity:1,duration:.5,ease:"power2.out"},0);tl.fromTo("#s10-stage",{scale:1},{scale:1.035,duration:9.911,ease:"none"},0);
+    
+    
+    tl.fromTo("#s10-h",{opacity:0,y:40},{opacity:1,y:0,duration:0.8,ease:"power3.out"},0.1);
+    tl.fromTo("#s10-core",{opacity:0,scale:.86},{opacity:1,scale:1,duration:.6,ease:"back.out(1.6)"},1.04);
+    tl.fromTo("#s10-net",{opacity:0},{opacity:1,duration:0.8,ease:"power2.out"},3.373);
+    tl.fromTo("#s10-f1",{opacity:0,scale:.86},{opacity:1,scale:1,duration:.6,ease:"back.out(1.6)"},3.373);
+    tl.fromTo("#s10-f2",{opacity:0,scale:.86},{opacity:1,scale:1,duration:.6,ease:"back.out(1.6)"},3.998);
+    tl.fromTo("#s10-f3",{opacity:0,scale:.86},{opacity:1,scale:1,duration:.6,ease:"back.out(1.6)"},5.819);
+    tl.fromTo("#s10-f4",{opacity:0,scale:.86},{opacity:1,scale:1,duration:.6,ease:"back.out(1.6)"},7.412);
+    tl.to("#s10-stage",{opacity:0,duration:.35,ease:"power1.in"},9.511);
+    window.__timelines["s10"] = tl;
+  </script>
+</template>
