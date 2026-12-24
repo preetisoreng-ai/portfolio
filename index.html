@@ -67,7 +67,7 @@
             ],
             [
               s.title || "",
-              'font:400 clamp(2.4rem,6vw,5rem)/1.05 Georgia,"Times New Roman",serif;letter-spacing:-.015em;opacity:1;',
+              'font:400 clamp(2.4rem,6vw,5rem)/1.05 "Playfair Display",Georgia,serif;letter-spacing:-.015em;opacity:1;',
             ],
           ];
           for (var i = 0; i < lines.length; i++) {
@@ -92,15 +92,15 @@
     />
     <link rel="icon" type="image/png" href="./assets/imgRectangle56.png" />
 
-    <!-- Google Fonts. Three faces, one job each: Fraunces sets the
-         headings, Caveat the handwritten notes, and Roboto everything a
-         reader actually reads. Roboto is asked for as a weight range rather
+    <!-- Google Fonts. Three faces, one job each: Playfair Display sets the
+         headings, Caveat the handwritten notes, and Inter everything a
+         reader actually reads. Inter is asked for as a weight range rather
          than a list of cuts, because the page uses 600 in a few places and a
          static list without it would leave the browser to fake one. -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..700&family=Roboto:ital,wght@0,300..700;1,300..700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap"
       rel="stylesheet"
     />
 
@@ -117,17 +117,17 @@
                  it has, and none of those are set in a monospace any more.
                  Renaming the key would mean touching 187 call sites to say
                  the same thing. */
-              mono: ['"Roboto"', "Helvetica Neue", "Arial", "sans-serif"],
-              sans: ['"Roboto"', "Helvetica Neue", "Arial", "sans-serif"],
-              display: ['"Fraunces"', "Georgia", "serif"],
-              serif: ['"Fraunces"', "Georgia", "serif"],
-              editorial: ['"Fraunces"', "Georgia", "serif"],
+              mono: ['"Inter"', "Helvetica Neue", "Arial", "sans-serif"],
+              sans: ['"Inter"', "Helvetica Neue", "Arial", "sans-serif"],
+              display: ['"Playfair Display"', "Georgia", "serif"],
+              serif: ['"Playfair Display"', "Georgia", "serif"],
+              editorial: ['"Playfair Display"', "Georgia", "serif"],
               hand: ['"Caveat"', "cursive"],
               journal: ['"Caveat"', "cursive"],
               notes: ['"Caveat"', "cursive"],
               reenie: ['"Caveat"', "cursive"],
               kalam: ['"Caveat"', "cursive"],
-              jost: ['"Roboto"', "Helvetica Neue", "Arial", "sans-serif"],
+              jost: ['"Inter"', "Helvetica Neue", "Arial", "sans-serif"],
             },
             colors: {
               canvas: {
@@ -1665,7 +1665,11 @@
          type scale. If the webfont never arrives, the line falls back to the
          page's mono face and still reads. */
       .tag-type {
-        font-family: "Fraunces", Georgia, "Times New Roman", serif;
+        font-family:
+          "Playfair Display",
+          Georgia,
+          ,
+          serif;
         font-weight: 600;
         font-size: 21px;
         line-height: 1.45;
@@ -2036,7 +2040,7 @@
         border-bottom-color: #2a2b30;
       }
       .books-title {
-        font-family: "Fraunces", Georgia, serif;
+        font-family: "Playfair Display", Georgia, serif;
         font-weight: 700;
         font-size: clamp(2.6rem, 6vw, 5.2rem);
         line-height: 0.98;
@@ -2519,7 +2523,7 @@
       }
       /* The author's name, set solid so the longest (WEINSCHENK) fits. */
       .shelf-book-spine > span:first-child {
-        font-family: "Fraunces", Georgia, serif;
+        font-family: "Playfair Display", Georgia, serif;
         font-size: 8.5px;
         font-weight: 600;
         letter-spacing: 0;
@@ -2533,7 +2537,7 @@
       .book-spine-title {
         writing-mode: vertical-rl;
         transform: rotate(180deg);
-        font-family: "Fraunces", Georgia, serif;
+        font-family: "Playfair Display", Georgia, serif;
         font-weight: 600;
         font-size: 13px !important;
         letter-spacing: 0.05em;
@@ -2556,7 +2560,7 @@
         opacity: 0.75;
       }
       .spine-num {
-        font-family: "Fraunces", Georgia, serif;
+        font-family: "Playfair Display", Georgia, serif;
         font-size: 9px;
         font-weight: 600;
         opacity: 0.8;
@@ -2720,7 +2724,7 @@
         -webkit-backdrop-filter: blur(1.5px);
         color: #2b261f;
         padding: 0.48rem 1.8rem;
-        font-family: "Roboto", "Helvetica Neue", Arial, sans-serif;
+        font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
         font-size: 0.92rem;
         font-weight: 600;
         line-height: 1.35rem;
@@ -3060,7 +3064,7 @@
         justify-content: center;
         width: 36px;
         height: 42px;
-        font-family: "Fraunces", serif;
+        font-family: "Playfair Display", serif;
         font-weight: 800;
         font-size: 1.6rem;
         line-height: 1;
@@ -3228,57 +3232,6 @@
         background-color: #d7c4b0 !important;
       }
     </style>
-    <style id="profile-switch">
-      /* Designer / Artist: one label for the mode you're in. Choosing it
-         rolls the label over like a drum - the current word turns up and
-         away, the other rolls in from below - then the page changes. */
-      .role-roll {
-        display: inline-flex; align-items: center; gap: 8px;
-        height: 36px; padding: 0 12px 0 16px; border-radius: 999px;
-        text-decoration: none; cursor: pointer;
-      }
-      .rr-drum {
-        position: relative; display: inline-grid; height: 1.3em; line-height: 1.3em;
-        perspective: 120px;
-      }
-      /* the drum is as wide as the longer word, so it never jumps */
-      .rr-size { grid-area: 1 / 1; visibility: hidden; white-space: nowrap; }
-      .rr-rot {
-        grid-area: 1 / 1; position: relative; transform-style: preserve-3d;
-        transform-origin: 50% 50% -0.65em;
-        transition: transform 0.5s cubic-bezier(0.65, 0, 0.35, 1);
-      }
-      .rr-face {
-        position: absolute; inset: 0; white-space: nowrap; text-align: left;
-        -webkit-backface-visibility: hidden; backface-visibility: hidden;
-      }
-      .rr-next { transform-origin: 50% 50% -0.65em; transform: rotateX(-90deg); }
-      .role-roll.is-rolling .rr-rot { transform: rotateX(90deg); }
-      .rr-icon { width: 15px; height: 15px; flex: none; opacity: 0.6; transition: opacity 0.2s ease; }
-      .role-roll:hover .rr-icon { opacity: 1; }
-      @media (prefers-reduced-motion: reduce) {
-        .rr-rot { transition: none; }
-      }
-      .role-roll {
-        /* same surface as the round buttons beside it */
-        background: rgba(255, 255, 255, 0.9); color: #1c1917;
-        border: 1px solid rgba(231, 229, 228, 0.8);
-        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
-        -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
-        font: 500 14px/1 "Roboto", system-ui, sans-serif;
-      }
-      .role-roll:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
-      .dark .role-roll { background: rgba(28, 25, 23, 0.9); border-color: #292524; color: #f5f5f4; }
-      @media (min-width: 1024px) {
-        .role-roll {
-          height: calc(46 * var(--hero-u)); font-size: calc(16 * var(--hero-u));
-          padding: 0 calc(14 * var(--hero-u)) 0 calc(20 * var(--hero-u));
-        }
-      }
-      @media (max-width: 639px) {
-        .role-roll { height: 40px; }
-      }
-    </style>
     <style id="hero-reference-layout">
       /* Reference artboard: 1672 x 941. Every desktop distance below is read off
    that artboard in its own pixels and multiplied by one shared unit, so the
@@ -3322,7 +3275,7 @@
           display: block;
         }
         #heroIntro h1 {
-          font-family: "Times New Roman", Times, serif;
+          font-family: "Playfair Display", Times, serif;
           font-size: calc(136 * var(--hero-u));
           font-weight: 400;
           letter-spacing: calc(-5 * var(--hero-u));
@@ -3506,9 +3459,12 @@
           height: auto;
         }
         #hero .award-card {
-          width: calc(236 * var(--hero-u));
+          /* Grow with the title (Playfair Display sets wider than the old
+             face), never narrower than the artboard's 236. */
+          width: max-content;
+          min-width: calc(236 * var(--hero-u));
           height: calc(130 * var(--hero-u));
-          padding: 0 calc(14 * var(--hero-u)) 0 calc(14 * var(--hero-u));
+          padding: 0 calc(20 * var(--hero-u)) 0 calc(14 * var(--hero-u));
           gap: calc(14 * var(--hero-u));
           border-radius: calc(9 * var(--hero-u));
         }
@@ -3523,7 +3479,7 @@
           margin-bottom: calc(10 * var(--hero-u));
         }
         #hero .award-title {
-          font-family: "Times New Roman", Times, serif;
+          font-family: "Playfair Display", Times, serif;
           font-size: calc(18 * var(--hero-u));
           line-height: calc(23 * var(--hero-u));
           letter-spacing: -0.01em;
@@ -3961,7 +3917,7 @@
           display: inline-flex;
           align-items: center;
           gap: 7px;
-          font-family: "Fraunces", Georgia, serif;
+          font-family: "Playfair Display", Georgia, serif;
           font-size: 22px;
           letter-spacing: -0.02em;
           color: #1c1917;
@@ -4399,7 +4355,7 @@
       .cs-title {
         position: relative;
         display: inline-block;
-        font-family: "Fraunces", Georgia, serif;
+        font-family: "Playfair Display", Georgia, serif;
         font-weight: 800;
         font-size: clamp(3.2rem, 7vw, 5.6rem);
         line-height: 0.88;
@@ -4639,7 +4595,7 @@
         padding-right: 3.5rem;
       }
       .cs-copy h3 {
-        font-family: "Fraunces", Georgia, serif;
+        font-family: "Playfair Display", Georgia, serif;
         font-weight: 600;
         font-size: 1.45rem;
         line-height: 1.15;
@@ -4673,6 +4629,40 @@
         transform: rotate(45deg);
         background: #151515;
         color: #fff;
+      }
+
+      /* Top bar: Phosphor Regular line icons, at every screen size. */
+
+      header .ph-ic {
+        width: 18px;
+        height: 18px;
+        flex: none;
+      }
+
+      #soundToggleBtn .ph-ic.snd-on,
+      #soundToggleBtn.is-on .ph-ic.snd-off {
+        display: none;
+      }
+
+      #soundToggleBtn.is-on .ph-ic.snd-on {
+        display: block;
+      }
+
+      /* Hover: the line icon stays as it is; only the round frame
+         around it takes a colour (a light fill and a ring), one per button. */
+      #profileSwitch { --ic: #0ea5e9; }
+      #downloadResumeBtn { --ic: #10b981; }
+      #soundToggleBtn { --ic: #f59e0b; }
+      #themeToggleBtn { --ic: #8b5cf6; }
+      .dark #themeToggleBtn { --ic: #fbbf24; }
+      @media (hover: hover) {
+        :is(#profileSwitch, #downloadResumeBtn, #soundToggleBtn, #themeToggleBtn):hover {
+          background-color: color-mix(in srgb, var(--ic) 16%, #fff);
+          border-color: var(--ic);
+        }
+        .dark :is(#profileSwitch, #downloadResumeBtn, #soundToggleBtn, #themeToggleBtn):hover {
+          background-color: color-mix(in srgb, var(--ic) 22%, #1c1917);
+        }
       }
 
       /* Phones swap the emoji and glyph icons for the line icons from the
@@ -5686,18 +5676,19 @@
         <!-- Top Right Interactive Modes + Controls Island. On a phone the
              controls fold away behind the menu button. -->
         <div class="pointer-events-auto flex items-center gap-2">
-          <!-- Designer / Artist: one label for the mode you're in; it rolls over
-               to the other when chosen. The same person's two modes. -->
-          <a id="profileSwitch" class="role-roll" href="./artist/index.html" data-portal
-             aria-label="Designer portfolio. Switch to Artist" title="Switch to Artist">
-            <span class="rr-drum" aria-hidden="true">
-              <span class="rr-size">Designer</span>
-              <span class="rr-rot">
-                <span class="rr-face rr-now">Designer</span>
-                <span class="rr-face rr-next">Artist</span>
-              </span>
-            </span>
-            <svg class="rr-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 9 5-5 5 5" /><path d="m7 15 5 5 5-5" /></svg>
+          <!-- Switch to the Artist portfolio: a round icon button like the
+               controls beside it. -->
+          <a
+            id="profileSwitch"
+            href="./artist/index.html"
+            data-portal
+            class="bg-white/90 dark:bg-stone-900/90 backdrop-blur-md border border-stone-200/80 dark:border-stone-800 shadow-sm rounded-full w-9 h-9 flex items-center justify-center text-stone-700 dark:text-stone-300 hover:scale-105 transition-all"
+            title="Switch to Artist portfolio"
+            aria-label="Switch to Artist portfolio"
+          >
+            <svg class="ph-ic" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+              <path d="M235.58,128.84,160,91.06V48a32,32,0,0,0-64,0V91.06L20.42,128.84A8,8,0,0,0,16,136v32a8,8,0,0,0,9.57,7.84L96,161.76v18.93L82.34,194.34A8,8,0,0,0,80,200v32a8,8,0,0,0,11,7.43l37-14.81,37,14.81A8,8,0,0,0,176,232V200a8,8,0,0,0-2.34-5.66L160,180.69V161.76l70.43,14.08A8,8,0,0,0,240,168V136A8,8,0,0,0,235.58,128.84ZM224,158.24l-70.43-14.08A8,8,0,0,0,144,152v32a8,8,0,0,0,2.34,5.66L160,203.31v16.87l-29-11.61a8,8,0,0,0-5.94,0L96,220.18V203.31l13.66-13.65A8,8,0,0,0,112,184V152a8,8,0,0,0-9.57-7.84L32,158.24v-17.3l75.58-37.78A8,8,0,0,0,112,96V48a16,16,0,0,1,32,0V96a8,8,0,0,0,4.42,7.16L224,140.94Z" />
+            </svg>
           </a>
           <button
             id="headerMenuBtn"
@@ -5720,27 +5711,9 @@
               title="Open resume"
               aria-label="Open resume (opens in a new tab)"
             >
-              <svg
-                class="w-4 h-4 hdr-emoji"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M12 4v11" />
-                <path d="m7 10 5 5 5-5" />
-                <path d="M5 19h14" />
+              <svg class="ph-ic" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                <path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm37.66-85.66a8,8,0,0,1,0,11.32l-32,32a8,8,0,0,1-11.32,0l-32-32a8,8,0,0,1,11.32-11.32L120,148.69V88a8,8,0,0,1,16,0v60.69l18.34-18.35A8,8,0,0,1,165.66,130.34Z" />
               </svg>
-              <img
-                class="fig-ic"
-                src="./assets/iconArrowCircleDown.svg"
-                width="24"
-                height="24"
-                alt=""
-              />
             </a>
 
             <!-- Sound & Ambient Music Toggle (Clean Icon Only, No Graph) -->
@@ -5750,31 +5723,47 @@
               class="bg-white/90 dark:bg-stone-900/90 backdrop-blur-md border border-stone-200/80 dark:border-stone-800 shadow-sm rounded-full w-9 h-9 flex items-center justify-center text-stone-700 dark:text-stone-300 hover:scale-105 transition-all text-sm"
               title="Toggle Sound / Ambient Music"
             >
-              <span id="soundIcon" class="hdr-emoji">🔇</span>
-              <img
-                class="fig-ic snd-off"
-                src="./assets/iconSoundOff.svg"
-                width="24"
-                height="24"
-                alt=""
-              />
-              <img
-                class="fig-ic snd-on"
-                src="./assets/iconSoundOn.svg"
-                width="24"
-                height="24"
-                alt=""
-              />
+              <svg
+                class="ph-ic snd-off"
+                viewBox="0 0 256 256"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path d="M53.92,34.62A8,8,0,1,0,42.08,45.38L73.55,80H32A16,16,0,0,0,16,96v64a16,16,0,0,0,16,16H77.25l69.84,54.31A8,8,0,0,0,160,224V175.09l42.08,46.29a8,8,0,1,0,11.84-10.76ZM32,96H72v64H32ZM144,207.64,88,164.09V95.89l56,61.6Zm42-63.77a24,24,0,0,0,0-31.72,8,8,0,1,1,12-10.57,40,40,0,0,1,0,52.88,8,8,0,0,1-12-10.59Zm-80.16-76a8,8,0,0,1,1.4-11.23l39.85-31A8,8,0,0,1,160,32v74.83a8,8,0,0,1-16,0V48.36l-26.94,21A8,8,0,0,1,105.84,67.91ZM248,128a79.9,79.9,0,0,1-20.37,53.34,8,8,0,0,1-11.92-10.67,64,64,0,0,0,0-85.33,8,8,0,1,1,11.92-10.67A79.83,79.83,0,0,1,248,128Z" />
+              </svg>
+              <svg
+                class="ph-ic snd-on"
+                viewBox="0 0 256 256"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path d="M155.51,24.81a8,8,0,0,0-8.42.88L77.25,80H32A16,16,0,0,0,16,96v64a16,16,0,0,0,16,16H77.25l69.84,54.31A8,8,0,0,0,160,224V32A8,8,0,0,0,155.51,24.81ZM32,96H72v64H32ZM144,207.64,88,164.09V91.91l56-43.55Zm54-106.08a40,40,0,0,1,0,52.88,8,8,0,0,1-12-10.58,24,24,0,0,0,0-31.72,8,8,0,0,1,12-10.58ZM248,128a79.9,79.9,0,0,1-20.37,53.34,8,8,0,0,1-11.92-10.67,64,64,0,0,0,0-85.33,8,8,0,1,1,11.92-10.67A79.83,79.83,0,0,1,248,128Z" />
+              </svg>
             </button>
 
             <!-- Dark/Light Mode Switcher -->
             <button
+              id="themeToggleBtn"
               onclick="toggleDarkMode()"
-              class="bg-white/90 dark:bg-stone-900/90 backdrop-blur-md border border-stone-200/80 dark:border-stone-800 shadow-sm rounded-full w-9 h-9 flex items-center justify-center text-stone-700 dark:text-stone-300 hover:scale-105 transition-transform"
+              class="bg-white/90 dark:bg-stone-900/90 backdrop-blur-md border border-stone-200/80 dark:border-stone-800 shadow-sm rounded-full w-9 h-9 flex items-center justify-center text-stone-700 dark:text-stone-300 hover:scale-105 transition-all"
               title="Toggle Theme"
             >
-              <span class="dark:hidden">🌙</span>
-              <span class="hidden dark:inline">☀️</span>
+              <svg
+                class="ph-ic dark:hidden"
+                viewBox="0 0 256 256"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path d="M233.54,142.23a8,8,0,0,0-8-2,88.08,88.08,0,0,1-109.8-109.8,8,8,0,0,0-10-10,104.84,104.84,0,0,0-52.91,37A104,104,0,0,0,136,224a103.09,103.09,0,0,0,62.52-20.88,104.84,104.84,0,0,0,37-52.91A8,8,0,0,0,233.54,142.23ZM188.9,190.34A88,88,0,0,1,65.66,67.11a89,89,0,0,1,31.4-26A106,106,0,0,0,96,56,104.11,104.11,0,0,0,200,160a106,106,0,0,0,14.92-1.06A89,89,0,0,1,188.9,190.34Z" />
+              </svg>
+              <svg
+                class="ph-ic hidden dark:block"
+                viewBox="0 0 256 256"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path d="M120,40V16a8,8,0,0,1,16,0V40a8,8,0,0,1-16,0Zm72,88a64,64,0,1,1-64-64A64.07,64.07,0,0,1,192,128Zm-16,0a48,48,0,1,0-48,48A48.05,48.05,0,0,0,176,128ZM58.34,69.66A8,8,0,0,0,69.66,58.34l-16-16A8,8,0,0,0,42.34,53.66Zm0,116.68-16,16a8,8,0,0,0,11.32,11.32l16-16a8,8,0,0,0-11.32-11.32ZM192,72a8,8,0,0,0,5.66-2.34l16-16a8,8,0,0,0-11.32-11.32l-16,16A8,8,0,0,0,192,72Zm5.66,114.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32-11.32ZM48,128a8,8,0,0,0-8-8H16a8,8,0,0,0,0,16H40A8,8,0,0,0,48,128Zm80,80a8,8,0,0,0-8,8v24a8,8,0,0,0,16,0V216A8,8,0,0,0,128,208Zm112-88H216a8,8,0,0,0,0,16h24a8,8,0,0,0,0-16Z" />
+              </svg>
             </button>
           </div>
         </div>
@@ -6661,7 +6650,9 @@
 
           <!-- Cards -->
           <div class="cs-grid">
-            <a id="firstWorkCard" href="./decision-flow.html"
+            <a
+              id="firstWorkCard"
+              href="./decision-flow.html"
               class="cs-card cs-lilac"
               data-cs-tags="enterprise ai"
             >
@@ -6716,10 +6707,7 @@
               /></span>
             </a>
 
-            <a href="./murmur.html"
-              class="cs-card cs-sky"
-              data-cs-tags="enterprise systems"
-            >
+            <a href="./murmur.html" class="cs-card cs-sky" data-cs-tags="enterprise systems">
               <div class="cs-meta">
                 <span>03</span><i></i><em class="cs-tag-purple">Enterprise</em>
               </div>
@@ -6759,7 +6747,11 @@
               /></span>
             </a>
 
-            <a href="./public-data-explorations.html" class="cs-card cs-mint" data-cs-tags="ai data">
+            <a
+              href="./public-data-explorations.html"
+              class="cs-card cs-mint"
+              data-cs-tags="ai data"
+            >
               <div class="cs-meta">
                 <span>04</span><i></i><em class="cs-tag-purple">Enterprise AI framework</em>
               </div>
@@ -6796,7 +6788,12 @@
                     alt="Aura home screen: Editorial Stories, upcoming events and bridal lehengas"
                   />
                 </div>
-                <img class="cs-bloom cs-bloom-br" src="./assets/legoDaisyPink.png" alt="" aria-hidden="true" />
+                <img
+                  class="cs-bloom cs-bloom-br"
+                  src="./assets/legoDaisyPink.png"
+                  alt=""
+                  aria-hidden="true"
+                />
               </div>
               <div class="cs-copy">
                 <h3>Aura</h3>
@@ -6813,7 +6810,12 @@
               /></span>
             </a>
 
-            <a id="sixthWorkCard" href="./boring-ui.html" class="cs-card cs-stone" data-cs-tags="enterprise ai">
+            <a
+              id="sixthWorkCard"
+              href="./boring-ui.html"
+              class="cs-card cs-stone"
+              data-cs-tags="enterprise ai"
+            >
               <div class="cs-meta">
                 <span>06</span><i></i><em class="cs-tag-ink">Visual design</em>
               </div>
@@ -6924,7 +6926,13 @@
                   alt=""
               /></span>
             </a>
-            <a href="./scavvy.html" class="cs-card cs-mint" data-cs-more hidden data-cs-tags="consumer mobile">
+            <a
+              href="./scavvy.html"
+              class="cs-card cs-mint"
+              data-cs-more
+              hidden
+              data-cs-tags="consumer mobile"
+            >
               <div class="cs-meta">
                 <span>10</span><i></i><em class="cs-tag-rose">iOS &amp; Android</em>
               </div>
@@ -7118,546 +7126,534 @@
         </svg>
       </section>
 
-<!-- ========================================================================= -->
-<!-- KIND WORDS: LINKEDIN RECOMMENDATIONS, A SLOW RIGHT-TO-LEFT CAROUSEL       -->
-<!-- Pauses on hover, on press-and-hold (touch), on keyboard focus and while   -->
-<!-- a card is expanded. Static, swipeable row for reduced motion.            -->
-<!-- ========================================================================= -->
-<section id="kind-words" class="kw-section" aria-labelledby="kwTitle">
-  <style>
-    .kw-section {
-      --kw-ink: #1c1917;
-      --kw-soft: #57534e;
-      --kw-line: rgba(28, 25, 23, 0.1);
-      --kw-card: #ffffff;
-      padding: 5rem 0 4.5rem;
-      background-color: #fbf9f7;
-      color: var(--kw-ink);
-      border-top: 1px solid #e7e5e4;
-      overflow: hidden;
-    }
-    .dark .kw-section {
-      --kw-ink: #f5f5f4;
-      --kw-soft: #a8a29e;
-      --kw-line: rgba(255, 255, 255, 0.1);
-      --kw-card: #1c1e22;
-      background-color: #141517;
-      border-top-color: #292524;
-    }
-    .kw-head {
-      max-width: 80rem;
-      margin: 0 auto 2.75rem;
-      padding: 0 1rem;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 1rem 2rem;
-    }
-    .kw-title {
-      margin: 0;
-      font-family: "Fraunces", Georgia, serif;
-      font-weight: 800;
-      font-size: clamp(2.8rem, 6vw, 4.6rem);
-      line-height: 0.9;
-      letter-spacing: -0.035em;
-      color: var(--kw-ink);
-    }
-    .kw-note {
-      margin: 0.9rem 0 0;
-      max-width: 26rem;
-      font-size: 0.9rem;
-      line-height: 1.6;
-      color: var(--kw-soft);
-    }
-    .kw-aside {
-      font-family: "Caveat", cursive;
-      font-size: 1.45rem;
-      line-height: 1.2;
-      color: var(--kw-soft);
-      transform: rotate(-2deg);
-    }
-    .kw-aside a {
-      color: inherit;
-      text-decoration: underline;
-      text-decoration-thickness: 1px;
-      text-underline-offset: 4px;
-    }
-    .kw-aside a:hover {
-      color: var(--kw-ink);
-    }
+      <!-- ========================================================================= -->
+      <!-- KIND WORDS: LINKEDIN RECOMMENDATIONS, A SLOW RIGHT-TO-LEFT CAROUSEL       -->
+      <!-- Pauses on hover, on press-and-hold (touch), on keyboard focus and while   -->
+      <!-- a card is expanded. Static, swipeable row for reduced motion.            -->
+      <!-- ========================================================================= -->
+      <section id="kind-words" class="kw-section" aria-labelledby="kwTitle">
+        <style>
+          .kw-section {
+            --kw-ink: #1c1917;
+            --kw-soft: #57534e;
+            --kw-line: rgba(28, 25, 23, 0.1);
+            --kw-card: #ffffff;
+            padding: 5rem 0 4.5rem;
+            background-color: #fbf9f7;
+            color: var(--kw-ink);
+            border-top: 1px solid #e7e5e4;
+            overflow: hidden;
+          }
+          .dark .kw-section {
+            --kw-ink: #f5f5f4;
+            --kw-soft: #a8a29e;
+            --kw-line: rgba(255, 255, 255, 0.1);
+            --kw-card: #1c1e22;
+            background-color: #141517;
+            border-top-color: #292524;
+          }
+          .kw-head {
+            max-width: 80rem;
+            margin: 0 auto 2.75rem;
+            padding: 0 1rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 1rem 2rem;
+          }
+          .kw-title {
+            margin: 0;
+            font-family: "Playfair Display", Georgia, serif;
+            font-weight: 800;
+            font-size: clamp(2.8rem, 6vw, 4.6rem);
+            line-height: 0.9;
+            letter-spacing: -0.035em;
+            color: var(--kw-ink);
+          }
+          .kw-note {
+            margin: 0.9rem 0 0;
+            max-width: 26rem;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            color: var(--kw-soft);
+          }
+          .kw-aside {
+            font-family: "Caveat", cursive;
+            font-size: 1.45rem;
+            line-height: 1.2;
+            color: var(--kw-soft);
+            transform: rotate(-2deg);
+          }
+          .kw-aside a {
+            color: inherit;
+            text-decoration: underline;
+            text-decoration-thickness: 1px;
+            text-underline-offset: 4px;
+          }
+          .kw-aside a:hover {
+            color: var(--kw-ink);
+          }
 
-    /* ---------- carousel ---------- */
-    .kw-viewport {
-      position: relative;
-      -webkit-mask-image: linear-gradient(
-        90deg,
-        transparent 0,
-        #000 6%,
-        #000 94%,
-        transparent 100%
-      );
-      mask-image: linear-gradient(
-        90deg,
-        transparent 0,
-        #000 6%,
-        #000 94%,
-        transparent 100%
-      );
-      touch-action: pan-y;
-    }
-    .kw-track {
-      display: flex;
-      width: max-content;
-      gap: 1.25rem;
-      padding: 0.75rem 0 1.25rem;
-      align-items: flex-start;
-    }
-    .kw-set {
-      display: flex;
-      gap: 1.25rem;
-      align-items: flex-start;
-    }
-    @media (prefers-reduced-motion: no-preference) {
-      .kw-track {
-        animation: kw-marquee var(--kw-duration, 90s) linear infinite;
-      }
-      .kw-viewport:hover .kw-track,
-      .kw-viewport:focus-within .kw-track,
-      .kw-viewport.is-held .kw-track,
-      .kw-viewport.is-open .kw-track {
-        animation-play-state: paused;
-      }
-    }
-    /* the second set is a copy, so moving by one set (plus one gap) loops seamlessly */
-    @keyframes kw-marquee {
-      from {
-        transform: translateX(0);
-      }
-      to {
-        transform: translateX(calc(-50% - 0.625rem));
-      }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .kw-viewport {
-        overflow-x: auto;
-        scroll-snap-type: x mandatory;
-        -webkit-mask-image: none;
-        mask-image: none;
-        touch-action: auto;
-      }
-      .kw-track {
-        padding-left: 1rem;
-        padding-right: 1rem;
-      }
-      .kw-set[aria-hidden="true"] {
-        display: none;
-      }
-      .kw-card {
-        scroll-snap-align: start;
-      }
-    }
+          /* ---------- carousel ---------- */
+          .kw-viewport {
+            position: relative;
+            -webkit-mask-image: linear-gradient(
+              90deg,
+              transparent 0,
+              #000 6%,
+              #000 94%,
+              transparent 100%
+            );
+            mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+            touch-action: pan-y;
+          }
+          .kw-track {
+            display: flex;
+            width: max-content;
+            gap: 1.25rem;
+            padding: 0.75rem 0 1.25rem;
+            align-items: flex-start;
+          }
+          .kw-set {
+            display: flex;
+            gap: 1.25rem;
+            align-items: flex-start;
+          }
+          @media (prefers-reduced-motion: no-preference) {
+            .kw-track {
+              animation: kw-marquee var(--kw-duration, 90s) linear infinite;
+            }
+            .kw-viewport:hover .kw-track,
+            .kw-viewport:focus-within .kw-track,
+            .kw-viewport.is-held .kw-track,
+            .kw-viewport.is-open .kw-track {
+              animation-play-state: paused;
+            }
+          }
+          /* the second set is a copy, so moving by one set (plus one gap) loops seamlessly */
+          @keyframes kw-marquee {
+            from {
+              transform: translateX(0);
+            }
+            to {
+              transform: translateX(calc(-50% - 0.625rem));
+            }
+          }
+          @media (prefers-reduced-motion: reduce) {
+            .kw-viewport {
+              overflow-x: auto;
+              scroll-snap-type: x mandatory;
+              -webkit-mask-image: none;
+              mask-image: none;
+              touch-action: auto;
+            }
+            .kw-track {
+              padding-left: 1rem;
+              padding-right: 1rem;
+            }
+            .kw-set[aria-hidden="true"] {
+              display: none;
+            }
+            .kw-card {
+              scroll-snap-align: start;
+            }
+          }
 
-    /* ---------- card ---------- */
-    .kw-card {
-      position: relative;
-      width: min(25rem, 82vw);
-      height: 26rem; /* every testimonial card is the same height */
-      flex: none;
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-      padding: 1.6rem 1.6rem 1.4rem;
-      border-radius: 1.4rem;
-      background: var(--kw-card);
-      border: 1px solid var(--kw-line);
-      box-shadow:
-        0 1px 0 rgba(28, 25, 23, 0.04),
-        0 10px 24px -14px rgba(28, 25, 23, 0.18);
-      transition:
-        transform 0.25s ease,
-        box-shadow 0.25s ease;
-    }
-    .kw-card:hover {
-      transform: translateY(-4px);
-      box-shadow:
-        0 1px 0 rgba(28, 25, 23, 0.04),
-        0 18px 32px -16px rgba(28, 25, 23, 0.26);
-    }
-    .kw-card::before {
-      /* big soft quote mark in the card's tint */
-      content: "\201C";
-      position: absolute;
-      top: 0.2rem;
-      right: 1.1rem;
-      font-family: "Fraunces", Georgia, serif;
-      font-size: 5.5rem;
-      line-height: 1;
-      color: var(--kw-tint);
-      pointer-events: none;
-    }
-    .kw-pull {
-      margin: 0;
-      padding-right: 2.6rem;
-      font-family: "Caveat", cursive;
-      font-weight: 600;
-      font-size: 1.65rem;
-      line-height: 1.15;
-      color: var(--kw-ink);
-    }
-    .kw-pull mark {
-      background: linear-gradient(transparent 58%, var(--kw-tint) 58%);
-      color: inherit;
-      padding: 0 0.1em;
-    }
-    .kw-body {
-      flex: 1 1 auto;
-      min-height: 0; /* takes whatever height is left in the card */
-      margin: 0;
-      font-size: 0.9rem;
-      line-height: 1.65;
-      color: var(--kw-soft);
-      white-space: pre-line;
-      overflow: hidden;
-      -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent);
-      mask-image: linear-gradient(180deg, #000 72%, transparent);
-    }
-    .kw-body.fits {
-      -webkit-mask-image: none;
-      mask-image: none;
-    }
-    /* opened: the text scrolls inside the card, so the card keeps its height */
-    .kw-card.is-open .kw-body {
-      overflow-y: auto;
-      overscroll-behavior: contain;
-      padding-right: 0.4rem;
-      -webkit-mask-image: none;
-      mask-image: none;
-    }
-    .kw-pull,
-    .kw-who,
-    .kw-more {
-      flex: none;
-    }
-    .kw-more {
-      align-self: flex-start;
-      margin-top: -0.4rem;
-      padding: 0;
-      border: 0;
-      background: none;
+          /* ---------- card ---------- */
+          .kw-card {
+            position: relative;
+            width: min(25rem, 82vw);
+            height: 26rem; /* every testimonial card is the same height */
+            flex: none;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            padding: 1.6rem 1.6rem 1.4rem;
+            border-radius: 1.4rem;
+            background: var(--kw-card);
+            border: 1px solid var(--kw-line);
+            box-shadow:
+              0 1px 0 rgba(28, 25, 23, 0.04),
+              0 10px 24px -14px rgba(28, 25, 23, 0.18);
+            transition:
+              transform 0.25s ease,
+              box-shadow 0.25s ease;
+          }
+          .kw-card:hover {
+            transform: translateY(-4px);
+            box-shadow:
+              0 1px 0 rgba(28, 25, 23, 0.04),
+              0 18px 32px -16px rgba(28, 25, 23, 0.26);
+          }
+          .kw-card::before {
+            /* big soft quote mark in the card's tint */
+            content: "\201C";
+            position: absolute;
+            top: 0.2rem;
+            right: 1.1rem;
+            font-family: "Playfair Display", Georgia, serif;
+            font-size: 5.5rem;
+            line-height: 1;
+            color: var(--kw-tint);
+            pointer-events: none;
+          }
+          .kw-pull {
+            margin: 0;
+            padding-right: 2.6rem;
+            font-family: "Caveat", cursive;
+            font-weight: 600;
+            font-size: 1.65rem;
+            line-height: 1.15;
+            color: var(--kw-ink);
+          }
+          .kw-pull mark {
+            background: linear-gradient(transparent 58%, var(--kw-tint) 58%);
+            color: inherit;
+            padding: 0 0.1em;
+          }
+          .kw-body {
+            flex: 1 1 auto;
+            min-height: 0; /* takes whatever height is left in the card */
+            margin: 0;
+            font-size: 0.9rem;
+            line-height: 1.65;
+            color: var(--kw-soft);
+            white-space: pre-line;
+            overflow: hidden;
+            -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent);
+            mask-image: linear-gradient(180deg, #000 72%, transparent);
+          }
+          .kw-body.fits {
+            -webkit-mask-image: none;
+            mask-image: none;
+          }
+          /* opened: the text scrolls inside the card, so the card keeps its height */
+          .kw-card.is-open .kw-body {
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            padding-right: 0.4rem;
+            -webkit-mask-image: none;
+            mask-image: none;
+          }
+          .kw-pull,
+          .kw-who,
+          .kw-more {
+            flex: none;
+          }
+          .kw-more {
+            align-self: flex-start;
+            margin-top: -0.4rem;
+            padding: 0;
+            border: 0;
+            background: none;
             font-family: inherit;
             font-size: 0.8rem;
             font-weight: 600;
             line-height: 1.4;
-      letter-spacing: 0.04em;
-      color: var(--kw-ink);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-      cursor: pointer;
-    }
-    .kw-who {
-      display: flex;
-      align-items: center;
-      gap: 0.8rem;
-      margin-top: auto;
-      padding-top: 1rem;
-      border-top: 1px dashed var(--kw-line);
-    }
-    .kw-avatar {
-      width: 2.6rem;
-      height: 2.6rem;
-      flex: none;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      font:
-        700 0.85rem/1 "Fraunces",
-        Georgia,
-        serif;
-      color: var(--kw-ink);
-      background: var(--kw-tint);
-    }
-    .dark .kw-avatar {
-      color: #1c1917;
-    }
-    .kw-name {
-      margin: 0;
-      font-weight: 700;
-      font-size: 0.95rem;
-      line-height: 1.3;
-      color: var(--kw-ink);
-    }
-    .kw-role {
-      margin: 0.1rem 0 0;
-      font-size: 0.78rem;
-      line-height: 1.4;
-      color: var(--kw-soft);
-    }
-    .kw-tie {
-      margin: 0.2rem 0 0;
-      font-family: "Caveat", cursive;
-      font-size: 1.05rem;
-      line-height: 1.2;
-      color: var(--kw-soft);
-    }
-    .kw-hint {
-      max-width: 80rem;
-      margin: 0.5rem auto 0;
-      padding: 0 1rem;
-      font-size: 0.75rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--kw-soft);
-      opacity: 0.8;
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .kw-hint-motion {
-        display: none;
-      }
-    }
-    @media (max-width: 640px) {
-      .kw-section {
-        padding: 3.5rem 0 3rem;
-      }
-      .kw-head {
-        margin-bottom: 1.75rem;
-      }
-      .kw-pull {
-        font-size: 1.45rem;
-      }
-        .kw-card {
-          height: 28rem;
-        }
-    }
-  </style>
+            letter-spacing: 0.04em;
+            color: var(--kw-ink);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            cursor: pointer;
+          }
+          .kw-who {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-top: auto;
+            padding-top: 1rem;
+            border-top: 1px dashed var(--kw-line);
+          }
+          .kw-avatar {
+            width: 2.6rem;
+            height: 2.6rem;
+            flex: none;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            font:
+              700 0.85rem/1 "Playfair Display",
+              Georgia,
+              serif;
+            color: var(--kw-ink);
+            background: var(--kw-tint);
+          }
+          .dark .kw-avatar {
+            color: #1c1917;
+          }
+          .kw-name {
+            margin: 0;
+            font-weight: 700;
+            font-size: 0.95rem;
+            line-height: 1.3;
+            color: var(--kw-ink);
+          }
+          .kw-role {
+            margin: 0.1rem 0 0;
+            font-size: 0.78rem;
+            line-height: 1.4;
+            color: var(--kw-soft);
+          }
+          .kw-tie {
+            margin: 0.2rem 0 0;
+            font-family: "Caveat", cursive;
+            font-size: 1.05rem;
+            line-height: 1.2;
+            color: var(--kw-soft);
+          }
+          .kw-hint {
+            max-width: 80rem;
+            margin: 0.5rem auto 0;
+            padding: 0 1rem;
+            font-size: 0.75rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--kw-soft);
+            opacity: 0.8;
+          }
+          @media (prefers-reduced-motion: reduce) {
+            .kw-hint-motion {
+              display: none;
+            }
+          }
+          @media (max-width: 640px) {
+            .kw-section {
+              padding: 3.5rem 0 3rem;
+            }
+            .kw-head {
+              margin-bottom: 1.75rem;
+            }
+            .kw-pull {
+              font-size: 1.45rem;
+            }
+            .kw-card {
+              height: 28rem;
+            }
+          }
+        </style>
 
-  <div class="kw-head">
-    <div>
-      <h2 class="kw-title" id="kwTitle">Kind Words</h2>
-      <p class="kw-note">
-        Recommendations from the people I’ve designed, built and grown
-        alongside.
-      </p>
-    </div>
-    <p class="kw-aside">
-      straight from
-      <a
-        href="https://www.linkedin.com/in/preeti-soreng-229a4a10a/details/recommendations/"
-        target="_blank"
-        rel="noopener"
-        >LinkedIn ↗</a
-      >
-    </p>
-  </div>
+        <div class="kw-head">
+          <div>
+            <h2 class="kw-title" id="kwTitle">Kind Words</h2>
+            <p class="kw-note">
+              Recommendations from the people I’ve designed, built and grown alongside.
+            </p>
+          </div>
+          <p class="kw-aside">
+            straight from
+            <a
+              href="https://www.linkedin.com/in/preeti-soreng-229a4a10a/details/recommendations/"
+              target="_blank"
+              rel="noopener"
+              >LinkedIn ↗</a
+            >
+          </p>
+        </div>
 
-  <div
-    class="kw-viewport"
-    id="kwViewport"
-    role="region"
-    aria-roledescription="carousel"
-    aria-label="Recommendations"
-  >
-    <div class="kw-track" id="kwTrack"></div>
-  </div>
-  <p class="kw-hint">
-    <span class="kw-hint-motion"
-      >Hover, or press and hold, to pause and read · </span
-    >“Read more” opens the full note
-  </p>
+        <div
+          class="kw-viewport"
+          id="kwViewport"
+          role="region"
+          aria-roledescription="carousel"
+          aria-label="Recommendations"
+        >
+          <div class="kw-track" id="kwTrack"></div>
+        </div>
+        <p class="kw-hint">
+          <span class="kw-hint-motion">Hover, or press and hold, to pause and read · </span>“Read
+          more” opens the full note
+        </p>
 
-  <script>
-    (function () {
-      /* Recommendations received on LinkedIn, copied as written. `pull` is a verbatim excerpt from the same text. */
-      var KW = [
-        {
-          name: "Shridhar Guntury",
-          role: "CTO @ TheMathCompany",
-          tie: "Worked on the same team · Nov 2026",
-          tint: "#f6dcc4",
-          pull: "She brings a sense of <mark>creativity, and clean thinking</mark> to the table",
-          body: "I have worked with Preeti both directly and indirectly. She brings a sense of creativity, and clean thinking to the table when it comes to design, user interactions and user intent. I have seen her perform tasks which are heavy in graphics as well as design thinking really well. She was instrumental in rebranding and re-designing of our platform through multiple years (brand refresh, new features, new vision etc..). The best quality is like her willingness to work through ambiguity and put options/ideas in front of stakeholder, leaders and users - this makes giving feedback easy and keeps things objective.",
-        },
-        {
-          name: "Subhasis Debsharma",
-          role: "Platform Architect",
-          tie: "Worked on the same team · Nov 2026",
-          tint: "#d9dcf7",
-          pull: "One of the <mark>best designers</mark> I’ve collaborated with",
-          body: "I had the pleasure of working with Preeti for around five years at MathCo, and she is one of the best designers I’ve collaborated with.\n\nWe worked closely on building the NucliOS platform and a number of other AI capabilities. Preeti consistently brought a practical point of view to every problem. She grounds ideas in what will actually work for users and the business, which made our brainstorming sessions both productive and genuinely enjoyable.\n\nWhat stands out most is her ability to quickly land on a design that works for all stakeholders. With so many perspectives in the room, she balances them with ease and gets everyone aligned without losing design quality or momentum.\n\nPreeti would be a tremendous asset to any team, and I’d happily work with her again.",
-        },
-        {
-          name: "Keerthi Vasan",
-          role: "Product and Design",
-          tie: "Reported to Preeti directly · Aug 2026",
-          tint: "#cdebd8",
-          pull: "She orchestrated the work behind <mark>MathCo’s first design system</mark>",
-          body: "I worked with Preeti for a year at MathCo, and one thing that always stood out was how good she was at tackling problems without a clear answer yet. When things were messy, or the team wasn’t even sure what the real problem was, she had a way of breaking things down and getting everyone moving.\nShe also knows her craft really well. She orchestrated the work behind MathCo’s first design system and played a big role in bringing a very complex platform together.\nPreeti is approachable, thoughtful, and not afraid to speak up when something doesn’t feel right, especially when it comes to users. She’ll often be the one to say what everyone else is thinking but hasn’t said yet.",
-        },
-        {
-          name: "Shreyas Sutar",
-          role: "Senior Associate Product Designer at MathCo",
-          tie: "Reported to Preeti directly · Aug 2026",
-          tint: "#f8d7df",
-          pull: "I got incredibly lucky with who <mark>my first manager</mark> turned out to be",
-          body: "I had the opportunity to be managed by Preeti for two years, right from when I joined MathCo straight out of college. Being part of a design team within R&D comes with its own challenges, and she advocated for us, and for design, through and through.\n\nWhat stood out most was the trust she placed in me early on. Despite being fresh out of college with no real world experience, she handed me ownership of a genuinely complex project, gave me the freedom to conduct research and ideation early on, bought us the time we needed, and stood up for the team wherever necessary. That's a rare quality in a manager, knowing when to step back and let someone grow into a project rather than holding on too tight.\n\nOne thing I picked up from her that I still apply every day is communicating design decisions with empathy, understanding who you're talking to and framing your reasoning accordingly. It's a small shift that goes a long way in bringing people along with your decisions.\n\nTwo years in, she has shaped how I think about ownership in my projects and how I communicate as a designer. I got incredibly lucky with who my first manager turned out to be, and I'd recommend her to any team without hesitation.",
-        },
-        {
-          name: "Aditi Rastogi",
-          role: "Product Designer, AI-driven products",
-          tie: "Reported to Preeti directly · Aug 2026",
-          tint: "#fbe7a8",
-          pull: "Team members feel <mark>heard, supported,</mark> and encouraged",
-          body: "Working with Preeti Soreng was a wonderful learning experience. What stands out most is that she creates an environment where team members feel heard, supported, and encouraged to have open discussions, guiding the team toward the best outcomes. Her strong problem solving approach, clear communication, and people first leadership make her an exceptional manager. I’m grateful for the opportunity to learn from her and would highly recommend her as a leader and mentor.",
-        },
-        {
-          name: "Srini Narendran",
-          role: "UI & UX Designer",
-          tie: "Reported to Preeti directly · Oct 2024",
-          tint: "#d3e6f5",
-          pull: "Someone who <mark>leads by example</mark>",
-          body: "I feel incredibly fortunate to have worked under Preeti Soreng during a summer internship, whose guidance and leadership have been pivotal in my personal and professional growth as a designer. Her ability to challenge and support me has made a big impact on my learning journey. Preeti not only provided me with valuable insights and opportunities but also motivated me in a manner to encourage & increase collaboration, creativity, and communication. Her mentorship has not only enhanced my skills but also boosted my confidence, helping me grow to be more capable professionally. I am truly grateful for the experience of working with someone who leads by example and invests her time in the development of their team’s work.",
-        },
-        {
-          name: "Yashwanth Maheshwaram",
-          role: "Product Leader, AI Platforms",
-          tie: "Managed Preeti directly · Apr 2020",
-          tint: "#e6d9f3",
-          pull: "Very detail oriented, <mark>profound with her research</mark> and approach",
-          body: "Preeti is a very detail oriented professional who is profound with her research and approach. This, I believe is very critical for any designer to approach problem and offer design solution. She has played a great role in understanding the customer and various stakeholder expectations clearly, applied various methods in designing great consumer experiences. She's curious and likes learning new things. She'd be a good addition to any team.",
-        },
-      ];
+        <script>
+          (function () {
+            /* Recommendations received on LinkedIn, copied as written. `pull` is a verbatim excerpt from the same text. */
+            var KW = [
+              {
+                name: "Shridhar Guntury",
+                role: "CTO @ TheMathCompany",
+                tie: "Worked on the same team · Nov 2026",
+                tint: "#f6dcc4",
+                pull: "She brings a sense of <mark>creativity, and clean thinking</mark> to the table",
+                body: "I have worked with Preeti both directly and indirectly. She brings a sense of creativity, and clean thinking to the table when it comes to design, user interactions and user intent. I have seen her perform tasks which are heavy in graphics as well as design thinking really well. She was instrumental in rebranding and re-designing of our platform through multiple years (brand refresh, new features, new vision etc..). The best quality is like her willingness to work through ambiguity and put options/ideas in front of stakeholder, leaders and users - this makes giving feedback easy and keeps things objective.",
+              },
+              {
+                name: "Subhasis Debsharma",
+                role: "Platform Architect",
+                tie: "Worked on the same team · Nov 2026",
+                tint: "#d9dcf7",
+                pull: "One of the <mark>best designers</mark> I’ve collaborated with",
+                body: "I had the pleasure of working with Preeti for around five years at MathCo, and she is one of the best designers I’ve collaborated with.\n\nWe worked closely on building the NucliOS platform and a number of other AI capabilities. Preeti consistently brought a practical point of view to every problem. She grounds ideas in what will actually work for users and the business, which made our brainstorming sessions both productive and genuinely enjoyable.\n\nWhat stands out most is her ability to quickly land on a design that works for all stakeholders. With so many perspectives in the room, she balances them with ease and gets everyone aligned without losing design quality or momentum.\n\nPreeti would be a tremendous asset to any team, and I’d happily work with her again.",
+              },
+              {
+                name: "Keerthi Vasan",
+                role: "Product and Design",
+                tie: "Reported to Preeti directly · Aug 2026",
+                tint: "#cdebd8",
+                pull: "She orchestrated the work behind <mark>MathCo’s first design system</mark>",
+                body: "I worked with Preeti for a year at MathCo, and one thing that always stood out was how good she was at tackling problems without a clear answer yet. When things were messy, or the team wasn’t even sure what the real problem was, she had a way of breaking things down and getting everyone moving.\nShe also knows her craft really well. She orchestrated the work behind MathCo’s first design system and played a big role in bringing a very complex platform together.\nPreeti is approachable, thoughtful, and not afraid to speak up when something doesn’t feel right, especially when it comes to users. She’ll often be the one to say what everyone else is thinking but hasn’t said yet.",
+              },
+              {
+                name: "Shreyas Sutar",
+                role: "Senior Associate Product Designer at MathCo",
+                tie: "Reported to Preeti directly · Aug 2026",
+                tint: "#f8d7df",
+                pull: "I got incredibly lucky with who <mark>my first manager</mark> turned out to be",
+                body: "I had the opportunity to be managed by Preeti for two years, right from when I joined MathCo straight out of college. Being part of a design team within R&D comes with its own challenges, and she advocated for us, and for design, through and through.\n\nWhat stood out most was the trust she placed in me early on. Despite being fresh out of college with no real world experience, she handed me ownership of a genuinely complex project, gave me the freedom to conduct research and ideation early on, bought us the time we needed, and stood up for the team wherever necessary. That's a rare quality in a manager, knowing when to step back and let someone grow into a project rather than holding on too tight.\n\nOne thing I picked up from her that I still apply every day is communicating design decisions with empathy, understanding who you're talking to and framing your reasoning accordingly. It's a small shift that goes a long way in bringing people along with your decisions.\n\nTwo years in, she has shaped how I think about ownership in my projects and how I communicate as a designer. I got incredibly lucky with who my first manager turned out to be, and I'd recommend her to any team without hesitation.",
+              },
+              {
+                name: "Aditi Rastogi",
+                role: "Product Designer, AI-driven products",
+                tie: "Reported to Preeti directly · Aug 2026",
+                tint: "#fbe7a8",
+                pull: "Team members feel <mark>heard, supported,</mark> and encouraged",
+                body: "Working with Preeti Soreng was a wonderful learning experience. What stands out most is that she creates an environment where team members feel heard, supported, and encouraged to have open discussions, guiding the team toward the best outcomes. Her strong problem solving approach, clear communication, and people first leadership make her an exceptional manager. I’m grateful for the opportunity to learn from her and would highly recommend her as a leader and mentor.",
+              },
+              {
+                name: "Srini Narendran",
+                role: "UI & UX Designer",
+                tie: "Reported to Preeti directly · Oct 2024",
+                tint: "#d3e6f5",
+                pull: "Someone who <mark>leads by example</mark>",
+                body: "I feel incredibly fortunate to have worked under Preeti Soreng during a summer internship, whose guidance and leadership have been pivotal in my personal and professional growth as a designer. Her ability to challenge and support me has made a big impact on my learning journey. Preeti not only provided me with valuable insights and opportunities but also motivated me in a manner to encourage & increase collaboration, creativity, and communication. Her mentorship has not only enhanced my skills but also boosted my confidence, helping me grow to be more capable professionally. I am truly grateful for the experience of working with someone who leads by example and invests her time in the development of their team’s work.",
+              },
+              {
+                name: "Yashwanth Maheshwaram",
+                role: "Product Leader, AI Platforms",
+                tie: "Managed Preeti directly · Apr 2020",
+                tint: "#e6d9f3",
+                pull: "Very detail oriented, <mark>profound with her research</mark> and approach",
+                body: "Preeti is a very detail oriented professional who is profound with her research and approach. This, I believe is very critical for any designer to approach problem and offer design solution. She has played a great role in understanding the customer and various stakeholder expectations clearly, applied various methods in designing great consumer experiences. She's curious and likes learning new things. She'd be a good addition to any team.",
+              },
+            ];
 
-      var track = document.getElementById("kwTrack");
-      var viewport = document.getElementById("kwViewport");
-      if (!track || !viewport) return;
+            var track = document.getElementById("kwTrack");
+            var viewport = document.getElementById("kwViewport");
+            if (!track || !viewport) return;
 
-      function esc(s) {
-        return String(s).replace(/[&<>"]/g, function (c) {
-          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
-        });
-      }
-      function initials(n) {
-        return n
-          .split(/\s+/)
-          .map(function (w) {
-            return w.charAt(0);
-          })
-          .slice(0, 2)
-          .join("")
-          .toUpperCase();
-      }
-      /* pull quotes carry a <mark> we wrote ourselves; everything else is escaped */
-      function pull(s) {
-        return esc(s)
-          .replace(/&lt;mark&gt;/g, "<mark>")
-          .replace(/&lt;\/mark&gt;/g, "</mark>");
-      }
-      function card(t, i, copy) {
-        var id = (copy ? "kwc" : "kw") + i;
-        return (
-          '<article class="kw-card" style="--kw-tint:' +
-          t.tint +
-          '">' +
-          '<p class="kw-pull">' +
-          pull(t.pull) +
-          "</p>" +
-          '<p class="kw-body" id="' +
-          id +
-          '">' +
-          esc(t.body) +
-          "</p>" +
-          '<button type="button" class="kw-more" aria-expanded="false" aria-controls="' +
-          id +
-          '"' +
-          (copy ? ' tabindex="-1"' : "") +
-          ">Read more</button>" +
-          '<div class="kw-who"><span class="kw-avatar" aria-hidden="true">' +
-          initials(t.name) +
-          "</span>" +
-          '<div><p class="kw-name">' +
-          esc(t.name) +
-          '</p><p class="kw-role">' +
-          esc(t.role) +
-          '</p><p class="kw-tie">' +
-          esc(t.tie) +
-          "</p></div></div>" +
-          "</article>"
-        );
-      }
-      var set = KW.map(function (t, i) {
-        return card(t, i, false);
-      }).join("");
-      var copy = KW.map(function (t, i) {
-        return card(t, i, true);
-      }).join("");
-      /* second set is a visual copy for the seamless loop, hidden from assistive tech */
-      track.innerHTML =
-        '<div class="kw-set">' +
-        set +
-        '</div><div class="kw-set" aria-hidden="true" inert>' +
-        copy +
-        "</div>";
+            function esc(s) {
+              return String(s).replace(/[&<>"]/g, function (c) {
+                return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+              });
+            }
+            function initials(n) {
+              return n
+                .split(/\s+/)
+                .map(function (w) {
+                  return w.charAt(0);
+                })
+                .slice(0, 2)
+                .join("")
+                .toUpperCase();
+            }
+            /* pull quotes carry a <mark> we wrote ourselves; everything else is escaped */
+            function pull(s) {
+              return esc(s)
+                .replace(/&lt;mark&gt;/g, "<mark>")
+                .replace(/&lt;\/mark&gt;/g, "</mark>");
+            }
+            function card(t, i, copy) {
+              var id = (copy ? "kwc" : "kw") + i;
+              return (
+                '<article class="kw-card" style="--kw-tint:' +
+                t.tint +
+                '">' +
+                '<p class="kw-pull">' +
+                pull(t.pull) +
+                "</p>" +
+                '<p class="kw-body" id="' +
+                id +
+                '">' +
+                esc(t.body) +
+                "</p>" +
+                '<button type="button" class="kw-more" aria-expanded="false" aria-controls="' +
+                id +
+                '"' +
+                (copy ? ' tabindex="-1"' : "") +
+                ">Read more</button>" +
+                '<div class="kw-who"><span class="kw-avatar" aria-hidden="true">' +
+                initials(t.name) +
+                "</span>" +
+                '<div><p class="kw-name">' +
+                esc(t.name) +
+                '</p><p class="kw-role">' +
+                esc(t.role) +
+                '</p><p class="kw-tie">' +
+                esc(t.tie) +
+                "</p></div></div>" +
+                "</article>"
+              );
+            }
+            var set = KW.map(function (t, i) {
+              return card(t, i, false);
+            }).join("");
+            var copy = KW.map(function (t, i) {
+              return card(t, i, true);
+            }).join("");
+            /* second set is a visual copy for the seamless loop, hidden from assistive tech */
+            track.innerHTML =
+              '<div class="kw-set">' +
+              set +
+              '</div><div class="kw-set" aria-hidden="true" inert>' +
+              copy +
+              "</div>";
 
-      /* a slow, steady pace: roughly 12 seconds per card */
-      track.style.setProperty("--kw-duration", KW.length * 12 + "s");
+            /* a slow, steady pace: roughly 12 seconds per card */
+            track.style.setProperty("--kw-duration", KW.length * 12 + "s");
 
-      /* hide "Read more" on cards whose text already fits */
-      function syncMore() {
-        track.querySelectorAll(".kw-card").forEach(function (c) {
-          if (c.classList.contains("is-open")) return;
-          var b = c.querySelector(".kw-body");
-          var fits = b.scrollHeight <= b.clientHeight + 2;
-          c.querySelector(".kw-more").hidden = fits;
-          b.classList.toggle("fits", fits);
-        });
-      }
-      syncMore();
-      if (document.fonts && document.fonts.ready)
-        document.fonts.ready.then(syncMore);
-      window.addEventListener("resize", syncMore);
+            /* hide "Read more" on cards whose text already fits */
+            function syncMore() {
+              track.querySelectorAll(".kw-card").forEach(function (c) {
+                if (c.classList.contains("is-open")) return;
+                var b = c.querySelector(".kw-body");
+                var fits = b.scrollHeight <= b.clientHeight + 2;
+                c.querySelector(".kw-more").hidden = fits;
+                b.classList.toggle("fits", fits);
+              });
+            }
+            syncMore();
+            if (document.fonts && document.fonts.ready) document.fonts.ready.then(syncMore);
+            window.addEventListener("resize", syncMore);
 
-      /* expand / collapse; the carousel stays paused while any card is open */
-      track.addEventListener("click", function (e) {
-        var btn = e.target.closest(".kw-more");
-        if (!btn) return;
-        var c = btn.closest(".kw-card");
-        var open = !c.classList.contains("is-open");
-        c.classList.toggle("is-open", open);
-        btn.setAttribute("aria-expanded", open ? "true" : "false");
-        btn.textContent = open ? "Show less" : "Read more";
-        viewport.classList.toggle(
-          "is-open",
-          !!track.querySelector(".kw-card.is-open"),
-        );
-      });
+            /* expand / collapse; the carousel stays paused while any card is open */
+            track.addEventListener("click", function (e) {
+              var btn = e.target.closest(".kw-more");
+              if (!btn) return;
+              var c = btn.closest(".kw-card");
+              var open = !c.classList.contains("is-open");
+              c.classList.toggle("is-open", open);
+              btn.setAttribute("aria-expanded", open ? "true" : "false");
+              btn.textContent = open ? "Show less" : "Read more";
+              viewport.classList.toggle("is-open", !!track.querySelector(".kw-card.is-open"));
+            });
 
-      /* touch: press and hold pauses; letting go resumes after a short beat */
-      var resumeTimer;
-      function hold() {
-        clearTimeout(resumeTimer);
-        viewport.classList.add("is-held");
-      }
-      function release() {
-        clearTimeout(resumeTimer);
-        resumeTimer = setTimeout(function () {
-          viewport.classList.remove("is-held");
-        }, 1200);
-      }
-      viewport.addEventListener("pointerdown", function (e) {
-        if (e.pointerType !== "mouse") hold();
-      });
-      ["pointerup", "pointercancel", "pointerleave"].forEach(function (ev) {
-        viewport.addEventListener(ev, function (e) {
-          if (e.pointerType !== "mouse") release();
-        });
-      });
-      /* stop the long-press context menu / text callout from interrupting the hold */
-      viewport.addEventListener("contextmenu", function (e) {
-        if (viewport.classList.contains("is-held")) e.preventDefault();
-      });
-    })();
-  </script>
-</section>
+            /* touch: press and hold pauses; letting go resumes after a short beat */
+            var resumeTimer;
+            function hold() {
+              clearTimeout(resumeTimer);
+              viewport.classList.add("is-held");
+            }
+            function release() {
+              clearTimeout(resumeTimer);
+              resumeTimer = setTimeout(function () {
+                viewport.classList.remove("is-held");
+              }, 1200);
+            }
+            viewport.addEventListener("pointerdown", function (e) {
+              if (e.pointerType !== "mouse") hold();
+            });
+            ["pointerup", "pointercancel", "pointerleave"].forEach(function (ev) {
+              viewport.addEventListener(ev, function (e) {
+                if (e.pointerType !== "mouse") release();
+              });
+            });
+            /* stop the long-press context menu / text callout from interrupting the hold */
+            viewport.addEventListener("contextmenu", function (e) {
+              if (viewport.classList.contains("is-held")) e.preventDefault();
+            });
+          })();
+        </script>
+      </section>
 
       <!-- ========================================================================= -->
       <!-- CAREER TIMELINE & RECOGNITION (Storytelling & Evolution) -->
@@ -9502,7 +9498,7 @@
                 x="60"
                 y="14"
                 fill="#a0a0a0"
-                font-family="'Roboto', 'Helvetica Neue', Arial, sans-serif"
+                font-family="'Inter', 'Helvetica Neue', Arial, sans-serif"
                 font-size="7"
                 font-weight="600"
                 letter-spacing="0.1em"
@@ -9535,7 +9531,7 @@
                 x="50"
                 y="13"
                 fill="#a0a0a0"
-                font-family="'Roboto', 'Helvetica Neue', Arial, sans-serif"
+                font-family="'Inter', 'Helvetica Neue', Arial, sans-serif"
                 font-size="6.5"
                 font-weight="600"
                 letter-spacing="0.1em"
@@ -9567,7 +9563,7 @@
                 x="45"
                 y="13"
                 fill="#a0a0a0"
-                font-family="'Roboto', 'Helvetica Neue', Arial, sans-serif"
+                font-family="'Inter', 'Helvetica Neue', Arial, sans-serif"
                 font-size="6.5"
                 font-weight="600"
                 letter-spacing="0.1em"
@@ -10788,7 +10784,7 @@
 
         // Update Top Nav Button
         if (icon) {
-          icon.textContent = soundEnabled ? "🔊" : "🔇";
+          /* icon swap is CSS: #soundToggleBtn.is-on */
         }
         const soundBtn = document.getElementById("soundToggleBtn");
         if (soundBtn) soundBtn.classList.toggle("is-on", soundEnabled);
@@ -13325,7 +13321,7 @@
             ),
             line(
               s.title || "",
-              'font:400 clamp(2.4rem,6vw,5rem)/1.05 Georgia,"Times New Roman",serif;letter-spacing:-.015em;'
+              'font:400 clamp(2.4rem,6vw,5rem)/1.05 "Playfair Display",Georgia,serif;letter-spacing:-.015em;'
             ),
           ];
           lines.forEach(function (l) {
@@ -14052,17 +14048,5 @@
       })();
     </script>
     <!-- firefly-turn:end -->
-    <script>
-      /* Designer / Artist label: roll it over the moment it's chosen (the
-         page transition then takes over). */
-      (function () {
-        var roll = document.getElementById("profileSwitch");
-        if (!roll) return;
-        function go() { roll.classList.add("is-rolling"); }
-        roll.addEventListener("pointerdown", go);
-        roll.addEventListener("keydown", function (e) { if (e.key === "Enter") go(); });
-        window.addEventListener("pageshow", function (e) { if (e.persisted) roll.classList.remove("is-rolling"); });
-      })();
-    </script>
   </body>
 </html>
