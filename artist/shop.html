@@ -377,8 +377,10 @@
       .tile { display: block; aspect-ratio: 4 / 5; background: #f3f3f1; overflow: hidden; }
       .tile img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
       .tile.pr { display: flex; align-items: center; justify-content: center; }
-      .mat { display: block; background: #fff; padding: 6%; box-shadow: 0 1px 0 rgba(0,0,0,.05), 3px 8px 18px rgba(30, 30, 30, 0.14); }
-      .tile.pr .mat { width: 58%; }
+      /* prints: the illustration alone on the grey, no white mat around it */
+      .mat { display: block; }
+      .mat img { display: block; }  /* cleaned artwork, ink straight on the grey */
+      .tile.pr .mat { width: 64%; }
       .tile.pr .mat img { height: auto; }
       @media (hover: hover) { .card:hover .tile img { transform: scale(1.03); } }
       @media (prefers-reduced-motion: reduce) { .tile img { transition: none; } .card:hover .tile img { transform: none; } }
@@ -416,7 +418,7 @@
       }
       .slide img { width: 100%; height: 100%; object-fit: cover; }
       .slide.fit img { object-fit: contain; }
-      .slide .mat { width: 58%; }
+      .slide .mat { width: 62%; }
       .slide .mat img { height: auto; }
       .car-btn {
         position: absolute; top: 50%; transform: translateY(-50%);
@@ -947,6 +949,9 @@
       const PRINT_PRICE = { A5: null, A4: null, A3: null, A2: null };
 
       const NB = "img/shop/notebooks/";
+      // Bump this whenever the notebook photos are re-rendered, so browsers
+      // fetch the new files instead of showing copies they saved earlier.
+      const IMG_V = "?v=20261228c";
       const NOTEBOOKS = [
         {
           id: "nb-levithans-a5",
@@ -1036,6 +1041,7 @@
         kind: "notebook",
         price: NB_PRICE[p.fmt],
         dir: p.img.replace(/front\.jpg$/, ""),
+        img: p.img + IMG_V,
       }));
       // Every notebook has these four photos in its folder.
       const NB_VIEWS = [
@@ -1079,7 +1085,7 @@
         ref: "IMG_" + n,
         spec: "Art print on paper",
         sizes: sizes.split(" "),
-        img: "img/shop/prints/IMG_" + n + ".jpg",
+        img: "img/shop/prints/IMG_" + n + ".jpg" + IMG_V,
       }));
 
       const PRODUCTS = [...NOTEBOOKS, ...PRINTS];
@@ -1134,12 +1140,12 @@
           : [];
       const CATS = [
         { id: "all", label: "All" },
-        { id: "levithans", label: "Levithans", img: NB + "a5-black/card.jpg" },
-        { id: "excelsior", label: "Excelsior", img: NB + "a5-blue/card.jpg" },
-        { id: "bloom", label: "Bloom", img: NB + "a6-square-blue/card.jpg" },
-        { id: "prints", label: "Prints", img: "img/shop/prints/IMG_4229.jpg" },
+        { id: "levithans", label: "Levithans", img: NB + "a5-black/card.jpg" + IMG_V },
+        { id: "excelsior", label: "Excelsior", img: NB + "a5-blue/card.jpg" + IMG_V },
+        { id: "bloom", label: "Bloom", img: NB + "a6-square-blue/card.jpg" + IMG_V },
+        { id: "prints", label: "Prints", img: "img/shop/prints/IMG_4229.jpg" + IMG_V },
       ];
-      const tileImg = (p) => (p.kind === "notebook" ? p.dir + "card.jpg" : p.img);
+      const tileImg = (p) => (p.kind === "notebook" ? p.dir + "card.jpg" + IMG_V : p.img);
 
       /* ---------- the listing ---------- */
       function cardHtml(p) {
@@ -1211,7 +1217,7 @@
       function slidesOf(p) {
         if (p.kind === "notebook")
           return [["card", "Notebook", "front cover"], ...NB_VIEWS].map(([v, label, alt]) => ({
-            src: p.dir + v + ".jpg",
+            src: p.dir + v + ".jpg" + IMG_V,
             label,
             alt: meta(p).name + ", " + alt,
             fit: v === "card",
