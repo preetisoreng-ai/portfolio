@@ -339,95 +339,134 @@
         background: linear-gradient(var(--yellow), var(--yellow)) 0 92% / 100% 42% no-repeat;
       }
 
-      /* ---------- product page, after the About the Artist sheet:
-         white paper, italic serif title over a short rule, a rounded
-         dark-outlined frame, justified serif text with a drop cap. ---------- */
-      .detail { display: none; padding: 28px 0 88px; }
-      body.is-detail { background: #fff; }
-      body.is-detail header { background: rgba(255, 255, 255, 0.92); }
+      /* ---------- minimal store layout: white page, grey tiles, lots of air ---------- */
+      body { background: #fff; }
+      header { background: rgba(255, 255, 255, 0.94); }
+
+      .list-head { text-align: center; padding: 36px 0 30px; }
+      .list-title {
+        font-family: var(--font); font-weight: 700; font-size: 24px;
+        letter-spacing: 0.06em; text-transform: uppercase;
+      }
+      .list-sub { margin-top: 6px; font-size: 14px; color: var(--muted); }
+      .cats { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px 28px; margin-top: 30px; }
+      .cat { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 76px; font-size: 13px; color: var(--muted); }
+      .bubble {
+        width: 72px; height: 72px; border-radius: 999px; overflow: hidden; background: #f3f3f1;
+        display: flex; align-items: center; justify-content: center;
+        outline: 2px solid transparent; outline-offset: 3px; transition: outline-color 0.2s ease;
+      }
+      .bubble img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.7); }
+      .bubble b { font-size: 17px; letter-spacing: 0.04em; color: var(--ink); }
+      .cat:hover .bubble { outline-color: var(--line); }
+      .cat[aria-current="true"] { color: var(--ink); font-weight: 600; }
+      .cat[aria-current="true"] .bubble { outline-color: var(--ink); }
+      .cat[data-cat="all"][aria-current="true"] .bubble { background: var(--ink); }
+      .cat[data-cat="all"][aria-current="true"] .bubble b { color: #fff; }
+      .list-bar {
+        display: flex; justify-content: space-between; align-items: center;
+        padding: 14px 0; border-bottom: 1px solid #ececea; font-size: 13px; color: var(--muted);
+      }
+
+      #productGrid {
+        display: grid; gap: 56px 20px; padding: 28px 0 96px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      @media (min-width: 800px) { #productGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+      @media (min-width: 1100px) { #productGrid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+      .tile { display: block; aspect-ratio: 4 / 5; background: #f3f3f1; overflow: hidden; }
+      .tile img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+      .tile.pr { display: flex; align-items: center; justify-content: center; }
+      .mat { display: block; background: #fff; padding: 6%; box-shadow: 0 1px 0 rgba(0,0,0,.05), 3px 8px 18px rgba(30, 30, 30, 0.14); }
+      .tile.pr .mat { width: 58%; }
+      .tile.pr .mat img { height: auto; }
+      @media (hover: hover) { .card:hover .tile img { transform: scale(1.03); } }
+      @media (prefers-reduced-motion: reduce) { .tile img { transition: none; } .card:hover .tile img { transform: none; } }
+      .swatches { display: flex; gap: 8px; min-height: 18px; margin-top: 14px; }
+      .sw {
+        width: 18px; height: 18px; border-radius: 999px; background: var(--c);
+        box-shadow: inset 0 0 0 1px rgba(0,0,0,.08);
+      }
+      .sw[aria-current="true"] { outline: 1.5px solid var(--ink); outline-offset: 2px; }
+      .card-name { margin-top: 10px; font-weight: 400; font-size: 15px; line-height: 1.35; }
+      .card-name a:hover { text-decoration: underline; text-underline-offset: 3px; }
+      .card-price { margin-top: 4px; font-weight: 700; font-size: 15px; }
+
+      /* ---------- product page: photos left, description right, nothing below ---------- */
+      .detail { display: none; }
       body.is-detail .detail { display: block; }
-      body.is-detail .hero,
-      body.is-detail .tabs,
-      body.is-detail .shelf,
-      body.is-detail .how { display: none; }
-      body.is-detail footer { border-top: 0; }
-      .crumb { margin: 0 0 40px -4px; color: var(--muted); }
-      .pd-title {
-        font-family: "Source Serif 4", Georgia, serif;
-        font-style: italic; font-weight: 700;
-        font-size: clamp(40px, 5.4vw, 76px); line-height: 1.02; letter-spacing: -0.015em;
-        color: #1b1a18;
-      }
-      .pd-rule { display: block; width: 88px; height: 2px; background: #1b1a18; margin: 22px 0 44px; }
-      .pd { display: grid; gap: 40px; grid-template-columns: minmax(0, 1fr); }
-      @media (min-width: 900px) {
-        .pd { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 56px; align-items: start; }
-      }
-      .carousel {
-        position: relative; overflow: hidden;
-        border: 2px solid #1b1a18; border-radius: 28px; background: #f1e2db;
-      }
-      .carousel.pr { background: #fff; }
+      body.is-detail main > :not(.detail),
+      body.is-detail footer { display: none; }
+      body.is-detail { overflow-x: clip; }
+      body.is-detail #productGrid { display: none; }
+      .pd { display: grid; grid-template-columns: minmax(0, 1fr); margin: 0 calc(50% - 50vw); }
+      .pd-media { position: relative; background: #f3f3f1; }
+      .carousel { position: relative; height: 100%; }
       .track {
-        display: flex; overflow-x: auto; scroll-snap-type: x mandatory;
+        display: flex; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory;
         scrollbar-width: none; overscroll-behavior-x: contain;
       }
       .track::-webkit-scrollbar { display: none; }
-      .track:focus-visible { outline: 2px solid var(--ink); outline-offset: -6px; border-radius: 26px; }
-      .slide { flex: 0 0 100%; scroll-snap-align: start; aspect-ratio: 4 / 3; margin: 0; }
+      .track:focus-visible { outline: 2px solid var(--ink); outline-offset: -4px; }
+      .slide {
+        flex: 0 0 100%; scroll-snap-align: start; margin: 0; aspect-ratio: 4 / 5;
+        display: flex; align-items: center; justify-content: center;
+      }
       .slide img { width: 100%; height: 100%; object-fit: cover; }
-      .carousel.pr .slide { aspect-ratio: 4 / 5; padding: 8%; }
-      .carousel.pr .slide img { object-fit: contain; }
+      .slide.fit img { object-fit: contain; }
+      .slide .mat { width: 58%; }
+      .slide .mat img { height: auto; }
       .car-btn {
         position: absolute; top: 50%; transform: translateY(-50%);
-        width: 42px; height: 42px; border-radius: 999px;
-        display: inline-flex; align-items: center; justify-content: center;
-        background: rgba(255, 255, 255, 0.9); border: 1px solid rgba(27, 26, 24, 0.12);
-        transition: background-color 0.2s ease;
+        width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center;
+        color: #5b5853;
       }
-      .car-btn:hover { background: #fff; }
-      .car-btn svg { width: 20px; height: 20px; }
-      .car-btn.prev { left: 16px; }
-      .car-btn.next { right: 16px; }
-      .car-foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 16px; padding: 0 4px; }
-      .dots { display: flex; gap: 4px; }
-      .dot { width: 24px; height: 24px; display: inline-flex; align-items: center; justify-content: center; }
-      .dot::before {
-        content: ""; width: 7px; height: 7px; border-radius: 999px;
-        border: 1px solid #1b1a18; transition: background-color 0.2s ease, transform 0.2s ease;
+      .car-btn:hover { color: var(--ink); }
+      .car-btn svg { width: 28px; height: 28px; }
+      .car-btn.prev { left: 8px; }
+      .car-btn.next { right: 8px; }
+      .dots { position: absolute; left: 0; right: 0; bottom: 18px; display: flex; justify-content: center; gap: 2px; }
+      .dot-btn { width: 18px; height: 18px; display: inline-flex; align-items: center; justify-content: center; }
+      .dot-btn::before { content: ""; width: 7px; height: 7px; border-radius: 999px; background: #c9c6c0; transition: background-color 0.2s; }
+      .dot-btn[aria-current="true"]::before { background: var(--ink); }
+      .pd-info { padding: 36px 22px 64px; }
+      @media (min-width: 900px) {
+        .pd { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+        /* the grey panel runs the full height; the photos stay in view */
+        .carousel { position: sticky; top: 82px; height: calc(100vh - 82px); }
+        .slide { aspect-ratio: auto; height: 100%; }
+        .pd-info { padding: 64px clamp(28px, 7vw, 120px) 96px; max-width: 680px; }
       }
-      .dot[aria-current="true"]::before { background: #1b1a18; transform: scale(1.15); }
-      .caption {
-        font-family: "Jost", var(--font); font-size: 14px; letter-spacing: 0.16em;
-        text-transform: lowercase; color: #1b1a18;
+      .pd-name { font-family: var(--font); font-weight: 400; font-size: clamp(24px, 2.2vw, 30px); line-height: 1.25; }
+      .pd-price { margin-top: 10px; font-weight: 700; font-size: 22px; }
+      .opt-label {
+        margin: 34px 0 14px; font-size: 14px; font-weight: 700;
+        letter-spacing: 0.04em; text-transform: uppercase;
       }
-      .pd-text {
-        font-family: "Source Serif 4", Georgia, serif; font-size: 18px; line-height: 1.75;
-        color: #3a3835; text-align: justify; hyphens: auto; -webkit-hyphens: auto;
-        margin-bottom: 18px;
+      .colours { display: flex; flex-wrap: wrap; gap: 18px; }
+      .colour { display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
+      .colour .dot {
+        width: 42px; height: 42px; border-radius: 999px; background: var(--c);
+        box-shadow: inset 0 0 0 1px rgba(0,0,0,.08); outline: 1.5px solid transparent; outline-offset: 3px;
       }
-      .dropcap::first-letter {
-        float: left; font-size: 3.4em; line-height: 0.82; margin: 0.08em 0.1em 0 0;
-        color: #2a2826; font-weight: 400;
+      .colour:hover .dot { outline-color: var(--line); }
+      .colour[aria-current="true"] { color: var(--ink); }
+      .colour[aria-current="true"] .dot { outline-color: var(--ink); }
+      .sizes { display: flex; flex-wrap: wrap; gap: 10px; }
+      .size {
+        min-width: 64px; padding: 10px 16px; border: 1px solid #dcd9d3; font-size: 14px; font-weight: 500;
+        transition: border-color 0.2s, background 0.2s;
       }
-      .facts { margin: 30px 0 0; display: grid; gap: 10px; }
-      .facts div { display: grid; grid-template-columns: 110px 1fr; gap: 16px; align-items: baseline; }
-      .facts dt {
-        font-family: "Jost", var(--font); font-size: 13px; letter-spacing: 0.16em; color: var(--muted);
+      .size:hover { border-color: var(--ink); }
+      .size[aria-checked="true"] { border-color: var(--ink); background: var(--ink); color: #fff; }
+      .pd-add {
+        margin-top: 34px; width: 100%; padding: 16px 20px; border-radius: 2px;
+        font-size: 15px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
       }
-      .facts dd { font-family: "Source Serif 4", Georgia, serif; font-size: 16px; color: #1b1a18; }
-      .pd-buy {
-        display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px;
-        margin: 34px 0 26px; padding-top: 24px; border-top: 1px solid #ece7df;
-      }
-      .pd-price { font-family: "Source Serif 4", Georgia, serif; font-style: italic; font-size: 20px; margin-right: auto; }
-      .pd-buy .size-pick { margin: 0; font-family: "Jost", var(--font); letter-spacing: 0.12em; }
-      .pd-add { padding: 12px 26px; font-size: 15px; }
-      @media (max-width: 899px) {
-        .pd-price { flex-basis: 100%; }
-        .pd-add { flex: 1; }
-        .pd-text { font-size: 17px; }
-      }
+      .pd-desc p:not(.opt-label) { font-size: 15px; line-height: 1.7; color: #3b3935; margin-bottom: 14px; }
+      .facts { margin-top: 22px; display: grid; gap: 10px; border-top: 1px solid #ececea; padding-top: 18px; }
+      .facts div { display: grid; grid-template-columns: 110px 1fr; gap: 16px; font-size: 14px; }
+      .facts dt { color: var(--muted); }
 
       .card-body {
         padding-top: 14px;
@@ -841,62 +880,13 @@
 
     <main class="wrap">
       <section class="detail" id="detail" aria-label="Product"></section>
-      <section class="hero">
-        <p class="eyebrow">Shop<span>·</span>Notebooks<span>·</span>Illustrations</p>
-        <h1 class="lede">Take a small piece of the work home.</h1>
-        <p class="intro">
-          Notebooks bound in my hand-drawn ink illustrations — Excelsior, Bloom and Levithans — and
-          prints from the Excelsior collection. Add what you like to the cart and send me an order
-          request.
-        </p>
-        <p class="hand-note">I'll reply with payment and shipping details ✦</p>
+      <section class="list-head">
+        <h1 class="list-title">Shop</h1>
+        <p class="list-sub">Notebooks and prints from my hand-drawn ink illustrations</p>
+        <nav class="cats" id="cats" aria-label="Collections"></nav>
       </section>
-
-      <div class="tabs" role="group" aria-label="Filter products">
-        <button class="tab" data-filter="all" aria-pressed="true">
-          All<span class="n" id="nAll"></span>
-        </button>
-        <button class="tab" data-filter="notebook" aria-pressed="false">
-          Notebooks<span class="n" id="nNotebook"></span>
-        </button>
-        <button class="tab" data-filter="illustration" aria-pressed="false">
-          Illustrations<span class="n" id="nIllustration"></span>
-        </button>
-      </div>
-
-      <section class="shelf" id="notebooks" data-kind="notebook" aria-labelledby="nbTitle">
-        <div class="shelf-head">
-          <h2 class="shelf-title" id="nbTitle">Notebooks</h2>
-          <p class="shelf-sub">Hand-drawn ink covers in A5, A6 and square sizes</p>
-        </div>
-        <div class="grid" id="notebookGrid"></div>
-      </section>
-
-      <section class="shelf" id="illustrations" data-kind="illustration" aria-labelledby="ilTitle">
-        <div class="shelf-head">
-          <h2 class="shelf-title" id="ilTitle">Illustrations</h2>
-          <p class="shelf-sub">Prints from the Excelsior collection</p>
-        </div>
-        <div class="grid" id="illustrationGrid"></div>
-      </section>
-
-      <section class="how" aria-label="How ordering works">
-        <div>
-          <p class="step">01</p>
-          <h3>Pick your pieces</h3>
-          <p>Add notebooks and prints to the cart. Choose a print size before you add it.</p>
-        </div>
-        <div>
-          <p class="step">02</p>
-          <h3>Send the request</h3>
-          <p>Your cart opens as an email to me, with every item and size listed.</p>
-        </div>
-        <div>
-          <p class="step">03</p>
-          <h3>I'll get back to you</h3>
-          <p>I'll confirm availability and reply with prices, payment and shipping.</p>
-        </div>
-      </section>
+      <div class="list-bar"><p id="resultCount" aria-live="polite"></p></div>
+      <div class="grid" id="productGrid"></div>
     </main>
 
     <footer>
@@ -1122,73 +1112,72 @@
 
       const itemUrl = (p) => "shop.html?item=" + encodeURIComponent(p.id);
 
-      /* ---------- render the shelves ---------- */
+      /* ---------- naming, variants and collections ---------- */
+      const COLOR_HEX = { Cobalt: "#2c45c4", Vermilion: "#c4472d", Black: "#1d1c1a" };
+      const FMT_LABEL = { A5: "A5", A6: "A6", "Square 140": "Square", "Square 115": "Mini Square", "Spiral 115": "Spiral" };
+      function meta(p) {
+        if (p.kind !== "notebook") return { series: "Prints", cat: "prints", name: p.title + " Print" };
+        const [head, color] = p.title.split(" · ");
+        const series = head.replace(/ (Mini|Spiral)$/, "");
+        return {
+          series, color, cat: series.toLowerCase(),
+          name: series + " " + FMT_LABEL[p.fmt] + " Notebook" + (color ? " – " + color : ""),
+        };
+      }
+      // The same notebook in its other colours.
+      const variantsOf = (p) =>
+        p.kind === "notebook"
+          ? NOTEBOOKS.filter((q) => meta(q).series === meta(p).series && q.fmt === p.fmt && meta(q).color)
+          : [];
+      const CATS = [
+        { id: "all", label: "All" },
+        { id: "levithans", label: "Levithans", img: NB + "a5-black/card.jpg" },
+        { id: "excelsior", label: "Excelsior", img: NB + "a5-blue/card.jpg" },
+        { id: "bloom", label: "Bloom", img: NB + "a6-square-blue/card.jpg" },
+        { id: "prints", label: "Prints", img: "img/shop/prints/IMG_4229.jpg" },
+      ];
+      const tileImg = (p) => (p.kind === "notebook" ? p.dir + "card.jpg" : p.img);
+
+      /* ---------- the listing ---------- */
       function cardHtml(p) {
-        let art,
-          extra = "",
-          price;
-        if (p.kind === "notebook") {
-          const [v0, , alt0] = NB_VIEWS[0];
-          art =
-            '<img class="nb-shot" id="shot-' + p.id + '" src="' + p.dir + v0 + '.jpg" alt="' +
-            esc(p.title) + " notebook, " + alt0 + '" loading="lazy" />';
-          price = p.price;
-        } else {
-          art =
-            '<div class="print"><img src="' +
-            p.img +
-            '" alt="' +
-            esc(p.title) +
-            ', ink illustration" loading="lazy" /></div>';
-          const sid = "sz-" + p.id;
-          extra =
-            '<label class="size-pick" for="' +
-            sid +
-            '">Size' +
-            '<select id="' +
-            sid +
-            '" data-size-for="' +
-            p.id +
-            '">' +
-            p.sizes
-              .map(
-                (s) =>
-                  '<option value="' + s + '">' + s + (priced(PRINT_PRICE[s]) ? " · " + money(PRINT_PRICE[s]) : "") + "</option>"
-              )
-              .join("") +
-            "</select></label>";
-          price = PRINT_PRICE[p.sizes[0]];
-        }
+        const m = meta(p);
+        const vs = variantsOf(p);
+        const price = p.kind === "notebook" ? p.price : PRINT_PRICE[p.sizes[0]];
         return (
           '<article class="card">' +
-          '<a class="stage' + (p.kind === "notebook" ? " nb-stage" : "") + '" href="' + itemUrl(p) +
-          '" tabindex="-1" aria-hidden="true">' +
-          art +
+          '<a class="tile' + (p.kind === "notebook" ? "" : " pr") + '" href="' + itemUrl(p) + '" tabindex="-1" aria-hidden="true">' +
+          (p.kind === "notebook"
+            ? '<img src="' + tileImg(p) + '" alt="" loading="lazy" />'
+            : '<span class="mat"><img src="' + p.img + '" alt="" loading="lazy" /></span>') +
           "</a>" +
-          '<div class="card-body">' +
-          '<h3 class="card-title"><a href="' + itemUrl(p) + '">' +
-          esc(p.title) +
-          "</a></h3>" +
-          '<p class="card-spec">' +
-          esc(p.spec) +
-          "</p>" +
-          extra +
-          '<div class="card-foot"><span class="price" id="pr-' +
-          p.id +
-          '">' +
-          priceText(price) +
-          "</span>" +
-          '<button class="btn add" data-id="' +
-          p.id +
-          '" aria-label="Add ' +
-          esc(p.title) +
-          ' to cart">Add to cart</button></div>' +
-          "</div></article>"
+          (vs.length > 1
+            ? '<div class="swatches">' +
+              vs.map((q) =>
+                '<a class="sw" href="' + itemUrl(q) + '" style="--c:' + COLOR_HEX[meta(q).color] + '" aria-label="' +
+                esc(meta(q).name) + '"' + (q === p ? ' aria-current="true"' : "") + "></a>"
+              ).join("") +
+              "</div>"
+            : '<div class="swatches" aria-hidden="true"></div>') +
+          '<h3 class="card-name"><a href="' + itemUrl(p) + '">' + esc(m.name) + "</a></h3>" +
+          '<p class="card-price">' + priceText(price) + "</p>" +
+          "</article>"
         );
       }
-      $("#nAll").textContent = PRODUCTS.length;
-      $("#nNotebook").textContent = NOTEBOOKS.length;
-      $("#nIllustration").textContent = PRINTS.length;
+      function renderList(cat) {
+        if (!CATS.some((c) => c.id === cat)) cat = "all";
+        const items = PRODUCTS.filter((p) => cat === "all" || meta(p).cat === cat);
+        $("#cats").innerHTML = CATS.map((c) =>
+          '<a class="cat" href="#' + c.id + '" data-cat="' + c.id + '"' + (c.id === cat ? ' aria-current="true"' : "") + ">" +
+          '<span class="bubble">' + (c.img ? '<img src="' + c.img + '" alt="" />' : "<b>ALL</b>") + "</span>" +
+          "<span>" + c.label + "</span></a>"
+        ).join("");
+        $("#productGrid").innerHTML = items.map(cardHtml).join("");
+        $("#resultCount").textContent = items.length + (items.length === 1 ? " product" : " products");
+      }
+      addEventListener("hashchange", () => {
+        if (!document.body.classList.contains("is-detail")) renderList(location.hash.slice(1));
+      });
+
       $("#copy").textContent = "© " + new Date().getFullYear() + " Preeti Soreng";
 
       document.addEventListener("change", (e) => {
@@ -1218,87 +1207,96 @@
       }
       function slidesOf(p) {
         if (p.kind === "notebook")
-          return NB_VIEWS.map(([v, label, alt]) => ({
+          return [["card", "Notebook", "front cover"], ...NB_VIEWS].map(([v, label, alt]) => ({
             src: p.dir + v + ".jpg",
             label,
-            alt: p.title + " notebook, " + alt,
+            alt: meta(p).name + ", " + alt,
+            fit: v === "card",
           }));
-        return [{ src: p.img, label: "Print", alt: p.title + ", ink illustration" }];
+        return [{ src: p.img, label: "Print", alt: p.title + ", ink illustration", mat: true }];
       }
 
       function renderDetail(p) {
+        const m = meta(p);
+        const isNb = p.kind === "notebook";
         document.body.classList.add("is-detail");
-        document.title = p.title + " — Shop — Preeti Soreng";
+        document.title = m.name + " — Shop — Preeti Soreng";
+        const backLink = $(".head-actions .back-link");
+        backLink.href = "shop.html#" + m.cat;
+        backLink.querySelector("span").textContent = "Shop";
         const slides = slidesOf(p);
         const many = slides.length > 1;
-        const isNb = p.kind === "notebook";
-        const back = "shop.html#" + (isNb ? "notebooks" : "illustrations");
+        const vs = variantsOf(p);
+        const price = isNb ? p.price : PRINT_PRICE[p.sizes[0]];
+        const chev = (d) =>
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '" /></svg>';
         const facts = isNb
-          ? [["format", p.spec], ["pages", "120"], ["cover", "hand-drawn ink illustration"]]
-          : [["collection", "Excelsior"], ["original", p.ref], ["sizes", p.sizes.join(" · ")]];
-        let price = p.price;
-        let size = "";
-        if (!isNb) {
-          price = PRINT_PRICE[p.sizes[0]];
-          size =
-            '<label class="size-pick" for="sz-' + p.id + '">size<select id="sz-' + p.id +
-            '" data-size-for="' + p.id + '">' +
-            p.sizes.map((s) =>
-              '<option value="' + s + '">' + s +
-              (priced(PRINT_PRICE[s]) ? " · " + money(PRINT_PRICE[s]) : "") + "</option>"
+          ? [["Format", p.spec], ["Pages", "120"], ["Cover", "Hand-drawn ink illustration"]]
+          : [["Collection", "Excelsior"], ["Original", p.ref], ["Sizes", p.sizes.join(", ")]];
+
+        let options = "";
+        if (vs.length > 1)
+          options =
+            '<p class="opt-label">Colour</p><div class="colours">' +
+            vs.map((q) =>
+              '<a class="colour" href="' + itemUrl(q) + '"' + (q === p ? ' aria-current="true"' : "") + ">" +
+              '<span class="dot" style="--c:' + COLOR_HEX[meta(q).color] + '"></span><span>' + meta(q).color + "</span></a>"
             ).join("") +
-            "</select></label>";
-        }
-        const arrow = (d) =>
-          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '" /></svg>';
+            "</div>";
+        if (!isNb)
+          options =
+            '<p class="opt-label">Size</p><div class="sizes" role="radiogroup" aria-label="Print size">' +
+            p.sizes.map((sz, i) =>
+              '<button class="size" role="radio" data-size="' + sz + '" aria-checked="' + (i === 0) + '">' + sz + "</button>"
+            ).join("") +
+            '</div><input type="hidden" id="sz-' + p.id + '" value="' + p.sizes[0] + '" />';
 
         $("#detail").innerHTML =
-          '<a class="back-link crumb" href="' + back + '">' + arrow("M14 6l-6 6 6 6") +
-          "<span>All " + (isNb ? "notebooks" : "illustrations") + "</span></a>" +
-          '<h1 class="pd-title">' + esc(p.title) + "</h1>" +
-          '<span class="pd-rule" aria-hidden="true"></span>' +
           '<div class="pd">' +
           '<div class="pd-media">' +
-          '<div class="carousel' + (isNb ? " nb" : " pr") + '" role="region" aria-roledescription="carousel" aria-label="Photos of ' + esc(p.title) + '">' +
+          '<div class="carousel" role="region" aria-roledescription="carousel" aria-label="Photos of ' + esc(m.name) + '">' +
           '<div class="track" id="track" tabindex="0">' +
           slides.map((sl, i) =>
-            '<figure class="slide" role="group" aria-roledescription="slide" aria-label="' +
-            (i + 1) + " of " + slides.length + ": " + esc(sl.label) + '">' +
+            '<figure class="slide' + (sl.fit ? " fit" : "") + '" role="group" aria-roledescription="slide" aria-label="' + (i + 1) + " of " + slides.length + ": " + esc(sl.label) + '">' +
+            (sl.mat ? '<span class="mat">' : "") +
             '<img src="' + sl.src + '" alt="' + esc(sl.alt) + '"' + (i ? ' loading="lazy"' : "") + " />" +
+            (sl.mat ? "</span>" : "") +
             "</figure>"
           ).join("") +
           "</div>" +
           (many
-            ? '<button class="car-btn prev" id="prev" aria-label="Previous photo">' + arrow("M14 6l-6 6 6 6") + "</button>" +
-              '<button class="car-btn next" id="next" aria-label="Next photo">' + arrow("M10 6l6 6-6 6") + "</button>"
-            : "") +
-          "</div>" +
-          (many
-            ? '<div class="car-foot">' +
+            ? '<button class="car-btn prev" id="prev" aria-label="Previous photo">' + chev("M15 5l-7 7 7 7") + "</button>" +
+              '<button class="car-btn next" id="next" aria-label="Next photo">' + chev("M9 5l7 7-7 7") + "</button>" +
               '<div class="dots" role="group" aria-label="Choose a photo">' +
               slides.map((sl, i) =>
-                '<button class="dot" data-slide="' + i + '" aria-label="Show ' + esc(sl.label) + '"' +
-                (i === 0 ? ' aria-current="true"' : "") + "></button>"
+                '<button class="dot-btn" data-slide="' + i + '" aria-label="Show ' + esc(sl.label) + '"' + (i === 0 ? ' aria-current="true"' : "") + "></button>"
               ).join("") +
-              "</div>" +
-              '<p class="caption" id="carCaption" aria-live="polite">' + esc(slides[0].label.toLowerCase()) + "</p>" +
               "</div>"
             : "") +
-          "</div>" +
+          "</div></div>" +
           '<div class="pd-info">' +
-          textOf(p).map((t, i) => '<p class="pd-text' + (i === 0 ? " dropcap" : "") + '">' + esc(t) + "</p>").join("") +
-          '<dl class="facts">' + facts.map(([k, v]) => "<div><dt>" + k + "</dt><dd>" + esc(v) + "</dd></div>").join("") + "</dl>" +
-          '<div class="pd-buy">' +
+          '<h1 class="pd-name">' + esc(m.name) + "</h1>" +
           '<p class="pd-price" id="pr-' + p.id + '">' + priceText(price) + "</p>" +
-          size +
-          '<button class="btn add pd-add" data-id="' + p.id + '" aria-label="Add ' + esc(p.title) + ' to cart">Add to cart</button>' +
+          options +
+          '<button class="btn add pd-add" data-id="' + p.id + '" aria-label="Add ' + esc(m.name) + ' to cart">Add to cart</button>' +
+          '<div class="pd-desc">' +
+          '<p class="opt-label">Description</p>' +
+          textOf(p).map((t) => "<p>" + esc(t) + "</p>").join("") +
+          '<dl class="facts">' + facts.map(([k, v]) => "<div><dt>" + k + "</dt><dd>" + esc(v) + "</dd></div>").join("") + "</dl>" +
           "</div>" +
-          '<p class="caption">' + (many ? "swipe to see every side" : "order by request · I’ll reply with details") + "</p>" +
           "</div></div>";
 
+        if (!isNb)
+          document.querySelectorAll(".size").forEach((b) =>
+            b.addEventListener("click", () => {
+              document.querySelectorAll(".size").forEach((x) => x.setAttribute("aria-checked", String(x === b)));
+              $("#sz-" + p.id).value = b.dataset.size;
+              $("#pr-" + p.id).textContent = priceText(PRINT_PRICE[b.dataset.size]);
+            })
+          );
         if (!many) return;
         const track = $("#track");
-        const dots = [...document.querySelectorAll(".dot")];
+        const dots = [...document.querySelectorAll(".dot-btn")];
         let idx = 0;
         const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
         const show = (i) => {
@@ -1310,7 +1308,6 @@
           const i = Math.round(track.scrollLeft / track.clientWidth);
           if (i === last) return;
           last = idx = i;
-          $("#carCaption").textContent = slides[i].label.toLowerCase();
           dots.forEach((b, k) => (k === i ? b.setAttribute("aria-current", "true") : b.removeAttribute("aria-current")));
         };
         track.addEventListener("scroll", () => requestAnimationFrame(sync), { passive: true });
@@ -1323,21 +1320,6 @@
         });
         addEventListener("resize", () => track.scrollTo({ left: idx * track.clientWidth }));
       }
-
-      /* ---------- filter tabs (also honours #notebooks / #illustrations links) ---------- */
-      function setFilter(f) {
-        document
-          .querySelectorAll(".tab")
-          .forEach((t) => t.setAttribute("aria-pressed", String(t.dataset.filter === f)));
-        document
-          .querySelectorAll(".shelf")
-          .forEach((s) => (s.hidden = f !== "all" && s.dataset.kind !== f));
-      }
-      document
-        .querySelectorAll(".tab")
-        .forEach((t) => t.addEventListener("click", () => setFilter(t.dataset.filter)));
-      if (location.hash === "#notebooks") setFilter("notebook");
-      if (location.hash === "#illustrations") setFilter("illustration");
 
       /* ---------- cart, kept in localStorage so it survives a reload ---------- */
       const KEY = "ps-shop-cart-v2";
@@ -1521,8 +1503,7 @@
       const current = byId[new URLSearchParams(location.search).get("item")];
       if (current) renderDetail(current);
       else {
-        $("#notebookGrid").innerHTML = NOTEBOOKS.map(cardHtml).join("");
-        $("#illustrationGrid").innerHTML = PRINTS.map(cardHtml).join("");
+        renderList(location.hash.slice(1));
       }
       renderCart();
       if (location.hash === "#cart") openCart();
