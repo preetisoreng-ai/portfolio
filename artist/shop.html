@@ -12,7 +12,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Jost:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,600;1,8..60,700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap"
       rel="stylesheet"
     />
 
@@ -334,23 +334,101 @@
         .nb-shot { transition: none; }
         .card:hover .nb-shot { transform: none; }
       }
-      .views {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 6px;
-        margin-top: 8px;
+      a.stage { color: inherit; }
+      .card-title a:hover {
+        background: linear-gradient(var(--yellow), var(--yellow)) 0 92% / 100% 42% no-repeat;
       }
-      .view {
-        padding: 5px 11px;
-        border-radius: 999px;
-        font-size: 12px;
-        font-weight: 500;
-        border: 1px solid var(--line);
-        background: #fff;
-        transition: background 0.2s, border-color 0.2s, color 0.2s;
+
+      /* ---------- product page, after the About the Artist sheet:
+         white paper, italic serif title over a short rule, a rounded
+         dark-outlined frame, justified serif text with a drop cap. ---------- */
+      .detail { display: none; padding: 28px 0 88px; }
+      body.is-detail { background: #fff; }
+      body.is-detail header { background: rgba(255, 255, 255, 0.92); }
+      body.is-detail .detail { display: block; }
+      body.is-detail .hero,
+      body.is-detail .tabs,
+      body.is-detail .shelf,
+      body.is-detail .how { display: none; }
+      body.is-detail footer { border-top: 0; }
+      .crumb { margin: 0 0 40px -4px; color: var(--muted); }
+      .pd-title {
+        font-family: "Source Serif 4", Georgia, serif;
+        font-style: italic; font-weight: 700;
+        font-size: clamp(40px, 5.4vw, 76px); line-height: 1.02; letter-spacing: -0.015em;
+        color: #1b1a18;
       }
-      .view:hover { background: var(--yellow); border-color: var(--yellow); }
-      .view[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+      .pd-rule { display: block; width: 88px; height: 2px; background: #1b1a18; margin: 22px 0 44px; }
+      .pd { display: grid; gap: 40px; grid-template-columns: minmax(0, 1fr); }
+      @media (min-width: 900px) {
+        .pd { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 56px; align-items: start; }
+      }
+      .carousel {
+        position: relative; overflow: hidden;
+        border: 2px solid #1b1a18; border-radius: 28px; background: #f1e2db;
+      }
+      .carousel.pr { background: #fff; }
+      .track {
+        display: flex; overflow-x: auto; scroll-snap-type: x mandatory;
+        scrollbar-width: none; overscroll-behavior-x: contain;
+      }
+      .track::-webkit-scrollbar { display: none; }
+      .track:focus-visible { outline: 2px solid var(--ink); outline-offset: -6px; border-radius: 26px; }
+      .slide { flex: 0 0 100%; scroll-snap-align: start; aspect-ratio: 4 / 3; margin: 0; }
+      .slide img { width: 100%; height: 100%; object-fit: cover; }
+      .carousel.pr .slide { aspect-ratio: 4 / 5; padding: 8%; }
+      .carousel.pr .slide img { object-fit: contain; }
+      .car-btn {
+        position: absolute; top: 50%; transform: translateY(-50%);
+        width: 42px; height: 42px; border-radius: 999px;
+        display: inline-flex; align-items: center; justify-content: center;
+        background: rgba(255, 255, 255, 0.9); border: 1px solid rgba(27, 26, 24, 0.12);
+        transition: background-color 0.2s ease;
+      }
+      .car-btn:hover { background: #fff; }
+      .car-btn svg { width: 20px; height: 20px; }
+      .car-btn.prev { left: 16px; }
+      .car-btn.next { right: 16px; }
+      .car-foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 16px; padding: 0 4px; }
+      .dots { display: flex; gap: 4px; }
+      .dot { width: 24px; height: 24px; display: inline-flex; align-items: center; justify-content: center; }
+      .dot::before {
+        content: ""; width: 7px; height: 7px; border-radius: 999px;
+        border: 1px solid #1b1a18; transition: background-color 0.2s ease, transform 0.2s ease;
+      }
+      .dot[aria-current="true"]::before { background: #1b1a18; transform: scale(1.15); }
+      .caption {
+        font-family: "Jost", var(--font); font-size: 14px; letter-spacing: 0.16em;
+        text-transform: lowercase; color: #1b1a18;
+      }
+      .pd-text {
+        font-family: "Source Serif 4", Georgia, serif; font-size: 18px; line-height: 1.75;
+        color: #3a3835; text-align: justify; hyphens: auto; -webkit-hyphens: auto;
+        margin-bottom: 18px;
+      }
+      .dropcap::first-letter {
+        float: left; font-size: 3.4em; line-height: 0.82; margin: 0.08em 0.1em 0 0;
+        color: #2a2826; font-weight: 400;
+      }
+      .facts { margin: 30px 0 0; display: grid; gap: 10px; }
+      .facts div { display: grid; grid-template-columns: 110px 1fr; gap: 16px; align-items: baseline; }
+      .facts dt {
+        font-family: "Jost", var(--font); font-size: 13px; letter-spacing: 0.16em; color: var(--muted);
+      }
+      .facts dd { font-family: "Source Serif 4", Georgia, serif; font-size: 16px; color: #1b1a18; }
+      .pd-buy {
+        display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px;
+        margin: 34px 0 26px; padding-top: 24px; border-top: 1px solid #ece7df;
+      }
+      .pd-price { font-family: "Source Serif 4", Georgia, serif; font-style: italic; font-size: 20px; margin-right: auto; }
+      .pd-buy .size-pick { margin: 0; font-family: "Jost", var(--font); letter-spacing: 0.12em; }
+      .pd-add { padding: 12px 26px; font-size: 15px; }
+      @media (max-width: 899px) {
+        .pd-price { flex-basis: 100%; }
+        .pd-add { flex: 1; }
+        .pd-text { font-size: 17px; }
+      }
+
       .card-body {
         padding-top: 14px;
         display: flex;
@@ -762,6 +840,7 @@
     </header>
 
     <main class="wrap">
+      <section class="detail" id="detail" aria-label="Product"></section>
       <section class="hero">
         <p class="eyebrow">Shop<span>·</span>Notebooks<span>·</span>Illustrations</p>
         <h1 class="lede">Take a small piece of the work home.</h1>
@@ -1041,6 +1120,8 @@
         };
       };
 
+      const itemUrl = (p) => "shop.html?item=" + encodeURIComponent(p.id);
+
       /* ---------- render the shelves ---------- */
       function cardHtml(p) {
         let art,
@@ -1051,14 +1132,6 @@
           art =
             '<img class="nb-shot" id="shot-' + p.id + '" src="' + p.dir + v0 + '.jpg" alt="' +
             esc(p.title) + " notebook, " + alt0 + '" loading="lazy" />';
-          extra =
-            '<div class="views" role="group" aria-label="Views of ' + esc(p.title) + '">' +
-            NB_VIEWS.map(
-              ([v, label], i) =>
-                '<button class="view" data-view="' + v + '" data-for="' + p.id +
-                '" aria-pressed="' + (i === 0) + '">' + label + "</button>"
-            ).join("") +
-            "</div>";
           price = p.price;
         } else {
           art =
@@ -1088,13 +1161,14 @@
         }
         return (
           '<article class="card">' +
-          '<div class="stage' + (p.kind === "notebook" ? " nb-stage" : "") + '">' +
+          '<a class="stage' + (p.kind === "notebook" ? " nb-stage" : "") + '" href="' + itemUrl(p) +
+          '" tabindex="-1" aria-hidden="true">' +
           art +
-          "</div>" +
+          "</a>" +
           '<div class="card-body">' +
-          '<h3 class="card-title">' +
+          '<h3 class="card-title"><a href="' + itemUrl(p) + '">' +
           esc(p.title) +
-          "</h3>" +
+          "</a></h3>" +
           '<p class="card-spec">' +
           esc(p.spec) +
           "</p>" +
@@ -1112,8 +1186,6 @@
           "</div></article>"
         );
       }
-      $("#notebookGrid").innerHTML = NOTEBOOKS.map(cardHtml).join("");
-      $("#illustrationGrid").innerHTML = PRINTS.map(cardHtml).join("");
       $("#nAll").textContent = PRODUCTS.length;
       $("#nNotebook").textContent = NOTEBOOKS.length;
       $("#nIllustration").textContent = PRINTS.length;
@@ -1123,6 +1195,134 @@
         const id = e.target.dataset && e.target.dataset.sizeFor;
         if (id) $("#pr-" + id).textContent = priceText(PRINT_PRICE[e.target.value]);
       });
+
+      /* ---------- product page: carousel of every view + details ---------- */
+      // Preeti's own words for Excelsior, from the Works page.
+      const EXCELSIOR_TEXT = [
+        "Excelsior, meaning “ever upward”, is both a prophecy and a confession. It envisions a world where the human spirit learns to rebuild itself through circuitry and code, yet it was born from a deeply personal moment of collapse. The artwork bridges two realities: the speculative realm of future cyborgs and the raw, private space of an artist wrestling with fear, faith and becoming.",
+        "What began as a sci-fi vision unfolded into meditation and vulnerability, a reminder that creation itself is an act of courage, and that rising is sometimes quieter than survival.",
+      ];
+      function textOf(p) {
+        const series = p.title.split(" · ")[0].replace(/ (Mini|Spiral)$/, "");
+        if (p.kind === "illustration")
+          return [...EXCELSIOR_TEXT, "This print is reproduced from the original ink drawing, " + p.ref + "."];
+        const [kind, dims] = p.spec.split(" · ");
+        const perforated = /perforated/.test(kind);
+        let k = kind.replace(", perforated pages", "");
+        if (!/^A\d/.test(k)) k = k[0].toLowerCase() + k.slice(1);
+        const line =
+          (/^[AEIOUaeiou]/.test(k) ? "An " : "A ") + k + " with 120 " + (perforated ? "perforated " : "") +
+          "pages, bound in " + series + ", a hand-drawn ink illustration by Preeti Soreng. " +
+          dims.replace(" × ", " by ") + ".";
+        return series === "Excelsior" ? [line, ...EXCELSIOR_TEXT] : [line];
+      }
+      function slidesOf(p) {
+        if (p.kind === "notebook")
+          return NB_VIEWS.map(([v, label, alt]) => ({
+            src: p.dir + v + ".jpg",
+            label,
+            alt: p.title + " notebook, " + alt,
+          }));
+        return [{ src: p.img, label: "Print", alt: p.title + ", ink illustration" }];
+      }
+
+      function renderDetail(p) {
+        document.body.classList.add("is-detail");
+        document.title = p.title + " — Shop — Preeti Soreng";
+        const slides = slidesOf(p);
+        const many = slides.length > 1;
+        const isNb = p.kind === "notebook";
+        const back = "shop.html#" + (isNb ? "notebooks" : "illustrations");
+        const facts = isNb
+          ? [["format", p.spec], ["pages", "120"], ["cover", "hand-drawn ink illustration"]]
+          : [["collection", "Excelsior"], ["original", p.ref], ["sizes", p.sizes.join(" · ")]];
+        let price = p.price;
+        let size = "";
+        if (!isNb) {
+          price = PRINT_PRICE[p.sizes[0]];
+          size =
+            '<label class="size-pick" for="sz-' + p.id + '">size<select id="sz-' + p.id +
+            '" data-size-for="' + p.id + '">' +
+            p.sizes.map((s) =>
+              '<option value="' + s + '">' + s +
+              (priced(PRINT_PRICE[s]) ? " · " + money(PRINT_PRICE[s]) : "") + "</option>"
+            ).join("") +
+            "</select></label>";
+        }
+        const arrow = (d) =>
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '" /></svg>';
+
+        $("#detail").innerHTML =
+          '<a class="back-link crumb" href="' + back + '">' + arrow("M14 6l-6 6 6 6") +
+          "<span>All " + (isNb ? "notebooks" : "illustrations") + "</span></a>" +
+          '<h1 class="pd-title">' + esc(p.title) + "</h1>" +
+          '<span class="pd-rule" aria-hidden="true"></span>' +
+          '<div class="pd">' +
+          '<div class="pd-media">' +
+          '<div class="carousel' + (isNb ? " nb" : " pr") + '" role="region" aria-roledescription="carousel" aria-label="Photos of ' + esc(p.title) + '">' +
+          '<div class="track" id="track" tabindex="0">' +
+          slides.map((sl, i) =>
+            '<figure class="slide" role="group" aria-roledescription="slide" aria-label="' +
+            (i + 1) + " of " + slides.length + ": " + esc(sl.label) + '">' +
+            '<img src="' + sl.src + '" alt="' + esc(sl.alt) + '"' + (i ? ' loading="lazy"' : "") + " />" +
+            "</figure>"
+          ).join("") +
+          "</div>" +
+          (many
+            ? '<button class="car-btn prev" id="prev" aria-label="Previous photo">' + arrow("M14 6l-6 6 6 6") + "</button>" +
+              '<button class="car-btn next" id="next" aria-label="Next photo">' + arrow("M10 6l6 6-6 6") + "</button>"
+            : "") +
+          "</div>" +
+          (many
+            ? '<div class="car-foot">' +
+              '<div class="dots" role="group" aria-label="Choose a photo">' +
+              slides.map((sl, i) =>
+                '<button class="dot" data-slide="' + i + '" aria-label="Show ' + esc(sl.label) + '"' +
+                (i === 0 ? ' aria-current="true"' : "") + "></button>"
+              ).join("") +
+              "</div>" +
+              '<p class="caption" id="carCaption" aria-live="polite">' + esc(slides[0].label.toLowerCase()) + "</p>" +
+              "</div>"
+            : "") +
+          "</div>" +
+          '<div class="pd-info">' +
+          textOf(p).map((t, i) => '<p class="pd-text' + (i === 0 ? " dropcap" : "") + '">' + esc(t) + "</p>").join("") +
+          '<dl class="facts">' + facts.map(([k, v]) => "<div><dt>" + k + "</dt><dd>" + esc(v) + "</dd></div>").join("") + "</dl>" +
+          '<div class="pd-buy">' +
+          '<p class="pd-price" id="pr-' + p.id + '">' + priceText(price) + "</p>" +
+          size +
+          '<button class="btn add pd-add" data-id="' + p.id + '" aria-label="Add ' + esc(p.title) + ' to cart">Add to cart</button>' +
+          "</div>" +
+          '<p class="caption">' + (many ? "swipe to see every side" : "order by request · I’ll reply with details") + "</p>" +
+          "</div></div>";
+
+        if (!many) return;
+        const track = $("#track");
+        const dots = [...document.querySelectorAll(".dot")];
+        let idx = 0;
+        const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const show = (i) => {
+          idx = (i + slides.length) % slides.length;
+          track.scrollTo({ left: idx * track.clientWidth, behavior: reduce ? "auto" : "smooth" });
+        };
+        let last = 0;
+        const sync = () => {
+          const i = Math.round(track.scrollLeft / track.clientWidth);
+          if (i === last) return;
+          last = idx = i;
+          $("#carCaption").textContent = slides[i].label.toLowerCase();
+          dots.forEach((b, k) => (k === i ? b.setAttribute("aria-current", "true") : b.removeAttribute("aria-current")));
+        };
+        track.addEventListener("scroll", () => requestAnimationFrame(sync), { passive: true });
+        $("#prev").addEventListener("click", () => show(idx - 1));
+        $("#next").addEventListener("click", () => show(idx + 1));
+        dots.forEach((b) => b.addEventListener("click", () => show(+b.dataset.slide)));
+        track.addEventListener("keydown", (e) => {
+          if (e.key === "ArrowRight") { e.preventDefault(); show(idx + 1); }
+          if (e.key === "ArrowLeft") { e.preventDefault(); show(idx - 1); }
+        });
+        addEventListener("resize", () => track.scrollTo({ left: idx * track.clientWidth }));
+      }
 
       /* ---------- filter tabs (also honours #notebooks / #illustrations links) ---------- */
       function setFilter(f) {
@@ -1255,15 +1455,6 @@
       document.addEventListener("click", (e) => {
         const t = e.target.closest("button");
         if (!t) return;
-        if (t.classList.contains("view")) {
-          const p = byId[t.dataset.for];
-          const [v, , alt] = NB_VIEWS.find((x) => x[0] === t.dataset.view);
-          const img = $("#shot-" + p.id);
-          img.src = p.dir + v + ".jpg";
-          img.alt = p.title + " notebook, " + alt;
-          t.parentNode.querySelectorAll(".view").forEach((b) => b.setAttribute("aria-pressed", String(b === t)));
-          return;
-        }
         if (t.classList.contains("add")) {
           add(t.dataset.id);
           t.textContent = "Added ✓";
@@ -1326,6 +1517,13 @@
         }
       });
 
+      // A product page (shop.html?item=<id>) or the shelves.
+      const current = byId[new URLSearchParams(location.search).get("item")];
+      if (current) renderDetail(current);
+      else {
+        $("#notebookGrid").innerHTML = NOTEBOOKS.map(cardHtml).join("");
+        $("#illustrationGrid").innerHTML = PRINTS.map(cardHtml).join("");
+      }
       renderCart();
       if (location.hash === "#cart") openCart();
     </script>
