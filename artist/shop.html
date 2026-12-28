@@ -399,8 +399,10 @@
       body.is-detail footer { display: none; }
       body.is-detail { overflow-x: clip; }
       body.is-detail #productGrid { display: none; }
-      .pd { display: grid; grid-template-columns: minmax(0, 1fr); margin: 0 calc(50% - 50vw); }
-      .pd-media { position: relative; background: #f3f3f1; }
+      /* sits in the page column, lined up with the header, not edge to edge */
+      .pd { display: grid; grid-template-columns: minmax(0, 1fr); padding-top: 12px; }
+      .pd-media { position: relative; }
+      .carousel { background: #f3f3f1; overflow: hidden; }
       .carousel { position: relative; height: 100%; }
       .track {
         display: flex; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory;
@@ -429,13 +431,14 @@
       .dot-btn { width: 18px; height: 18px; display: inline-flex; align-items: center; justify-content: center; }
       .dot-btn::before { content: ""; width: 7px; height: 7px; border-radius: 999px; background: #c9c6c0; transition: background-color 0.2s; }
       .dot-btn[aria-current="true"]::before { background: var(--ink); }
-      .pd-info { padding: 36px 22px 64px; }
+      .pd-info { padding: 32px 0 64px; }
       @media (min-width: 900px) {
         .pd { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
         /* the grey panel runs the full height; the photos stay in view */
-        .carousel { position: sticky; top: 82px; height: calc(100vh - 82px); }
+        .carousel { position: sticky; top: 94px; height: calc(100vh - 94px - 40px); }
         .slide { aspect-ratio: auto; height: 100%; }
-        .pd-info { padding: 64px clamp(28px, 7vw, 120px) 96px; max-width: 680px; }
+        .pd { gap: clamp(40px, 5vw, 88px); }
+        .pd-info { padding: 40px 0 96px; max-width: 560px; }
       }
       .pd-name { font-family: var(--font); font-weight: 400; font-size: clamp(24px, 2.2vw, 30px); line-height: 1.25; }
       .pd-price { margin-top: 10px; font-weight: 700; font-size: 22px; }
