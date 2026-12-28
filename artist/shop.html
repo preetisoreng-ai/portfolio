@@ -316,6 +316,41 @@
         border: 1px solid var(--line);
         overflow: hidden;
       }
+      /* Notebook photos fill the stage edge to edge (4:3, like the shots). */
+      .stage.nb-stage {
+        aspect-ratio: 4 / 3;
+        background: #f1e2db;
+      }
+      .nb-shot {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.6s ease;
+      }
+      @media (hover: hover) {
+        .card:hover .nb-shot { transform: scale(1.03); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .nb-shot { transition: none; }
+        .card:hover .nb-shot { transform: none; }
+      }
+      .views {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 8px;
+      }
+      .view {
+        padding: 5px 11px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 500;
+        border: 1px solid var(--line);
+        background: #fff;
+        transition: background 0.2s, border-color 0.2s, color 0.2s;
+      }
+      .view:hover { background: var(--yellow); border-color: var(--yellow); }
+      .view[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
       .card-body {
         padding-top: 14px;
         display: flex;
@@ -846,35 +881,35 @@
           title: "Levithans",
           fmt: "A5",
           spec: "A5 notebook · 148 × 210 mm",
-          img: NB + "a5-black.jpg",
+          img: NB + "a5-black/front.jpg",
         },
         {
           id: "nb-excelsior-a5-blue",
           title: "Excelsior · Cobalt",
           fmt: "A5",
           spec: "A5 notebook · 148 × 210 mm",
-          img: NB + "a5-blue.jpg",
+          img: NB + "a5-blue/front.jpg",
         },
         {
           id: "nb-excelsior-a5-red",
           title: "Excelsior · Vermilion",
           fmt: "A5",
           spec: "A5 notebook · 148 × 210 mm",
-          img: NB + "a5-red.jpg",
+          img: NB + "a5-red/front.jpg",
         },
         {
           id: "nb-excelsior-a6-black",
           title: "Excelsior · Black",
           fmt: "A6",
           spec: "A6 notebook · 105 × 148 mm",
-          img: NB + "a6-black-and-white.jpg",
+          img: NB + "a6-black-and-white/front.jpg",
         },
         {
           id: "nb-excelsior-a6-blue",
           title: "Excelsior · Cobalt",
           fmt: "A6",
           spec: "A6 notebook · 105 × 148 mm",
-          img: NB + "a6-blue.jpg",
+          img: NB + "a6-blue/front.jpg",
         },
         {
           id: "nb-bloom-sq140-black",
@@ -882,7 +917,7 @@
           fmt: "Square 140",
           shape: "square",
           spec: "Square notebook · 140 × 140 mm",
-          img: NB + "a6-square-black.jpg",
+          img: NB + "a6-square-black/front.jpg",
         },
         {
           id: "nb-bloom-sq140-blue",
@@ -890,7 +925,7 @@
           fmt: "Square 140",
           shape: "square",
           spec: "Square notebook · 140 × 140 mm",
-          img: NB + "a6-square-blue.jpg",
+          img: NB + "a6-square-blue/front.jpg",
         },
         {
           id: "nb-bloom-sq115-black",
@@ -898,7 +933,7 @@
           fmt: "Square 115",
           shape: "square",
           spec: "Mini square notebook · 115 × 115 mm",
-          img: NB + "a7-square-black.jpg",
+          img: NB + "a7-square-black/front.jpg",
         },
         {
           id: "nb-bloom-sq115-blue",
@@ -906,7 +941,7 @@
           fmt: "Square 115",
           shape: "square",
           spec: "Mini square notebook · 115 × 115 mm",
-          img: NB + "a7-square-blue.jpg",
+          img: NB + "a7-square-blue/front.jpg",
         },
         {
           id: "nb-bloom-spiral-black",
@@ -914,7 +949,7 @@
           fmt: "Spiral 115",
           shape: "square spiral",
           spec: "Spiral notebook, perforated pages · 115 × 127 mm",
-          img: NB + "a7-spiral-perforated-black.jpg",
+          img: NB + "a7-spiral-perforated-black/front.jpg",
         },
         {
           id: "nb-bloom-spiral-blue",
@@ -922,9 +957,21 @@
           fmt: "Spiral 115",
           shape: "square spiral",
           spec: "Spiral notebook, perforated pages · 115 × 127 mm",
-          img: NB + "a7-spiral-perforated-blue.jpg",
+          img: NB + "a7-spiral-perforated-blue/front.jpg",
         },
-      ].map((p) => ({ ...p, kind: "notebook", price: NB_PRICE[p.fmt] }));
+      ].map((p) => ({
+        ...p,
+        kind: "notebook",
+        price: NB_PRICE[p.fmt],
+        dir: p.img.replace(/front\.jpg$/, ""),
+      }));
+      // Every notebook has these four photos in its folder.
+      const NB_VIEWS = [
+        ["table", "On table", "on a table, front and back"],
+        ["front", "Front", "front cover"],
+        ["back", "Back", "back cover"],
+        ["side", "Side", "standing, showing the page edge"],
+      ];
 
       // Excelsior works and the sizes a print file has been prepared for.
       const EXCELSIOR = [
@@ -1000,14 +1047,18 @@
           extra = "",
           price;
         if (p.kind === "notebook") {
+          const [v0, , alt0] = NB_VIEWS[0];
           art =
-            '<div class="notebook ' +
-            (p.shape || "") +
-            '"><img src="' +
-            p.img +
-            '" alt="' +
-            esc(p.title) +
-            ' notebook cover" loading="lazy" /></div>';
+            '<img class="nb-shot" id="shot-' + p.id + '" src="' + p.dir + v0 + '.jpg" alt="' +
+            esc(p.title) + " notebook, " + alt0 + '" loading="lazy" />';
+          extra =
+            '<div class="views" role="group" aria-label="Views of ' + esc(p.title) + '">' +
+            NB_VIEWS.map(
+              ([v, label], i) =>
+                '<button class="view" data-view="' + v + '" data-for="' + p.id +
+                '" aria-pressed="' + (i === 0) + '">' + label + "</button>"
+            ).join("") +
+            "</div>";
           price = p.price;
         } else {
           art =
@@ -1037,7 +1088,7 @@
         }
         return (
           '<article class="card">' +
-          '<div class="stage">' +
+          '<div class="stage' + (p.kind === "notebook" ? " nb-stage" : "") + '">' +
           art +
           "</div>" +
           '<div class="card-body">' +
@@ -1204,6 +1255,15 @@
       document.addEventListener("click", (e) => {
         const t = e.target.closest("button");
         if (!t) return;
+        if (t.classList.contains("view")) {
+          const p = byId[t.dataset.for];
+          const [v, , alt] = NB_VIEWS.find((x) => x[0] === t.dataset.view);
+          const img = $("#shot-" + p.id);
+          img.src = p.dir + v + ".jpg";
+          img.alt = p.title + " notebook, " + alt;
+          t.parentNode.querySelectorAll(".view").forEach((b) => b.setAttribute("aria-pressed", String(b === t)));
+          return;
+        }
         if (t.classList.contains("add")) {
           add(t.dataset.id);
           t.textContent = "Added ✓";
